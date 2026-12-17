@@ -21,16 +21,16 @@
    "id": "ch8",
    "name": "Part 3 · The local table",
    "at": "39:01",
-   "len": "09:42",
-   "secs": 581.638,
+   "len": "12:34",
+   "secs": 754.006,
    "file": "vol2-ch8.mp3"
   },
   {
    "id": "ch9",
    "name": "Part 4 · Plans and the back matter",
-   "at": "48:42",
-   "len": "02:04",
-   "secs": 123.766,
+   "at": "51:35",
+   "len": "03:26",
+   "secs": 205.654,
    "file": "vol2-ch9.mp3"
   }
  ],
@@ -487,28 +487,60 @@
    "at": "08:51",
    "track": "ch8"
   },
-  "122": {
+  "118": {
+   "at": "09:30",
+   "track": "ch8"
+  },
+  "119": {
+   "at": "09:41",
+   "track": "ch8"
+  },
+  "120": {
+   "at": "10:01",
+   "track": "ch8"
+  },
+  "121": {
    "at": "00:02",
    "track": "ch9"
   },
+  "122": {
+   "at": "00:05",
+   "track": "ch9"
+  },
+  "123": {
+   "at": "00:36",
+   "track": "ch9"
+  },
+  "124": {
+   "at": "01:04",
+   "track": "ch9"
+  },
+  "125": {
+   "at": "01:22",
+   "track": "ch9"
+  },
+  "126": {
+   "at": "01:39",
+   "track": "ch9"
+  },
   "127": {
-   "at": "00:32",
+   "at": "01:52",
    "track": "ch9"
   },
   "131": {
-   "at": "01:06",
+   "at": "02:26",
    "track": "ch9"
   },
   "132": {
-   "at": "01:16",
+   "at": "02:36",
    "track": "ch9"
   },
   "133": {
-   "at": "01:28",
+   "at": "02:48",
    "track": "ch9"
   },
   "135": {
-   "at": "01:32",
+   "at": "02:51",
    "track": "ch9"
   }
  },
@@ -522,7 +554,7 @@
  },
  "full": {
   "file": "vol2-full.mp3",
-  "len": "50:46"
+  "len": "55:01"
  },
  "note": "at = seconds into the edition's own track; tracks[].at = start in the full track"
 }
