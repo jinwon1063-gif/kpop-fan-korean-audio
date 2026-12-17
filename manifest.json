@@ -4,341 +4,419 @@
    "id": "ch1",
    "name": "Part 1",
    "at": "00:00",
-   "len": "06:41",
-   "secs": 400.63,
+   "len": "04:19",
+   "secs": 259.283,
    "file": "kpop-fan-korean-ch1.mp3"
   },
   {
    "id": "ch2",
    "name": "Part 2",
-   "at": "06:41",
-   "len": "14:34",
-   "secs": 874.15,
+   "at": "04:19",
+   "len": "09:31",
+   "secs": 571.448,
    "file": "kpop-fan-korean-ch2.mp3"
   },
   {
    "id": "ch3",
    "name": "Part 3",
-   "at": "21:15",
-   "len": "10:23",
-   "secs": 623.062,
+   "at": "13:51",
+   "len": "07:07",
+   "secs": 427.065,
    "file": "kpop-fan-korean-ch3.mp3"
   },
   {
    "id": "ch4",
    "name": "Part 4",
-   "at": "31:38",
-   "len": "09:04",
-   "secs": 543.622,
+   "at": "20:58",
+   "len": "06:33",
+   "secs": 392.598,
    "file": "kpop-fan-korean-ch4.mp3"
   },
   {
    "id": "ch5",
    "name": "Part 5",
-   "at": "40:41",
-   "len": "02:22",
-   "secs": 141.67,
+   "at": "27:30",
+   "len": "01:35",
+   "secs": 95.021,
    "file": "kpop-fan-korean-ch5.mp3"
   }
  ],
  "pages": {
   "9": {
    "at": "00:02",
-   "track": "ch1"
+   "track": "ch1",
+   "secs": 1.6
   },
   "11": {
-   "at": "00:05",
-   "track": "ch1"
+   "at": "00:04",
+   "track": "ch1",
+   "secs": 3.92
   },
   "12": {
-   "at": "00:23",
-   "track": "ch1"
+   "at": "00:16",
+   "track": "ch1",
+   "secs": 15.83
   },
   "13": {
-   "at": "00:47",
-   "track": "ch1"
+   "at": "00:32",
+   "track": "ch1",
+   "secs": 31.64
   },
   "14": {
-   "at": "01:06",
-   "track": "ch1"
+   "at": "00:44",
+   "track": "ch1",
+   "secs": 43.9
   },
   "15": {
-   "at": "01:24",
-   "track": "ch1"
+   "at": "00:56",
+   "track": "ch1",
+   "secs": 55.9
   },
   "16": {
-   "at": "01:36",
-   "track": "ch1"
+   "at": "01:04",
+   "track": "ch1",
+   "secs": 63.51
   },
   "17": {
-   "at": "01:48",
-   "track": "ch1"
+   "at": "01:11",
+   "track": "ch1",
+   "secs": 70.63
   },
   "18": {
-   "at": "01:54",
-   "track": "ch1"
+   "at": "01:14",
+   "track": "ch1",
+   "secs": 74.05
   },
   "19": {
-   "at": "02:19",
-   "track": "ch1"
+   "at": "01:30",
+   "track": "ch1",
+   "secs": 90.33
   },
   "21": {
-   "at": "02:42",
-   "track": "ch1"
+   "at": "01:46",
+   "track": "ch1",
+   "secs": 105.94
   },
   "22": {
-   "at": "03:31",
-   "track": "ch1"
+   "at": "02:19",
+   "track": "ch1",
+   "secs": 139.3
   },
   "23": {
-   "at": "04:24",
-   "track": "ch1"
+   "at": "02:55",
+   "track": "ch1",
+   "secs": 174.58
   },
   "36": {
-   "at": "05:30",
-   "track": "ch1"
+   "at": "03:40",
+   "track": "ch1",
+   "secs": 220.12
   },
   "40": {
-   "at": "06:11",
-   "track": "ch1"
+   "at": "04:08",
+   "track": "ch1",
+   "secs": 248.06
   },
   "42": {
    "at": "00:02",
-   "track": "ch2"
+   "track": "ch2",
+   "secs": 1.6
   },
   "43": {
-   "at": "00:45",
-   "track": "ch2"
+   "at": "00:32",
+   "track": "ch2",
+   "secs": 32.11
   },
   "44": {
-   "at": "01:13",
-   "track": "ch2"
+   "at": "00:51",
+   "track": "ch2",
+   "secs": 50.74
   },
   "45": {
-   "at": "01:45",
-   "track": "ch2"
+   "at": "01:11",
+   "track": "ch2",
+   "secs": 71.43
   },
   "46": {
-   "at": "02:11",
-   "track": "ch2"
+   "at": "01:28",
+   "track": "ch2",
+   "secs": 88.47
   },
   "47": {
-   "at": "02:40",
-   "track": "ch2"
-  },
-  "48": {
-   "at": "05:44",
-   "track": "ch2"
+   "at": "01:47",
+   "track": "ch2",
+   "secs": 106.83
   },
   "49": {
-   "at": "03:29",
-   "track": "ch2"
+   "at": "02:20",
+   "track": "ch2",
+   "secs": 139.74
   },
   "50": {
-   "at": "03:56",
-   "track": "ch2"
+   "at": "02:38",
+   "track": "ch2",
+   "secs": 158.03
   },
   "51": {
-   "at": "04:24",
-   "track": "ch2"
+   "at": "02:56",
+   "track": "ch2",
+   "secs": 176.01
   },
   "52": {
-   "at": "04:48",
-   "track": "ch2"
+   "at": "03:11",
+   "track": "ch2",
+   "secs": 191.22
   },
   "53": {
-   "at": "05:09",
-   "track": "ch2"
+   "at": "03:25",
+   "track": "ch2",
+   "secs": 205.44
   },
   "54": {
-   "at": "05:27",
-   "track": "ch2"
+   "at": "03:37",
+   "track": "ch2",
+   "secs": 217.18
+  },
+  "48": {
+   "at": "03:49",
+   "track": "ch2",
+   "secs": 228.93
   },
   "55": {
-   "at": "06:29",
-   "track": "ch2"
+   "at": "04:21",
+   "track": "ch2",
+   "secs": 261.39
   },
   "56": {
-   "at": "06:58",
-   "track": "ch2"
+   "at": "04:40",
+   "track": "ch2",
+   "secs": 280.33
   },
   "57": {
-   "at": "08:53",
-   "track": "ch2"
+   "at": "05:56",
+   "track": "ch2",
+   "secs": 356.05
   },
   "58": {
-   "at": "10:03",
-   "track": "ch2"
+   "at": "06:44",
+   "track": "ch2",
+   "secs": 403.68
   },
   "59": {
-   "at": "10:31",
-   "track": "ch2"
+   "at": "07:02",
+   "track": "ch2",
+   "secs": 421.99
   },
   "60": {
-   "at": "11:02",
-   "track": "ch2"
+   "at": "07:21",
+   "track": "ch2",
+   "secs": 441.43
   },
   "61": {
-   "at": "11:29",
-   "track": "ch2"
+   "at": "07:40",
+   "track": "ch2",
+   "secs": 459.52
   },
   "62": {
-   "at": "11:59",
-   "track": "ch2"
+   "at": "07:59",
+   "track": "ch2",
+   "secs": 479.17
   },
   "63": {
-   "at": "12:24",
-   "track": "ch2"
+   "at": "08:16",
+   "track": "ch2",
+   "secs": 496.28
   },
   "64": {
-   "at": "12:51",
-   "track": "ch2"
+   "at": "08:34",
+   "track": "ch2",
+   "secs": 513.92
   },
   "65": {
-   "at": "13:32",
-   "track": "ch2"
+   "at": "09:02",
+   "track": "ch2",
+   "secs": 541.67
   },
   "67": {
    "at": "00:02",
-   "track": "ch3"
+   "track": "ch3",
+   "secs": 1.6
   },
   "68": {
-   "at": "00:05",
-   "track": "ch3"
+   "at": "00:04",
+   "track": "ch3",
+   "secs": 3.99
   },
   "69": {
-   "at": "00:30",
-   "track": "ch3"
+   "at": "00:20",
+   "track": "ch3",
+   "secs": 19.8
   },
   "70": {
-   "at": "00:55",
-   "track": "ch3"
+   "at": "00:36",
+   "track": "ch3",
+   "secs": 35.92
   },
   "71": {
-   "at": "00:58",
-   "track": "ch3"
+   "at": "00:38",
+   "track": "ch3",
+   "secs": 38.11
   },
   "72": {
-   "at": "01:39",
-   "track": "ch3"
+   "at": "01:11",
+   "track": "ch3",
+   "secs": 70.83
   },
   "78": {
-   "at": "02:30",
-   "track": "ch3"
+   "at": "01:44",
+   "track": "ch3",
+   "secs": 104.3
   },
   "79": {
-   "at": "02:34",
-   "track": "ch3"
+   "at": "01:47",
+   "track": "ch3",
+   "secs": 106.76
   },
   "80": {
-   "at": "03:15",
-   "track": "ch3"
+   "at": "02:20",
+   "track": "ch3",
+   "secs": 139.92
   },
   "86": {
-   "at": "04:11",
-   "track": "ch3"
+   "at": "02:56",
+   "track": "ch3",
+   "secs": 176.46
   },
   "87": {
-   "at": "04:15",
-   "track": "ch3"
+   "at": "02:59",
+   "track": "ch3",
+   "secs": 178.82
   },
   "88": {
-   "at": "04:55",
-   "track": "ch3"
+   "at": "03:26",
+   "track": "ch3",
+   "secs": 205.59
   },
   "94": {
-   "at": "05:50",
-   "track": "ch3"
+   "at": "04:02",
+   "track": "ch3",
+   "secs": 241.84
   },
   "95": {
-   "at": "05:54",
-   "track": "ch3"
+   "at": "04:04",
+   "track": "ch3",
+   "secs": 244.23
   },
   "96": {
-   "at": "06:35",
-   "track": "ch3"
+   "at": "04:37",
+   "track": "ch3",
+   "secs": 277.32
   },
   "102": {
-   "at": "07:26",
-   "track": "ch3"
+   "at": "05:10",
+   "track": "ch3",
+   "secs": 310.25
   },
   "103": {
-   "at": "07:29",
-   "track": "ch3"
+   "at": "05:13",
+   "track": "ch3",
+   "secs": 312.88
   },
   "108": {
-   "at": "08:07",
-   "track": "ch3"
+   "at": "05:44",
+   "track": "ch3",
+   "secs": 344.07
   },
   "109": {
-   "at": "08:39",
-   "track": "ch3"
+   "at": "06:05",
+   "track": "ch3",
+   "secs": 364.86
   },
   "110": {
-   "at": "09:20",
-   "track": "ch3"
+   "at": "06:33",
+   "track": "ch3",
+   "secs": 392.93
   },
   "114": {
    "at": "00:02",
-   "track": "ch4"
+   "track": "ch4",
+   "secs": 1.6
   },
   "115": {
-   "at": "00:43",
-   "track": "ch4"
+   "at": "00:29",
+   "track": "ch4",
+   "secs": 29.34
   },
   "116": {
-   "at": "01:43",
-   "track": "ch4"
+   "at": "01:09",
+   "track": "ch4",
+   "secs": 69.18
   },
   "117": {
-   "at": "02:24",
-   "track": "ch4"
+   "at": "01:36",
+   "track": "ch4",
+   "secs": 96.26
   },
   "118": {
-   "at": "03:15",
-   "track": "ch4"
+   "at": "02:10",
+   "track": "ch4",
+   "secs": 130.2
   },
   "119": {
-   "at": "04:29",
-   "track": "ch4"
+   "at": "03:01",
+   "track": "ch4",
+   "secs": 180.67
   },
   "120": {
-   "at": "05:03",
-   "track": "ch4"
+   "at": "03:22",
+   "track": "ch4",
+   "secs": 202.23
   },
   "121": {
-   "at": "06:05",
-   "track": "ch4"
+   "at": "04:21",
+   "track": "ch4",
+   "secs": 261.34
   },
   "123": {
-   "at": "07:05",
-   "track": "ch4"
+   "at": "05:20",
+   "track": "ch4",
+   "secs": 320.16
   },
   "124": {
    "at": "00:02",
-   "track": "ch5"
+   "track": "ch5",
+   "secs": 1.6
   },
   "125": {
-   "at": "00:25",
-   "track": "ch5"
+   "at": "00:17",
+   "track": "ch5",
+   "secs": 16.67
   },
   "126": {
-   "at": "00:28",
-   "track": "ch5"
+   "at": "00:19",
+   "track": "ch5",
+   "secs": 18.98
   },
   "133": {
-   "at": "01:40",
-   "track": "ch5"
+   "at": "01:08",
+   "track": "ch5",
+   "secs": 68.17
   },
   "134": {
-   "at": "02:15",
-   "track": "ch5"
+   "at": "01:32",
+   "track": "ch5",
+   "secs": 92.41
   }
  },
  "full": {
   "file": "kpop-fan-korean-full.mp3",
-  "len": "43:03"
+  "len": "29:05",
+  "secs": 1745.415
  },
- "note": "at = seconds into the part's own track; tracks[].at = start in the full track",
- "edition": "138p (2026-12-17)"
+ "voice": "ko-KR-InJoonNeural +5%",
+ "loudness": {
+  "target_lufs": -15.7,
+  "true_peak_db": -2.0
+ },
+ "note": "at = mm:ss into the part's own track; tracks[].at = start in the full track; pages[].at = where this page's first line begins inside its part's track (the 🎧 mark printed at the page foot)"
 }
