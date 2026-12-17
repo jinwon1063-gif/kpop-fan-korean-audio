@@ -5,32 +5,32 @@
    "id": "ch6",
    "name": "Part 1 · Travel, in practice",
    "at": "00:00",
-   "len": "19:22",
-   "secs": 1162.198,
+   "len": "19:46",
+   "secs": 1186.294,
    "file": "vol2-ch6.mp3"
   },
   {
    "id": "ch7",
    "name": "Part 2 · Six cities",
-   "at": "19:22",
-   "len": "19:39",
-   "secs": 1178.566,
+   "at": "19:46",
+   "len": "20:02",
+   "secs": 1202.182,
    "file": "vol2-ch7.mp3"
   },
   {
    "id": "ch8",
    "name": "Part 3 · The local table",
-   "at": "39:01",
-   "len": "12:34",
-   "secs": 754.006,
+   "at": "39:48",
+   "len": "12:50",
+   "secs": 769.846,
    "file": "vol2-ch8.mp3"
   },
   {
    "id": "ch9",
    "name": "Part 4 · Plans and the back matter",
-   "at": "51:35",
-   "len": "03:31",
-   "secs": 210.934,
+   "at": "52:38",
+   "len": "03:36",
+   "secs": 216.214,
    "file": "vol2-ch9.mp3"
   }
  ],
@@ -558,7 +558,7 @@
  },
  "full": {
   "file": "vol2-full.mp3",
-  "len": "55:06"
+  "len": "56:15"
  },
  "note": "at = seconds into the edition's own track; tracks[].at = start in the full track"
 }
