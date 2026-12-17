@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-POP Fan Korean — free audio</title>
+<style>
+ :root{--ink:#1A1024;--mid:#3B2A57;--grey:#5C4780;--acc:#6B3FA0;--tint:#EFE9F7}
+ *{box-sizing:border-box}
+ body{margin:0;background:#fff;color:var(--ink);
+      font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif}
+ header{background:#1B1030;color:#F6F1FA;padding:28px 20px 22px}
+ .wrap{max-width:720px;margin:0 auto}
+ h1{margin:0 0 4px;font-size:26px;letter-spacing:.01em}
+ .kick{color:#C9A6F2;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+ .sub{color:#C9B8DD;font-size:14px;margin:10px 0 0}
+ .ko{color:#C9A6F2}
+ main{padding:22px 20px 60px}
+ .track{border:1px solid #DCD2EE;border-radius:10px;padding:14px 16px;margin:0 0 14px}
+ .track h2{margin:0;font-size:17px}
+ .track .len{color:var(--grey);font-size:13px}
+ .track p{margin:6px 0 10px;color:var(--mid);font-size:14px}
+ audio{width:100%;margin-top:6px}
+ .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+ .chip{border:1px solid var(--acc);color:var(--acc);border-radius:999px;
+       padding:6px 12px;font-size:13px;text-decoration:none}
+ .chip.on{background:var(--acc);color:#fff}
+ .jump{margin:0 0 18px;padding:12px 14px;background:var(--tint);border-radius:10px;font-size:14px}
+ select,input,button{font:inherit}
+ select{padding:6px 8px;border:1px solid #BFAFD6;border-radius:8px;background:#fff}
+ button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:7px 12px}
+ .now{color:var(--acc);font-weight:700}
+ footer{color:var(--grey);font-size:13px;border-top:1px solid #DCD2EE;margin-top:26px;padding-top:14px}
+ code{background:var(--tint);padding:1px 5px;border-radius:4px;font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="kick">WONA Korean Series · Vol. 1</div>
+ <h1>K-POP Fan Korean — free audio</h1>
+ <p class="sub">Five tracks. Every line twice: once to hear, once to say.
+  <span class="ko">케이팝 팬 한국어</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="chips" id="chips"></div>
+<div class="jump">
+ <label for="pg">Jump to a page of the book:</label>
+ <select id="pg"><option value="">choose…</option></select>
+ <button id="go">Play from there</button>
+ <span id="tell" class="now"></span>
+ <div style="margin-top:6px;color:#3B2A57;font-size:13px">
+  The headphone time printed on a page of the book is the same time here.</div>
+</div>
+<div id="tracks"></div>
+<footer>
+ Files: <code>kpop-fan-korean-ch1.mp3</code> … <code>ch5</code>, and one
+ <code>kpop-fan-korean-full.mp3</code> with all five in order.
+ Made by WONA Global for the book; the Korean is read slowly so you can copy it.
+ <p><a href="https://wonaglobal.blogspot.com">wonaglobal.blogspot.com</a></p>
+</footer>
+</div></main>
+<script>
+const DATA = {"tracks": [{"id": "ch1", "name": "Part 1", "at": "00:00", "len": "06:41", "secs": 400.63, "file": "kpop-fan-korean-ch1.mp3"}, {"id": "ch2", "name": "Part 2", "at": "06:41", "len": "14:34", "secs": 874.15, "file": "kpop-fan-korean-ch2.mp3"}, {"id": "ch3", "name": "Part 3", "at": "21:15", "len": "10:23", "secs": 623.062, "file": "kpop-fan-korean-ch3.mp3"}, {"id": "ch4", "name": "Part 4", "at": "31:38", "len": "09:04", "secs": 543.622, "file": "kpop-fan-korean-ch4.mp3"}, {"id": "ch5", "name": "Part 5", "at": "40:41", "len": "02:22", "secs": 141.67, "file": "kpop-fan-korean-ch5.mp3"}], "full": {"file": "kpop-fan-korean-full.mp3", "len": "43:03"}, "pages": {"9": ["00:02", "ch1"], "11": ["00:05", "ch1"], "12": ["00:23", "ch1"], "13": ["00:47", "ch1"], "14": ["01:06", "ch1"], "15": ["01:24", "ch1"], "16": ["01:36", "ch1"], "17": ["01:48", "ch1"], "18": ["01:54", "ch1"], "19": ["02:19", "ch1"], "21": ["02:42", "ch1"], "22": ["03:31", "ch1"], "23": ["04:24", "ch1"], "26": ["05:30", "ch1"], "30": ["06:11", "ch1"], "32": ["00:02", "ch2"], "33": ["00:45", "ch2"], "34": ["01:13", "ch2"], "35": ["01:45", "ch2"], "36": ["02:11", "ch2"], "37": ["02:40", "ch2"], "38": ["05:44", "ch2"], "39": ["03:29", "ch2"], "40": ["03:56", "ch2"], "41": ["04:24", "ch2"], "42": ["04:48", "ch2"], "43": ["05:09", "ch2"], "44": ["05:27", "ch2"], "45": ["06:29", "ch2"], "46": ["06:58", "ch2"], "47": ["08:53", "ch2"], "48": ["10:03", "ch2"], "49": ["10:31", "ch2"], "50": ["11:02", "ch2"], "51": ["11:29", "ch2"], "52": ["11:59", "ch2"], "53": ["12:24", "ch2"], "54": ["12:51", "ch2"], "55": ["13:32", "ch2"], "57": ["00:02", "ch3"], "58": ["00:05", "ch3"], "59": ["00:30", "ch3"], "60": ["00:55", "ch3"], "61": ["00:58", "ch3"], "62": ["01:39", "ch3"], "64": ["02:30", "ch3"], "65": ["02:34", "ch3"], "66": ["03:15", "ch3"], "68": ["04:11", "ch3"], "69": ["04:15", "ch3"], "70": ["04:55", "ch3"], "72": ["05:50", "ch3"], "73": ["05:54", "ch3"], "74": ["06:35", "ch3"], "76": ["07:26", "ch3"], "77": ["07:29", "ch3"], "78": ["08:07", "ch3"], "79": ["08:39", "ch3"], "80": ["09:20", "ch3"], "84": ["00:02", "ch4"], "85": ["00:43", "ch4"], "86": ["01:43", "ch4"], "87": ["02:24", "ch4"], "88": ["03:15", "ch4"], "89": ["04:29", "ch4"], "90": ["05:03", "ch4"], "91": ["06:05", "ch4"], "93": ["07:05", "ch4"], "94": ["00:02", "ch5"], "95": ["00:25", "ch5"], "96": ["00:28", "ch5"], "103": ["01:40", "ch5"], "104": ["02:15", "ch5"]}};
+const base = location.href.replace(/[^/]*$/, "");
+const players = {};
+const chips = document.getElementById("chips");
+const box = document.getElementById("tracks");
+
+DATA.tracks.forEach((t, i) => {
+  const a = document.createElement("a");
+  a.className = "chip";
+  a.href = "#" + t.id;
+  a.textContent = t.name;
+  chips.appendChild(a);
+
+  const d = document.createElement("section");
+  d.className = "track";
+  d.id = t.id;
+  d.innerHTML = `<h2>${t.name} <span class="len">${t.at} in the full file · ${t.len}</span></h2>
+    <p>${["Letters and 50 fan words","The 110+ expressions, twice each",
+        "Station names and 32 street phrases","Two readings and the culture words",
+        "The 30-day plan, line by line"][i]}</p>`;
+  const au = document.createElement("audio");
+  au.controls = true; au.preload = "none";
+  au.src = base + t.file;
+  d.appendChild(au);
+  box.appendChild(d);
+  players[t.id] = au;
+});
+
+const full = document.createElement("section");
+full.className = "track"; full.id = "full";
+full.innerHTML = `<h2>All five in one file <span class="len">${DATA.full.len}</span></h2>`;
+const fa = document.createElement("audio");
+fa.controls = true; fa.preload = "none"; fa.src = base + DATA.full.file;
+full.appendChild(fa); box.appendChild(full); players.full = fa;
+
+const sel = document.getElementById("pg");
+Object.keys(DATA.pages).sort((a,b)=>a-b).forEach(p => {
+  const o = document.createElement("option");
+  o.value = p; o.textContent = "p." + p;
+  sel.appendChild(o);
+});
+
+function secs(t){const m=t.split(":");return (+m[0])*60 + (+m[1]);}
+
+document.getElementById("go").onclick = () => {
+  const p = sel.value; if(!p) return;
+  const [at, ch] = DATA.pages[p];
+  const au = players[ch] || players.full;
+  document.querySelectorAll("audio").forEach(a=>a.pause());
+  au.currentTime = secs(at) + 0.05;
+  au.play().catch(()=>{});
+  document.getElementById("tell").textContent = "p." + p + " · " + at + " · " + ch;
+  au.scrollIntoView({block:"center", behavior:"smooth"});
+};
+
+function jump(){
+  const h = location.hash.slice(1);
+  if(!h) return;
+  if(h.startsWith("p") && DATA.pages[h.slice(1)]){
+    const [at, ch] = DATA.pages[h.slice(1)];
+    const au = players[ch]; if(au){au.currentTime = secs(at)+0.05;}
+    document.getElementById(h).scrollIntoView({block:"center"});
+  }
+}
+window.addEventListener("hashchange", jump);
+jump();
+</script>
+</body></html>
