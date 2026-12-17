@@ -29,8 +29,8 @@
    "id": "ch9",
    "name": "Part 4 · Plans and the back matter",
    "at": "51:35",
-   "len": "03:26",
-   "secs": 205.654,
+   "len": "03:31",
+   "secs": 210.934,
    "file": "vol2-ch9.mp3"
   }
  ],
@@ -539,8 +539,12 @@
    "at": "02:48",
    "track": "ch9"
   },
-  "135": {
+  "134": {
    "at": "02:51",
+   "track": "ch9"
+  },
+  "135": {
+   "at": "02:57",
    "track": "ch9"
   }
  },
@@ -554,7 +558,7 @@
  },
  "full": {
   "file": "vol2-full.mp3",
-  "len": "55:01"
+  "len": "55:06"
  },
  "note": "at = seconds into the edition's own track; tracks[].at = start in the full track"
 }
