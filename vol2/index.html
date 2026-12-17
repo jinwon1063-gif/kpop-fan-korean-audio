@@ -51,7 +51,12 @@
 </div>
 <div class="jump">
  <label for="pg">Jump to a page of the book:</label>
- <select id="pg"><option value="">choose…</option><option value="11">p.11</option>
+ <select id="pg"><option value="">choose…</option><option value="1">p.1</option>
+<option value="3">p.3</option>
+<option value="5">p.5</option>
+<option value="6">p.6</option>
+<option value="7">p.7</option>
+<option value="11">p.11</option>
 <option value="12">p.12</option>
 <option value="13">p.13</option>
 <option value="14">p.14</option>
@@ -142,11 +147,11 @@
 </div>
 <h3>Tracks</h3>
 <section class="track" id="ch6">
- <h2>Part 1 · Travel, in practice <span class="len">14:45 · starts p.11</span></h2>
- <p class="ko">00:02 into this track is page 11 of the book.</p>
+ <h2>Part 1 · Travel, in practice <span class="len">16:31 · starts p.1</span></h2>
+ <p class="ko">00:02 into this track is page 1 of the book.</p>
  <audio controls preload="none" src="vol2-ch6.mp3"></audio>
 </section><section class="track" id="ch7">
- <h2>Part 2 · Six cities <span class="len">17:36 · starts p.38</span></h2>
+ <h2>Part 2 · Six cities <span class="len">17:39 · starts p.38</span></h2>
  <p class="ko">00:02 into this track is page 38 of the book.</p>
  <audio controls preload="none" src="vol2-ch7.mp3"></audio>
 </section><section class="track" id="ch8">
@@ -164,28 +169,28 @@
  <p>sea · coffee · sunrise</p>
  <button data-at="00:02" data-track="ch7">Play Gangneung from here</button>
 </section><section class="town" id="ch7-sokcho">
- <h2>속초 Sokcho <span class="len">02:41 · p.48</span></h2>
+ <h2>속초 Sokcho <span class="len">02:44 · p.48</span></h2>
  <p>mountain · harbour · ferry</p>
- <button data-at="02:41" data-track="ch7">Play Sokcho from here</button>
+ <button data-at="02:44" data-track="ch7">Play Sokcho from here</button>
 </section><section class="town" id="ch7-jeongseon">
- <h2>정선 Jeongseon <span class="len">05:25 · p.58</span></h2>
+ <h2>정선 Jeongseon <span class="len">05:28 · p.58</span></h2>
  <p>market · two rivers · song</p>
- <button data-at="05:25" data-track="ch7">Play Jeongseon from here</button>
+ <button data-at="05:28" data-track="ch7">Play Jeongseon from here</button>
 </section><section class="town" id="ch7-buyeo">
- <h2>부여 Buyeo <span class="len">07:57 · p.68</span></h2>
+ <h2>부여 Buyeo <span class="len">08:00 · p.68</span></h2>
  <p>fortress · pond · river</p>
- <button data-at="07:57" data-track="ch7">Play Buyeo from here</button>
+ <button data-at="08:00" data-track="ch7">Play Buyeo from here</button>
 </section><section class="town" id="ch7-namwon">
- <h2>남원 Namwon <span class="len">10:39 · p.78</span></h2>
+ <h2>남원 Namwon <span class="len">10:42 · p.78</span></h2>
  <p>pavilion · story · plain</p>
- <button data-at="10:39" data-track="ch7">Play Namwon from here</button>
+ <button data-at="10:42" data-track="ch7">Play Namwon from here</button>
 </section><section class="town" id="ch7-gurye">
- <h2>구례 Gurye <span class="len">13:14 · p.88</span></h2>
+ <h2>구례 Gurye <span class="len">13:17 · p.88</span></h2>
  <p>river · valley · temple</p>
- <button data-at="13:14" data-track="ch7">Play Gurye from here</button>
+ <button data-at="13:17" data-track="ch7">Play Gurye from here</button>
 </section>
 <section class="track" id="full">
- <h2>All four in one file <span class="len">43:09</span></h2>
+ <h2>All four in one file <span class="len">44:58</span></h2>
  <audio controls preload="none" src="vol2-full.mp3"></audio>
 </section>
 <footer>
@@ -196,8 +201,8 @@
 </footer>
 </div></main>
 <script>
-const TRACKS = [{"id": "ch6", "len": "14:45", "file": "vol2-ch6.mp3"}, {"id": "ch7", "len": "17:36", "file": "vol2-ch7.mp3"}, {"id": "ch8", "len": "08:44", "file": "vol2-ch8.mp3"}, {"id": "ch9", "len": "02:04", "file": "vol2-ch9.mp3"}];
-const PAGES = {"11": ["00:02", "ch6"], "12": ["00:35", "ch6"], "13": ["01:29", "ch6"], "14": ["02:31", "ch6"], "15": ["03:35", "ch6"], "16": ["04:17", "ch6"], "17": ["04:57", "ch6"], "18": ["05:57", "ch6"], "19": ["07:00", "ch6"], "20": ["07:44", "ch6"], "21": ["08:41", "ch6"], "22": ["09:47", "ch6"], "23": ["10:27", "ch6"], "24": ["11:28", "ch6"], "25": ["12:08", "ch6"], "26": ["12:47", "ch6"], "28": ["13:26", "ch6"], "29": ["13:48", "ch6"], "30": ["14:07", "ch6"], "38": ["00:02", "ch7"], "39": ["00:05", "ch7"], "40": ["00:25", "ch7"], "42": ["01:17", "ch7"], "44": ["02:02", "ch7"], "45": ["02:11", "ch7"], "46": ["02:22", "ch7"], "47": ["02:31", "ch7"], "48": ["02:41", "ch7"], "49": ["02:45", "ch7"], "50": ["03:05", "ch7"], "52": ["04:19", "ch7"], "54": ["04:47", "ch7"], "55": ["04:56", "ch7"], "56": ["05:04", "ch7"], "57": ["05:13", "ch7"], "58": ["05:25", "ch7"], "59": ["05:28", "ch7"], "60": ["05:48", "ch7"], "62": ["06:58", "ch7"], "64": ["07:23", "ch7"], "65": ["07:31", "ch7"], "66": ["07:41", "ch7"], "67": ["07:49", "ch7"], "68": ["07:57", "ch7"], "69": ["08:01", "ch7"], "70": ["08:19", "ch7"], "72": ["09:11", "ch7"], "74": ["10:02", "ch7"], "75": ["10:11", "ch7"], "76": ["10:21", "ch7"], "77": ["10:31", "ch7"], "78": ["10:39", "ch7"], "79": ["10:42", "ch7"], "80": ["11:00", "ch7"], "82": ["11:49", "ch7"], "84": ["12:37", "ch7"], "85": ["12:47", "ch7"], "86": ["12:56", "ch7"], "87": ["13:05", "ch7"], "88": ["13:14", "ch7"], "89": ["13:17", "ch7"], "90": ["13:35", "ch7"], "92": ["14:24", "ch7"], "94": ["15:15", "ch7"], "95": ["15:23", "ch7"], "96": ["15:32", "ch7"], "97": ["15:43", "ch7"], "101": ["15:53", "ch7"], "102": ["16:32", "ch7"], "106": ["00:02", "ch8"], "107": ["01:02", "ch8"], "108": ["01:59", "ch8"], "109": ["03:01", "ch8"], "110": ["03:59", "ch8"], "111": ["04:59", "ch8"], "112": ["06:02", "ch8"], "113": ["06:44", "ch8"], "117": ["07:54", "ch8"], "122": ["00:02", "ch9"], "127": ["00:32", "ch9"], "131": ["01:06", "ch9"], "132": ["01:16", "ch9"], "133": ["01:28", "ch9"], "135": ["01:32", "ch9"]};
+const TRACKS = [{"id": "ch6", "len": "16:31", "file": "vol2-ch6.mp3"}, {"id": "ch7", "len": "17:39", "file": "vol2-ch7.mp3"}, {"id": "ch8", "len": "08:44", "file": "vol2-ch8.mp3"}, {"id": "ch9", "len": "02:04", "file": "vol2-ch9.mp3"}];
+const PAGES = {"1": ["00:02", "ch6"], "3": ["00:07", "ch6"], "5": ["00:19", "ch6"], "6": ["00:43", "ch6"], "7": ["01:03", "ch6"], "11": ["01:45", "ch6"], "12": ["02:18", "ch6"], "13": ["03:12", "ch6"], "14": ["04:14", "ch6"], "15": ["05:18", "ch6"], "16": ["06:00", "ch6"], "17": ["06:41", "ch6"], "18": ["07:41", "ch6"], "19": ["08:44", "ch6"], "20": ["09:27", "ch6"], "21": ["10:25", "ch6"], "22": ["11:31", "ch6"], "23": ["12:11", "ch6"], "24": ["13:12", "ch6"], "25": ["13:52", "ch6"], "26": ["14:31", "ch6"], "28": ["15:09", "ch6"], "29": ["15:31", "ch6"], "30": ["15:50", "ch6"], "38": ["00:02", "ch7"], "39": ["00:08", "ch7"], "40": ["00:28", "ch7"], "42": ["01:20", "ch7"], "44": ["02:05", "ch7"], "45": ["02:14", "ch7"], "46": ["02:25", "ch7"], "47": ["02:34", "ch7"], "48": ["02:44", "ch7"], "49": ["02:48", "ch7"], "50": ["03:08", "ch7"], "52": ["04:22", "ch7"], "54": ["04:50", "ch7"], "55": ["04:59", "ch7"], "56": ["05:07", "ch7"], "57": ["05:16", "ch7"], "58": ["05:28", "ch7"], "59": ["05:31", "ch7"], "60": ["05:51", "ch7"], "62": ["07:01", "ch7"], "64": ["07:26", "ch7"], "65": ["07:34", "ch7"], "66": ["07:44", "ch7"], "67": ["07:52", "ch7"], "68": ["08:00", "ch7"], "69": ["08:04", "ch7"], "70": ["08:22", "ch7"], "72": ["09:14", "ch7"], "74": ["10:05", "ch7"], "75": ["10:14", "ch7"], "76": ["10:24", "ch7"], "77": ["10:34", "ch7"], "78": ["10:42", "ch7"], "79": ["10:45", "ch7"], "80": ["11:03", "ch7"], "82": ["11:52", "ch7"], "84": ["12:40", "ch7"], "85": ["12:50", "ch7"], "86": ["13:00", "ch7"], "87": ["13:08", "ch7"], "88": ["13:17", "ch7"], "89": ["13:20", "ch7"], "90": ["13:38", "ch7"], "92": ["14:27", "ch7"], "94": ["15:18", "ch7"], "95": ["15:26", "ch7"], "96": ["15:35", "ch7"], "97": ["15:46", "ch7"], "101": ["15:56", "ch7"], "102": ["16:35", "ch7"], "106": ["00:02", "ch8"], "107": ["01:02", "ch8"], "108": ["01:59", "ch8"], "109": ["03:01", "ch8"], "110": ["03:59", "ch8"], "111": ["04:59", "ch8"], "112": ["06:02", "ch8"], "113": ["06:44", "ch8"], "117": ["07:54", "ch8"], "122": ["00:02", "ch9"], "127": ["00:32", "ch9"], "131": ["01:06", "ch9"], "132": ["01:16", "ch9"], "133": ["01:28", "ch9"], "135": ["01:32", "ch9"]};
 const players = {};
 const base = location.href.replace(/[^/]*$/, "");
 TRACKS.forEach(t => { players[t.id] = document.querySelector("#" + t.id + " audio"); });
