@@ -6,635 +6,935 @@
    "id": "ch6",
    "name": "Part 1 · Travel, in practice",
    "at": "00:00",
-   "len": "15:58",
-   "secs": 957.958,
+   "len": "14:59",
+   "secs": 899.332,
    "file": "vol2-ch6.mp3"
   },
   {
    "id": "ch7",
    "name": "Part 2 · Six cities",
-   "at": "15:58",
-   "len": "16:30",
-   "secs": 990.446,
+   "at": "14:59",
+   "len": "15:34",
+   "secs": 933.595,
    "file": "vol2-ch7.mp3"
   },
   {
    "id": "ch8",
    "name": "Part 3 · The local table",
-   "at": "32:28",
-   "len": "10:24",
-   "secs": 624.446,
+   "at": "30:33",
+   "len": "09:46",
+   "secs": 585.614,
    "file": "vol2-ch8.mp3"
   },
   {
    "id": "ch9",
    "name": "Part 4 · Plans and the back matter",
-   "at": "42:53",
-   "len": "02:41",
-   "secs": 160.822,
+   "at": "40:19",
+   "len": "02:28",
+   "secs": 148.326,
    "file": "vol2-ch9.mp3"
   }
  ],
  "pages": {
   "1": {
    "at": "00:02",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 1.6,
+   "nextPageSec": 6.27
   },
   "3": {
    "at": "00:06",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 6.27,
+   "nextPageSec": 14.47
   },
   "4": {
    "at": "00:14",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 14.47,
+   "nextPageSec": 28.49
   },
   "5": {
    "at": "00:28",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 28.49,
+   "nextPageSec": 44.95
   },
   "6": {
    "at": "00:45",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 44.95,
+   "nextPageSec": 58.97
   },
   "7": {
    "at": "00:59",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 58.97,
+   "nextPageSec": 88.6
   },
   "8": {
    "at": "01:29",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 88.6,
+   "nextPageSec": 102.62
   },
   "9": {
    "at": "01:43",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 102.62,
+   "nextPageSec": 105.05
   },
   "10": {
    "at": "01:45",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 105.05,
+   "nextPageSec": 130.47
   },
   "11": {
    "at": "02:10",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 130.47,
+   "nextPageSec": 154.98
   },
   "12": {
    "at": "02:35",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 154.98,
+   "nextPageSec": 177.74
   },
   "13": {
    "at": "02:58",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 177.74,
+   "nextPageSec": 197.08
   },
   "14": {
    "at": "03:17",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 197.08,
+   "nextPageSec": 220.3
   },
   "15": {
    "at": "03:40",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 220.3,
+   "nextPageSec": 247.31
   },
   "16": {
    "at": "04:07",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 247.31,
+   "nextPageSec": 274.95
   },
   "17": {
    "at": "04:35",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 274.95,
+   "nextPageSec": 301.19
   },
   "18": {
    "at": "05:01",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 301.19,
+   "nextPageSec": 317.82
   },
   "19": {
    "at": "05:18",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 317.82,
+   "nextPageSec": 335.62
   },
   "20": {
    "at": "05:36",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 335.62,
+   "nextPageSec": 351.42
   },
   "21": {
    "at": "05:51",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 351.42,
+   "nextPageSec": 368.01
   },
   "22": {
    "at": "06:08",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 368.01,
+   "nextPageSec": 391.68
   },
   "23": {
    "at": "06:32",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 391.68,
+   "nextPageSec": 416.77
   },
   "24": {
    "at": "06:57",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 416.77,
+   "nextPageSec": 445.43
   },
   "25": {
    "at": "07:25",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 445.43,
+   "nextPageSec": 469.83
   },
   "26": {
    "at": "07:50",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 469.83,
+   "nextPageSec": 488.09
   },
   "27": {
    "at": "08:08",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 488.09,
+   "nextPageSec": 505.71
   },
   "28": {
    "at": "08:26",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 505.71,
+   "nextPageSec": 529.02
   },
   "29": {
    "at": "08:49",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 529.02,
+   "nextPageSec": 551.04
   },
   "30": {
    "at": "09:11",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 551.04,
+   "nextPageSec": 602.6
   },
   "31": {
    "at": "10:03",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 602.6,
+   "nextPageSec": 616.83
   },
   "32": {
    "at": "10:17",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 616.83,
+   "nextPageSec": 633.88
   },
   "33": {
    "at": "10:34",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 633.88,
+   "nextPageSec": 658.35
   },
   "34": {
    "at": "10:58",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 658.35,
+   "nextPageSec": 683.68
   },
   "35": {
    "at": "11:24",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 683.68,
+   "nextPageSec": 700.09
   },
   "36": {
    "at": "11:40",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 700.09,
+   "nextPageSec": 717.04
   },
   "37": {
    "at": "11:57",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 717.04,
+   "nextPageSec": 734.94
   },
   "38": {
    "at": "12:15",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 734.94,
+   "nextPageSec": 749.28
   },
   "39": {
    "at": "12:29",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 749.28,
+   "nextPageSec": 767.43
   },
   "40": {
    "at": "12:47",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 767.43,
+   "nextPageSec": 783.65
   },
   "41": {
    "at": "13:04",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 783.65,
+   "nextPageSec": 794.44
   },
   "42": {
    "at": "13:14",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 794.44,
+   "nextPageSec": 812.21
   },
   "43": {
    "at": "13:32",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 812.21,
+   "nextPageSec": 826.63
   },
   "44": {
    "at": "13:47",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 826.63,
+   "nextPageSec": 843.18
   },
   "45": {
    "at": "14:03",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 843.18,
+   "nextPageSec": 865.54
   },
   "46": {
    "at": "14:26",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 865.54,
+   "nextPageSec": 885.31
   },
   "47": {
    "at": "14:45",
-   "track": "ch6"
+   "track": "ch6",
+   "secs": 885.31,
+   "nextPageSec": 899.332
   },
   "49": {
    "at": "00:02",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 1.6,
+   "nextPageSec": 3.92
   },
   "51": {
    "at": "00:04",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 3.92,
+   "nextPageSec": 17.94
   },
   "52": {
    "at": "00:18",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 17.94,
+   "nextPageSec": 22.73
   },
   "53": {
    "at": "00:23",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 22.73,
+   "nextPageSec": 36.77
   },
   "54": {
    "at": "00:37",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 36.77,
+   "nextPageSec": 45.1
   },
   "55": {
    "at": "00:45",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 45.1,
+   "nextPageSec": 54.91
   },
   "56": {
    "at": "00:55",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 54.91,
+   "nextPageSec": 74.32
   },
   "57": {
    "at": "01:14",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 74.32,
+   "nextPageSec": 118.06
   },
   "58": {
    "at": "01:58",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 118.06,
+   "nextPageSec": 126.72
   },
   "59": {
    "at": "02:07",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 126.72,
+   "nextPageSec": 133.04
   },
   "60": {
    "at": "02:13",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 133.04,
+   "nextPageSec": 142.33
   },
   "61": {
    "at": "02:22",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 142.33,
+   "nextPageSec": 149.95
   },
   "62": {
    "at": "02:30",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 149.95,
+   "nextPageSec": 158.03
   },
   "63": {
    "at": "02:38",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 158.03,
+   "nextPageSec": 160.56
   },
   "64": {
    "at": "02:41",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 160.56,
+   "nextPageSec": 174.44
   },
   "65": {
    "at": "02:54",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 174.44,
+   "nextPageSec": 186.28
   },
   "66": {
    "at": "03:06",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 186.28,
+   "nextPageSec": 198.73
   },
   "67": {
    "at": "03:19",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 198.73,
+   "nextPageSec": 218.21
   },
   "68": {
    "at": "03:38",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 218.21,
+   "nextPageSec": 264.46
   },
   "69": {
    "at": "04:24",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 264.46,
+   "nextPageSec": 273.14
   },
   "70": {
    "at": "04:33",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 273.14,
+   "nextPageSec": 279.64
   },
   "71": {
    "at": "04:40",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 279.64,
+   "nextPageSec": 286.35
   },
   "72": {
    "at": "04:46",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 286.35,
+   "nextPageSec": 293.15
   },
   "73": {
    "at": "04:53",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 293.15,
+   "nextPageSec": 302.76
   },
   "74": {
    "at": "05:03",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 302.76,
+   "nextPageSec": 305.27
   },
   "75": {
    "at": "05:05",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 305.27,
+   "nextPageSec": 323.57
   },
   "76": {
    "at": "05:24",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 323.57,
+   "nextPageSec": 333.27
   },
   "77": {
    "at": "05:33",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 333.27,
+   "nextPageSec": 341.27
   },
   "78": {
    "at": "05:41",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 341.27,
+   "nextPageSec": 363.28
   },
   "79": {
    "at": "06:03",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 363.28,
+   "nextPageSec": 401.31
   },
   "80": {
    "at": "06:41",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 401.31,
+   "nextPageSec": 409.52
   },
   "81": {
    "at": "06:50",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 409.52,
+   "nextPageSec": 416.12
   },
   "82": {
    "at": "06:56",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 416.12,
+   "nextPageSec": 423.63
   },
   "83": {
    "at": "07:04",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 423.63,
+   "nextPageSec": 430.28
   },
   "84": {
    "at": "07:10",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 430.28,
+   "nextPageSec": 436.69
   },
   "85": {
    "at": "07:17",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 436.69,
+   "nextPageSec": 438.75
   },
   "86": {
    "at": "07:19",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 438.75,
+   "nextPageSec": 452.45
   },
   "87": {
    "at": "07:32",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 452.45,
+   "nextPageSec": 463.34
   },
   "88": {
    "at": "07:43",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 463.34,
+   "nextPageSec": 473.02
   },
   "89": {
    "at": "07:53",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 473.02,
+   "nextPageSec": 495.04
   },
   "90": {
    "at": "08:15",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 495.04,
+   "nextPageSec": 536.98
   },
   "91": {
    "at": "08:57",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 536.98,
+   "nextPageSec": 545.95
   },
   "92": {
    "at": "09:06",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 545.95,
+   "nextPageSec": 553.64
   },
   "93": {
    "at": "09:14",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 553.64,
+   "nextPageSec": 561.44
   },
   "94": {
    "at": "09:21",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 561.44,
+   "nextPageSec": 569.3
   },
   "95": {
    "at": "09:29",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 569.3,
+   "nextPageSec": 575.18
   },
   "96": {
    "at": "09:35",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 575.18,
+   "nextPageSec": 577.54
   },
   "97": {
    "at": "09:38",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 577.54,
+   "nextPageSec": 590.65
   },
   "98": {
    "at": "09:51",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 590.65,
+   "nextPageSec": 598.76
   },
   "99": {
    "at": "09:59",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 598.76,
+   "nextPageSec": 607.52
   },
   "100": {
    "at": "10:08",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 607.52,
+   "nextPageSec": 627.89
   },
   "101": {
    "at": "10:28",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 627.89,
+   "nextPageSec": 671.43
   },
   "102": {
    "at": "11:11",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 671.43,
+   "nextPageSec": 678.85
   },
   "103": {
    "at": "11:19",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 678.85,
+   "nextPageSec": 687.11
   },
   "104": {
    "at": "11:27",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 687.11,
+   "nextPageSec": 694.31
   },
   "105": {
    "at": "11:34",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 694.31,
+   "nextPageSec": 700.61
   },
   "106": {
    "at": "11:41",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 700.61,
+   "nextPageSec": 707.81
   },
   "107": {
    "at": "11:48",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 707.81,
+   "nextPageSec": 710.01
   },
   "108": {
    "at": "11:50",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 710.01,
+   "nextPageSec": 727.43
   },
   "109": {
    "at": "12:07",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 727.43,
+   "nextPageSec": 736.81
   },
   "110": {
    "at": "12:17",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 736.81,
+   "nextPageSec": 744.74
   },
   "111": {
    "at": "12:25",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 744.74,
+   "nextPageSec": 768.55
   },
   "112": {
    "at": "12:49",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 768.55,
+   "nextPageSec": 812.36
   },
   "113": {
    "at": "13:32",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 812.36,
+   "nextPageSec": 820.29
   },
   "114": {
    "at": "13:40",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 820.29,
+   "nextPageSec": 826.85
   },
   "115": {
    "at": "13:47",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 826.85,
+   "nextPageSec": 833.61
   },
   "116": {
    "at": "13:54",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 833.61,
+   "nextPageSec": 842.15
   },
   "117": {
    "at": "14:02",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 842.15,
+   "nextPageSec": 851.07
   },
   "118": {
    "at": "14:11",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 851.07,
+   "nextPageSec": 864.49
   },
   "119": {
    "at": "14:24",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 864.49,
+   "nextPageSec": 876.11
   },
   "121": {
    "at": "14:36",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 876.11,
+   "nextPageSec": 890.14
   },
   "122": {
    "at": "14:50",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 890.14,
+   "nextPageSec": 903.88
   },
   "123": {
    "at": "15:04",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 903.88,
+   "nextPageSec": 918.38
   },
   "124": {
    "at": "15:18",
-   "track": "ch7"
+   "track": "ch7",
+   "secs": 918.38,
+   "nextPageSec": 933.595
   },
   "125": {
    "at": "00:02",
-   "track": "ch8"
+   "track": "ch8",
+   "secs": 1.6,
+   "nextPageSec": 4.01
   },
   "126": {
    "at": "00:04",
-   "track": "ch8"
+   "track": "ch8",
+   "secs": 4.01,
+   "nextPageSec": 52.76
   },
   "127": {
    "at": "00:53",
-   "track": "ch8"
+   "track": "ch8",
+   "secs": 52.76,
+   "nextPageSec": 99.25
   },
   "128": {
    "at": "01:39",
-   "track": "ch8"
+   "track": "ch8",
+   "secs": 99.25,
+   "nextPageSec": 151.41
   },
   "129": {
    "at": "02:31",
-   "track": "ch8"
+   "track": "ch8",
+   "secs": 151.41,
+   "nextPageSec": 198.75
   },
   "130": {
    "at": "03:19",
-   "track": "ch8"
+   "track": "ch8",
+   "secs": 198.75,
+   "nextPageSec": 249.47
   },
   "131": {
    "at": "04:09",
-   "track": "ch8"
+   "track": "ch8",
+   "secs": 249.47,
+   "nextPageSec": 302.6
   },
   "132": {
    "at": "05:03",
-   "track": "ch8"
+   "track": "ch8",
+   "secs": 302.6,
+   "nextPageSec": 319.44
   },
   "133": {
    "at": "05:19",
-   "track": "ch8"
+   "track": "ch8",
+   "secs": 319.44,
+   "nextPageSec": 337.57
   },
   "134": {
    "at": "05:38",
-   "track": "ch8"
+   "track": "ch8",
+   "secs": 337.57,
+   "nextPageSec": 365.83
   },
   "135": {
    "at": "06:06",
-   "track": "ch8"
+   "track": "ch8",
+   "secs": 365.83,
+   "nextPageSec": 390.95
   },
   "136": {
    "at": "06:31",
-   "track": "ch8"
+   "track": "ch8",
+   "secs": 390.95,
+   "nextPageSec": 400.15
   },
   "137": {
    "at": "06:40",
-   "track": "ch8"
+   "track": "ch8",
+   "secs": 400.15,
+   "nextPageSec": 414.02
   },
   "138": {
    "at": "06:54",
-   "track": "ch8"
+   "track": "ch8",
+   "secs": 414.02,
+   "nextPageSec": 429.07
   },
   "139": {
    "at": "07:09",
-   "track": "ch8"
+   "track": "ch8",
+   "secs": 429.07,
+   "nextPageSec": 459.86
   },
   "140": {
    "at": "07:40",
-   "track": "ch8"
+   "track": "ch8",
+   "secs": 459.86,
+   "nextPageSec": 468.39
   },
   "141": {
    "at": "07:48",
-   "track": "ch8"
+   "track": "ch8",
+   "secs": 468.39,
+   "nextPageSec": 482.41
   },
   "142": {
    "at": "08:02",
-   "track": "ch8"
+   "track": "ch8",
+   "secs": 482.41,
+   "nextPageSec": 585.614
   },
   "143": {
    "at": "00:02",
-   "track": "ch9"
+   "track": "ch9",
+   "secs": 1.6,
+   "nextPageSec": 3.8
   },
   "144": {
    "at": "00:04",
-   "track": "ch9"
+   "track": "ch9",
+   "secs": 3.8,
+   "nextPageSec": 25.69
   },
   "145": {
    "at": "00:26",
-   "track": "ch9"
+   "track": "ch9",
+   "secs": 25.69,
+   "nextPageSec": 45.1
   },
   "146": {
    "at": "00:45",
-   "track": "ch9"
+   "track": "ch9",
+   "secs": 45.1,
+   "nextPageSec": 57.88
   },
   "147": {
    "at": "00:58",
-   "track": "ch9"
+   "track": "ch9",
+   "secs": 57.88,
+   "nextPageSec": 69.42
   },
   "148": {
    "at": "01:09",
-   "track": "ch9"
+   "track": "ch9",
+   "secs": 69.42,
+   "nextPageSec": 78.56
   },
   "149": {
    "at": "01:19",
-   "track": "ch9"
+   "track": "ch9",
+   "secs": 78.56,
+   "nextPageSec": 104.1
   },
   "153": {
    "at": "01:44",
-   "track": "ch9"
+   "track": "ch9",
+   "secs": 104.1,
+   "nextPageSec": 111.68
   },
   "154": {
    "at": "01:52",
-   "track": "ch9"
+   "track": "ch9",
+   "secs": 111.68,
+   "nextPageSec": 120.92
   },
   "155": {
    "at": "02:01",
-   "track": "ch9"
+   "track": "ch9",
+   "secs": 120.92,
+   "nextPageSec": 123.75
   },
   "156": {
    "at": "02:04",
-   "track": "ch9"
+   "track": "ch9",
+   "secs": 123.75,
+   "nextPageSec": 127.68
   },
   "157": {
    "at": "02:08",
-   "track": "ch9"
+   "track": "ch9",
+   "secs": 127.68,
+   "nextPageSec": 148.326
   }
  },
  "city_pages": {
@@ -647,7 +947,7 @@
  },
  "full": {
   "file": "vol2-full.mp3",
-  "len": "45:34"
+  "len": "42:47"
  },
  "note": "at = seconds into the edition's own track; tracks[].at = start in the full track"
 }

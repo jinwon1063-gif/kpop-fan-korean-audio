@@ -45,367 +45,440 @@
   "9": {
    "at": "00:02",
    "track": "ch1",
-   "secs": 1.6
+   "secs": 1.6,
+   "nextPageSec": 3.92
   },
   "11": {
    "at": "00:04",
    "track": "ch1",
-   "secs": 3.92
+   "secs": 3.92,
+   "nextPageSec": 15.83
   },
   "12": {
    "at": "00:16",
    "track": "ch1",
-   "secs": 15.83
+   "secs": 15.83,
+   "nextPageSec": 31.64
   },
   "13": {
    "at": "00:32",
    "track": "ch1",
-   "secs": 31.64
+   "secs": 31.64,
+   "nextPageSec": 43.9
   },
   "14": {
    "at": "00:44",
    "track": "ch1",
-   "secs": 43.9
+   "secs": 43.9,
+   "nextPageSec": 55.9
   },
   "15": {
    "at": "00:56",
    "track": "ch1",
-   "secs": 55.9
+   "secs": 55.9,
+   "nextPageSec": 63.51
   },
   "16": {
    "at": "01:04",
    "track": "ch1",
-   "secs": 63.51
+   "secs": 63.51,
+   "nextPageSec": 70.63
   },
   "17": {
    "at": "01:11",
    "track": "ch1",
-   "secs": 70.63
+   "secs": 70.63,
+   "nextPageSec": 74.05
   },
   "18": {
    "at": "01:14",
    "track": "ch1",
-   "secs": 74.05
+   "secs": 74.05,
+   "nextPageSec": 90.33
   },
   "19": {
    "at": "01:30",
    "track": "ch1",
-   "secs": 90.33
+   "secs": 90.33,
+   "nextPageSec": 105.94
   },
   "21": {
    "at": "01:46",
    "track": "ch1",
-   "secs": 105.94
+   "secs": 105.94,
+   "nextPageSec": 139.3
   },
   "22": {
    "at": "02:19",
    "track": "ch1",
-   "secs": 139.3
+   "secs": 139.3,
+   "nextPageSec": 174.58
   },
   "23": {
    "at": "02:55",
    "track": "ch1",
-   "secs": 174.58
+   "secs": 174.58,
+   "nextPageSec": 220.12
   },
   "36": {
    "at": "03:40",
    "track": "ch1",
-   "secs": 220.12
+   "secs": 220.12,
+   "nextPageSec": 248.06
   },
   "40": {
    "at": "04:08",
    "track": "ch1",
-   "secs": 248.06
+   "secs": 248.06,
+   "nextPageSec": 259.283
   },
   "42": {
    "at": "00:02",
    "track": "ch2",
-   "secs": 1.6
+   "secs": 1.6,
+   "nextPageSec": 32.11
   },
   "43": {
    "at": "00:32",
    "track": "ch2",
-   "secs": 32.11
+   "secs": 32.11,
+   "nextPageSec": 50.74
   },
   "44": {
    "at": "00:51",
    "track": "ch2",
-   "secs": 50.74
+   "secs": 50.74,
+   "nextPageSec": 71.43
   },
   "45": {
    "at": "01:11",
    "track": "ch2",
-   "secs": 71.43
+   "secs": 71.43,
+   "nextPageSec": 88.47
   },
   "46": {
    "at": "01:28",
    "track": "ch2",
-   "secs": 88.47
+   "secs": 88.47,
+   "nextPageSec": 106.83
   },
   "47": {
    "at": "01:47",
    "track": "ch2",
-   "secs": 106.83
+   "secs": 106.83,
+   "nextPageSec": 139.74
   },
   "48": {
    "at": "02:20",
    "track": "ch2",
-   "secs": 139.74
+   "secs": 139.74,
+   "nextPageSec": 172.21
   },
   "49": {
    "at": "02:52",
    "track": "ch2",
-   "secs": 172.21
+   "secs": 172.21,
+   "nextPageSec": 190.49
   },
   "50": {
    "at": "03:10",
    "track": "ch2",
-   "secs": 190.49
+   "secs": 190.49,
+   "nextPageSec": 208.48
   },
   "51": {
    "at": "03:28",
    "track": "ch2",
-   "secs": 208.48
+   "secs": 208.48,
+   "nextPageSec": 223.69
   },
   "52": {
    "at": "03:44",
    "track": "ch2",
-   "secs": 223.69
+   "secs": 223.69,
+   "nextPageSec": 237.9
   },
   "53": {
    "at": "03:58",
    "track": "ch2",
-   "secs": 237.9
+   "secs": 237.9,
+   "nextPageSec": 249.65
   },
   "54": {
    "at": "04:10",
    "track": "ch2",
-   "secs": 249.65
+   "secs": 249.65,
+   "nextPageSec": 261.39
   },
   "55": {
    "at": "04:21",
    "track": "ch2",
-   "secs": 261.39
+   "secs": 261.39,
+   "nextPageSec": 280.33
   },
   "56": {
    "at": "04:40",
    "track": "ch2",
-   "secs": 280.33
+   "secs": 280.33,
+   "nextPageSec": 356.05
   },
   "57": {
    "at": "05:56",
    "track": "ch2",
-   "secs": 356.05
+   "secs": 356.05,
+   "nextPageSec": 403.68
   },
   "58": {
    "at": "06:44",
    "track": "ch2",
-   "secs": 403.68
+   "secs": 403.68,
+   "nextPageSec": 421.99
   },
   "59": {
    "at": "07:02",
    "track": "ch2",
-   "secs": 421.99
+   "secs": 421.99,
+   "nextPageSec": 441.43
   },
   "60": {
    "at": "07:21",
    "track": "ch2",
-   "secs": 441.43
+   "secs": 441.43,
+   "nextPageSec": 459.52
   },
   "61": {
    "at": "07:40",
    "track": "ch2",
-   "secs": 459.52
+   "secs": 459.52,
+   "nextPageSec": 479.17
   },
   "62": {
    "at": "07:59",
    "track": "ch2",
-   "secs": 479.17
+   "secs": 479.17,
+   "nextPageSec": 496.28
   },
   "63": {
    "at": "08:16",
    "track": "ch2",
-   "secs": 496.28
+   "secs": 496.28,
+   "nextPageSec": 513.92
   },
   "64": {
    "at": "08:34",
    "track": "ch2",
-   "secs": 513.92
+   "secs": 513.92,
+   "nextPageSec": 541.67
   },
   "65": {
    "at": "09:02",
    "track": "ch2",
-   "secs": 541.67
+   "secs": 541.67,
+   "nextPageSec": 571.448
   },
   "67": {
    "at": "00:02",
    "track": "ch3",
-   "secs": 1.6
+   "secs": 1.6,
+   "nextPageSec": 3.99
   },
   "68": {
    "at": "00:04",
    "track": "ch3",
-   "secs": 3.99
+   "secs": 3.99,
+   "nextPageSec": 19.8
   },
   "69": {
    "at": "00:20",
    "track": "ch3",
-   "secs": 19.8
+   "secs": 19.8,
+   "nextPageSec": 35.92
   },
   "70": {
    "at": "00:36",
    "track": "ch3",
-   "secs": 35.92
+   "secs": 35.92,
+   "nextPageSec": 38.11
   },
   "71": {
    "at": "00:38",
    "track": "ch3",
-   "secs": 38.11
+   "secs": 38.11,
+   "nextPageSec": 70.83
   },
   "72": {
    "at": "01:11",
    "track": "ch3",
-   "secs": 70.83
+   "secs": 70.83,
+   "nextPageSec": 104.3
   },
   "78": {
    "at": "01:44",
    "track": "ch3",
-   "secs": 104.3
+   "secs": 104.3,
+   "nextPageSec": 106.76
   },
   "79": {
    "at": "01:47",
    "track": "ch3",
-   "secs": 106.76
+   "secs": 106.76,
+   "nextPageSec": 139.92
   },
   "80": {
    "at": "02:20",
    "track": "ch3",
-   "secs": 139.92
+   "secs": 139.92,
+   "nextPageSec": 176.46
   },
   "86": {
    "at": "02:56",
    "track": "ch3",
-   "secs": 176.46
+   "secs": 176.46,
+   "nextPageSec": 178.82
   },
   "87": {
    "at": "02:59",
    "track": "ch3",
-   "secs": 178.82
+   "secs": 178.82,
+   "nextPageSec": 205.59
   },
   "88": {
    "at": "03:26",
    "track": "ch3",
-   "secs": 205.59
+   "secs": 205.59,
+   "nextPageSec": 241.84
   },
   "94": {
    "at": "04:02",
    "track": "ch3",
-   "secs": 241.84
+   "secs": 241.84,
+   "nextPageSec": 244.23
   },
   "95": {
    "at": "04:04",
    "track": "ch3",
-   "secs": 244.23
+   "secs": 244.23,
+   "nextPageSec": 277.32
   },
   "96": {
    "at": "04:37",
    "track": "ch3",
-   "secs": 277.32
+   "secs": 277.32,
+   "nextPageSec": 310.25
   },
   "102": {
    "at": "05:10",
    "track": "ch3",
-   "secs": 310.25
+   "secs": 310.25,
+   "nextPageSec": 312.88
   },
   "103": {
    "at": "05:13",
    "track": "ch3",
-   "secs": 312.88
+   "secs": 312.88,
+   "nextPageSec": 344.07
   },
   "108": {
    "at": "05:44",
    "track": "ch3",
-   "secs": 344.07
+   "secs": 344.07,
+   "nextPageSec": 364.86
   },
   "109": {
    "at": "06:05",
    "track": "ch3",
-   "secs": 364.86
+   "secs": 364.86,
+   "nextPageSec": 392.93
   },
   "110": {
    "at": "06:33",
    "track": "ch3",
-   "secs": 392.93
+   "secs": 392.93,
+   "nextPageSec": 427.065
   },
   "114": {
    "at": "00:02",
    "track": "ch4",
-   "secs": 1.6
+   "secs": 1.6,
+   "nextPageSec": 29.34
   },
   "115": {
    "at": "00:29",
    "track": "ch4",
-   "secs": 29.34
+   "secs": 29.34,
+   "nextPageSec": 69.18
   },
   "116": {
    "at": "01:09",
    "track": "ch4",
-   "secs": 69.18
+   "secs": 69.18,
+   "nextPageSec": 96.26
   },
   "117": {
    "at": "01:36",
    "track": "ch4",
-   "secs": 96.26
+   "secs": 96.26,
+   "nextPageSec": 130.2
   },
   "118": {
    "at": "02:10",
    "track": "ch4",
-   "secs": 130.2
+   "secs": 130.2,
+   "nextPageSec": 180.67
   },
   "119": {
    "at": "03:01",
    "track": "ch4",
-   "secs": 180.67
+   "secs": 180.67,
+   "nextPageSec": 202.23
   },
   "120": {
    "at": "03:22",
    "track": "ch4",
-   "secs": 202.23
+   "secs": 202.23,
+   "nextPageSec": 261.34
   },
   "121": {
    "at": "04:21",
    "track": "ch4",
-   "secs": 261.34
+   "secs": 261.34,
+   "nextPageSec": 320.16
   },
   "123": {
    "at": "05:20",
    "track": "ch4",
-   "secs": 320.16
+   "secs": 320.16,
+   "nextPageSec": 392.598
   },
   "124": {
    "at": "00:02",
    "track": "ch5",
-   "secs": 1.6
+   "secs": 1.6,
+   "nextPageSec": 16.67
   },
   "125": {
    "at": "00:17",
    "track": "ch5",
-   "secs": 16.67
+   "secs": 16.67,
+   "nextPageSec": 18.98
   },
   "126": {
    "at": "00:19",
    "track": "ch5",
-   "secs": 18.98
+   "secs": 18.98,
+   "nextPageSec": 68.17
   },
   "133": {
    "at": "01:08",
    "track": "ch5",
-   "secs": 68.17
+   "secs": 68.17,
+   "nextPageSec": 92.41
   },
   "134": {
    "at": "01:32",
    "track": "ch5",
-   "secs": 92.41
+   "secs": 92.41,
+   "nextPageSec": 95.021
   }
  },
  "full": {

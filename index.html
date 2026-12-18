@@ -30,6 +30,10 @@
  select{padding:6px 8px;border:1px solid #BFAFD6;border-radius:8px;background:#fff}
  button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:7px 12px}
  .now{color:var(--acc);font-weight:700}
+ .looping{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;font-size:13px;color:var(--mid)}
+ .looping button{background:#fff;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer}
+ .looping button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+ #loopstat{color:var(--mid);font-size:13px}
  footer{color:var(--grey);font-size:13px;border-top:1px solid #DCD2EE;margin-top:26px;padding-top:14px}
  code{background:var(--tint);padding:1px 5px;border-radius:4px;font-size:13px}
 </style>
@@ -50,6 +54,12 @@
  <span id="tell" class="now"></span>
  <div style="margin-top:6px;color:#3B2A57;font-size:13px">
   The headphone time printed on a page of the book is the same time here.</div>
+ <div class="looping" id="looping">
+  <span>Repeat the picked page at 1.0x:</span>
+  <button type="button" data-n="5" class="on" title="Repeat this page 5 times (default)">5회 반복 (기본)</button>
+  <button type="button" data-n="10" title="Intensive listening: repeat this page 10 times">10회 집중듣기</button>
+  <span id="loopstat"></span>
+ </div>
 </div>
 <div id="tracks"></div>
 <footer>
@@ -60,7 +70,7 @@
 </footer>
 </div></main>
 <script>
-const DATA = {"tracks": [{"id": "ch1", "name": "Part 1", "at": "00:00", "len": "04:19", "secs": 259.283, "file": "kpop-fan-korean-ch1.mp3"}, {"id": "ch2", "name": "Part 2", "at": "04:19", "len": "09:31", "secs": 571.448, "file": "kpop-fan-korean-ch2.mp3"}, {"id": "ch3", "name": "Part 3", "at": "13:51", "len": "07:07", "secs": 427.065, "file": "kpop-fan-korean-ch3.mp3"}, {"id": "ch4", "name": "Part 4", "at": "20:58", "len": "06:33", "secs": 392.598, "file": "kpop-fan-korean-ch4.mp3"}, {"id": "ch5", "name": "Part 5", "at": "27:30", "len": "01:35", "secs": 95.021, "file": "kpop-fan-korean-ch5.mp3"}], "full": {"file": "kpop-fan-korean-full.mp3", "len": "29:05"}, "pages": {"9": ["00:02", "ch1"], "11": ["00:04", "ch1"], "12": ["00:16", "ch1"], "13": ["00:32", "ch1"], "14": ["00:44", "ch1"], "15": ["00:56", "ch1"], "16": ["01:04", "ch1"], "17": ["01:11", "ch1"], "18": ["01:14", "ch1"], "19": ["01:30", "ch1"], "21": ["01:46", "ch1"], "22": ["02:19", "ch1"], "23": ["02:55", "ch1"], "36": ["03:40", "ch1"], "40": ["04:08", "ch1"], "42": ["00:02", "ch2"], "43": ["00:32", "ch2"], "44": ["00:51", "ch2"], "45": ["01:11", "ch2"], "46": ["01:28", "ch2"], "47": ["01:47", "ch2"], "48": ["02:20", "ch2"], "49": ["02:52", "ch2"], "50": ["03:10", "ch2"], "51": ["03:28", "ch2"], "52": ["03:44", "ch2"], "53": ["03:58", "ch2"], "54": ["04:10", "ch2"], "55": ["04:21", "ch2"], "56": ["04:40", "ch2"], "57": ["05:56", "ch2"], "58": ["06:44", "ch2"], "59": ["07:02", "ch2"], "60": ["07:21", "ch2"], "61": ["07:40", "ch2"], "62": ["07:59", "ch2"], "63": ["08:16", "ch2"], "64": ["08:34", "ch2"], "65": ["09:02", "ch2"], "67": ["00:02", "ch3"], "68": ["00:04", "ch3"], "69": ["00:20", "ch3"], "70": ["00:36", "ch3"], "71": ["00:38", "ch3"], "72": ["01:11", "ch3"], "78": ["01:44", "ch3"], "79": ["01:47", "ch3"], "80": ["02:20", "ch3"], "86": ["02:56", "ch3"], "87": ["02:59", "ch3"], "88": ["03:26", "ch3"], "94": ["04:02", "ch3"], "95": ["04:04", "ch3"], "96": ["04:37", "ch3"], "102": ["05:10", "ch3"], "103": ["05:13", "ch3"], "108": ["05:44", "ch3"], "109": ["06:05", "ch3"], "110": ["06:33", "ch3"], "114": ["00:02", "ch4"], "115": ["00:29", "ch4"], "116": ["01:09", "ch4"], "117": ["01:36", "ch4"], "118": ["02:10", "ch4"], "119": ["03:01", "ch4"], "120": ["03:22", "ch4"], "121": ["04:21", "ch4"], "123": ["05:20", "ch4"], "124": ["00:02", "ch5"], "125": ["00:17", "ch5"], "126": ["00:19", "ch5"], "133": ["01:08", "ch5"], "134": ["01:32", "ch5"]}};
+const DATA = {"tracks": [{"id": "ch1", "name": "Part 1", "at": "00:00", "len": "04:19", "secs": 259.283, "file": "kpop-fan-korean-ch1.mp3"}, {"id": "ch2", "name": "Part 2", "at": "04:19", "len": "09:31", "secs": 571.448, "file": "kpop-fan-korean-ch2.mp3"}, {"id": "ch3", "name": "Part 3", "at": "13:51", "len": "07:07", "secs": 427.065, "file": "kpop-fan-korean-ch3.mp3"}, {"id": "ch4", "name": "Part 4", "at": "20:58", "len": "06:33", "secs": 392.598, "file": "kpop-fan-korean-ch4.mp3"}, {"id": "ch5", "name": "Part 5", "at": "27:30", "len": "01:35", "secs": 95.021, "file": "kpop-fan-korean-ch5.mp3"}], "full": {"file": "kpop-fan-korean-full.mp3", "len": "29:05"}, "pages": {"9": ["00:02", "ch1", 1.6, 3.92], "11": ["00:04", "ch1", 3.92, 15.83], "12": ["00:16", "ch1", 15.83, 31.64], "13": ["00:32", "ch1", 31.64, 43.9], "14": ["00:44", "ch1", 43.9, 55.9], "15": ["00:56", "ch1", 55.9, 63.51], "16": ["01:04", "ch1", 63.51, 70.63], "17": ["01:11", "ch1", 70.63, 74.05], "18": ["01:14", "ch1", 74.05, 90.33], "19": ["01:30", "ch1", 90.33, 105.94], "21": ["01:46", "ch1", 105.94, 139.3], "22": ["02:19", "ch1", 139.3, 174.58], "23": ["02:55", "ch1", 174.58, 220.12], "36": ["03:40", "ch1", 220.12, 248.06], "40": ["04:08", "ch1", 248.06, 259.283], "42": ["00:02", "ch2", 1.6, 32.11], "43": ["00:32", "ch2", 32.11, 50.74], "44": ["00:51", "ch2", 50.74, 71.43], "45": ["01:11", "ch2", 71.43, 88.47], "46": ["01:28", "ch2", 88.47, 106.83], "47": ["01:47", "ch2", 106.83, 139.74], "48": ["02:20", "ch2", 139.74, 172.21], "49": ["02:52", "ch2", 172.21, 190.49], "50": ["03:10", "ch2", 190.49, 208.48], "51": ["03:28", "ch2", 208.48, 223.69], "52": ["03:44", "ch2", 223.69, 237.9], "53": ["03:58", "ch2", 237.9, 249.65], "54": ["04:10", "ch2", 249.65, 261.39], "55": ["04:21", "ch2", 261.39, 280.33], "56": ["04:40", "ch2", 280.33, 356.05], "57": ["05:56", "ch2", 356.05, 403.68], "58": ["06:44", "ch2", 403.68, 421.99], "59": ["07:02", "ch2", 421.99, 441.43], "60": ["07:21", "ch2", 441.43, 459.52], "61": ["07:40", "ch2", 459.52, 479.17], "62": ["07:59", "ch2", 479.17, 496.28], "63": ["08:16", "ch2", 496.28, 513.92], "64": ["08:34", "ch2", 513.92, 541.67], "65": ["09:02", "ch2", 541.67, 571.448], "67": ["00:02", "ch3", 1.6, 3.99], "68": ["00:04", "ch3", 3.99, 19.8], "69": ["00:20", "ch3", 19.8, 35.92], "70": ["00:36", "ch3", 35.92, 38.11], "71": ["00:38", "ch3", 38.11, 70.83], "72": ["01:11", "ch3", 70.83, 104.3], "78": ["01:44", "ch3", 104.3, 106.76], "79": ["01:47", "ch3", 106.76, 139.92], "80": ["02:20", "ch3", 139.92, 176.46], "86": ["02:56", "ch3", 176.46, 178.82], "87": ["02:59", "ch3", 178.82, 205.59], "88": ["03:26", "ch3", 205.59, 241.84], "94": ["04:02", "ch3", 241.84, 244.23], "95": ["04:04", "ch3", 244.23, 277.32], "96": ["04:37", "ch3", 277.32, 310.25], "102": ["05:10", "ch3", 310.25, 312.88], "103": ["05:13", "ch3", 312.88, 344.07], "108": ["05:44", "ch3", 344.07, 364.86], "109": ["06:05", "ch3", 364.86, 392.93], "110": ["06:33", "ch3", 392.93, 427.065], "114": ["00:02", "ch4", 1.6, 29.34], "115": ["00:29", "ch4", 29.34, 69.18], "116": ["01:09", "ch4", 69.18, 96.26], "117": ["01:36", "ch4", 96.26, 130.2], "118": ["02:10", "ch4", 130.2, 180.67], "119": ["03:01", "ch4", 180.67, 202.23], "120": ["03:22", "ch4", 202.23, 261.34], "121": ["04:21", "ch4", 261.34, 320.16], "123": ["05:20", "ch4", 320.16, 392.598], "124": ["00:02", "ch5", 1.6, 16.67], "125": ["00:17", "ch5", 16.67, 18.98], "126": ["00:19", "ch5", 18.98, 68.17], "133": ["01:08", "ch5", 68.17, 92.41], "134": ["01:32", "ch5", 92.41, 95.021]}};
 const base = location.href.replace(/[^/]*$/, "");
 const players = {};
 const chips = document.getElementById("chips");
@@ -103,26 +113,71 @@ Object.keys(DATA.pages).sort((a,b)=>a-b).forEach(p => {
 });
 
 function secs(t){const m=t.split(":");return (+m[0])*60 + (+m[1]);}
+function hhmm(sec){const m=Math.floor(sec/60), s=Math.floor(sec%60); return m + ":" + (s<10?"0":"") + s;}
+
+let repeatN = 5;
+let loop = null;      // {track, start, end, total, count, page}
+let tick = null;
+function setRepeat(n){
+  repeatN = n;
+  document.querySelectorAll("#looping button").forEach(b => b.classList.toggle("on", (+b.dataset.n) === n));
+  if (loop) { loop.total = n; if (loop.count > n) loop.count = n; }
+  showLoop();
+}
+function showLoop(){
+  const el = document.getElementById("loopstat"); if (!el) return;
+  el.textContent = loop ? ("p." + loop.page + " · " + hhmm(loop.start) + "–" + hhmm(loop.end) + " · " + loop.count + "/" + loop.total) : "";
+}
+function stopLoop(){ loop = null; if (tick) { clearInterval(tick); tick = null; } showLoop(); }
+function startTick(){
+  if (tick) clearInterval(tick);
+  tick = setInterval(() => {
+    if (!loop) return;
+    const au = players[loop.track];
+    if (!au || au.paused) return;
+    if (au.currentTime >= loop.end - 0.02) {
+      if (loop.count < loop.total) { loop.count += 1; au.currentTime = loop.start; showLoop(); }
+      else { au.pause(); au.currentTime = loop.end; stopLoop(); }
+    }
+  }, 40);
+}
+function playPage(p, scroll){
+  const ent = DATA.pages[p]; if (!ent) return null;
+  const au = players[ent[1]] || players.full; if (!au) return null;
+  const start = (ent.length > 2 && ent[2] != null) ? ent[2] : secs(ent[0]);
+  const end = (ent.length > 3 && ent[3] != null) ? ent[3] : null;
+  document.querySelectorAll("audio").forEach(a=>a.pause());
+  if (end != null) {
+    loop = {track: ent[1], start: start + 0.03, end: end, total: repeatN, count: 1, page: String(p)};
+    au.currentTime = loop.start;
+    startTick();
+  } else {
+    stopLoop();
+    au.currentTime = start + 0.05;
+  }
+  au.play().catch(()=>{});
+  showLoop();
+  if (scroll) au.scrollIntoView({block:"center", behavior:"smooth"});
+  return au;
+}
+
+document.querySelectorAll("#looping button").forEach(b => { b.onclick = () => setRepeat(+b.dataset.n); });
 
 document.getElementById("go").onclick = () => {
   const p = sel.value; if(!p) return;
   const [at, ch] = DATA.pages[p];
-  const au = players[ch] || players.full;
-  document.querySelectorAll("audio").forEach(a=>a.pause());
-  au.currentTime = secs(at) + 0.05;
-  au.play().catch(()=>{});
+  playPage(p, true);
   document.getElementById("tell").textContent = "p." + p + " · " + at + " · " + ch;
-  au.scrollIntoView({block:"center", behavior:"smooth"});
 };
 
 function jump(){
   const h = location.hash.slice(1);
   if(!h) return;
   if(h.startsWith("p") && DATA.pages[h.slice(1)]){
-    const [at, ch] = DATA.pages[h.slice(1)];
-    const au = players[ch]; if(au){au.currentTime = secs(at)+0.05;}
-    document.getElementById(h).scrollIntoView({block:"center"});
+    playPage(h.slice(1), false);
   }
+  const el = document.getElementById(h);
+  if (el) el.scrollIntoView({block:"center"});
 }
 window.addEventListener("hashchange", jump);
 jump();

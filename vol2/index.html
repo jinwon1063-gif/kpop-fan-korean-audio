@@ -25,10 +25,15 @@
  .len{color:var(--grey);font-size:13px;font-weight:400}
  .track p,.town p{margin:6px 0 8px;color:var(--mid);font-size:14px}
  audio{width:100%;margin-top:4px}
- button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 13px;font:inherit}
+ button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 13px;font:inherit;cursor:pointer}
  select{padding:6px 8px;border:1px solid #BFAFD6;border-radius:8px;background:#fff;font:inherit}
  .jump{margin:0 0 18px;padding:12px 14px;background:var(--tint);border-radius:10px;font-size:14px}
  .now{color:var(--acc);font-weight:700;margin-left:6px}
+ .looping{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;font-size:13px;color:var(--mid)}
+ .looping button{background:#fff;color:var(--acc);border:1px solid var(--acc);border-radius:999px;
+                 padding:6px 13px;font-size:13px}
+ .looping button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+ #loopstat{color:var(--mid);font-size:13px}
  h3{margin:24px 0 8px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#7E6A9E}
  footer{color:var(--grey);font-size:13px;border-top:1px solid #DCD2EE;margin-top:24px;padding-top:14px}
  code{background:var(--tint);padding:1px 5px;border-radius:4px;font-size:13px}
@@ -205,23 +210,29 @@
  <button id="go">Play from there</button>
  <span id="tell" class="now"></span>
  <div style="margin-top:6px;color:#3B2A57;font-size:13px">
-  The headphone time printed at the foot of a page is the same time here.</div>
+  The headphone time printed at the top of a page is the same time here.</div>
+ <div class="looping" id="looping">
+  <span>Repeat the picked page at 1.0x:</span>
+  <button type="button" data-n="5" class="on" title="Repeat this page 5 times (default)">5회 반복 (기본)</button>
+  <button type="button" data-n="10" title="Intensive listening: repeat this page 10 times">10회 집중듣기</button>
+  <span id="loopstat"></span>
+ </div>
 </div>
 <h3>Tracks</h3>
 <section class="track" id="ch6">
- <h2>Part 1 · Travel, in practice <span class="len">15:58 · starts p.1</span></h2>
+ <h2>Part 1 · Travel, in practice <span class="len">14:59 · starts p.1</span></h2>
  <p class="ko">00:02 into this track is page 1 of the book.</p>
  <audio controls preload="none" src="vol2-ch6.mp3"></audio>
 </section><section class="track" id="ch7">
- <h2>Part 2 · Six cities <span class="len">16:30 · starts p.49</span></h2>
+ <h2>Part 2 · Six cities <span class="len">15:34 · starts p.49</span></h2>
  <p class="ko">00:02 into this track is page 49 of the book.</p>
  <audio controls preload="none" src="vol2-ch7.mp3"></audio>
 </section><section class="track" id="ch8">
- <h2>Part 3 · The local table <span class="len">10:24 · starts p.125</span></h2>
+ <h2>Part 3 · The local table <span class="len">09:46 · starts p.125</span></h2>
  <p class="ko">00:02 into this track is page 125 of the book.</p>
  <audio controls preload="none" src="vol2-ch8.mp3"></audio>
 </section><section class="track" id="ch9">
- <h2>Part 4 · Plans and the back matter <span class="len">02:41 · starts p.143</span></h2>
+ <h2>Part 4 · Plans and the back matter <span class="len">02:28 · starts p.143</span></h2>
  <p class="ko">00:02 into this track is page 143 of the book.</p>
  <audio controls preload="none" src="vol2-ch9.mp3"></audio>
 </section>
@@ -229,30 +240,30 @@
 <section class="town" id="ch7-gangneung">
  <h2>강릉 Gangneung <span class="len">00:18 · p.52</span></h2>
  <p>sea · coffee · sunrise</p>
- <button data-at="00:18" data-track="ch7">Play Gangneung from here</button>
+ <button data-page="52">Play Gangneung from here</button>
 </section><section class="town" id="ch7-sokcho">
  <h2>속초 Sokcho <span class="len">02:38 · p.63</span></h2>
  <p>mountain · harbour · ferry</p>
- <button data-at="02:38" data-track="ch7">Play Sokcho from here</button>
+ <button data-page="63">Play Sokcho from here</button>
 </section><section class="town" id="ch7-jeongseon">
  <h2>정선 Jeongseon <span class="len">05:03 · p.74</span></h2>
  <p>market · two rivers · song</p>
- <button data-at="05:03" data-track="ch7">Play Jeongseon from here</button>
+ <button data-page="74">Play Jeongseon from here</button>
 </section><section class="town" id="ch7-buyeo">
  <h2>부여 Buyeo <span class="len">07:17 · p.85</span></h2>
  <p>fortress · pond · river</p>
- <button data-at="07:17" data-track="ch7">Play Buyeo from here</button>
+ <button data-page="85">Play Buyeo from here</button>
 </section><section class="town" id="ch7-namwon">
  <h2>남원 Namwon <span class="len">09:35 · p.96</span></h2>
  <p>pavilion · story · plain</p>
- <button data-at="09:35" data-track="ch7">Play Namwon from here</button>
+ <button data-page="96">Play Namwon from here</button>
 </section><section class="town" id="ch7-gurye">
  <h2>구례 Gurye <span class="len">11:48 · p.107</span></h2>
  <p>river · valley · temple</p>
- <button data-at="11:48" data-track="ch7">Play Gurye from here</button>
+ <button data-page="107">Play Gurye from here</button>
 </section>
 <section class="track" id="full">
- <h2>All four in one file <span class="len">45:34</span></h2>
+ <h2>All four in one file <span class="len">42:47</span></h2>
  <audio controls preload="none" src="vol2-full.mp3"></audio>
 </section>
 <footer>
@@ -264,37 +275,87 @@
 </footer>
 </div></main>
 <script>
-const TRACKS = [{"id": "ch6", "len": "15:58", "file": "vol2-ch6.mp3"}, {"id": "ch7", "len": "16:30", "file": "vol2-ch7.mp3"}, {"id": "ch8", "len": "10:24", "file": "vol2-ch8.mp3"}, {"id": "ch9", "len": "02:41", "file": "vol2-ch9.mp3"}];
-const PAGES = {"1": ["00:02", "ch6"], "3": ["00:06", "ch6"], "4": ["00:14", "ch6"], "5": ["00:28", "ch6"], "6": ["00:45", "ch6"], "7": ["00:59", "ch6"], "8": ["01:29", "ch6"], "9": ["01:43", "ch6"], "10": ["01:45", "ch6"], "11": ["02:10", "ch6"], "12": ["02:35", "ch6"], "13": ["02:58", "ch6"], "14": ["03:17", "ch6"], "15": ["03:40", "ch6"], "16": ["04:07", "ch6"], "17": ["04:35", "ch6"], "18": ["05:01", "ch6"], "19": ["05:18", "ch6"], "20": ["05:36", "ch6"], "21": ["05:51", "ch6"], "22": ["06:08", "ch6"], "23": ["06:32", "ch6"], "24": ["06:57", "ch6"], "25": ["07:25", "ch6"], "26": ["07:50", "ch6"], "27": ["08:08", "ch6"], "28": ["08:26", "ch6"], "29": ["08:49", "ch6"], "30": ["09:11", "ch6"], "31": ["10:03", "ch6"], "32": ["10:17", "ch6"], "33": ["10:34", "ch6"], "34": ["10:58", "ch6"], "35": ["11:24", "ch6"], "36": ["11:40", "ch6"], "37": ["11:57", "ch6"], "38": ["12:15", "ch6"], "39": ["12:29", "ch6"], "40": ["12:47", "ch6"], "41": ["13:04", "ch6"], "42": ["13:14", "ch6"], "43": ["13:32", "ch6"], "44": ["13:47", "ch6"], "45": ["14:03", "ch6"], "46": ["14:26", "ch6"], "47": ["14:45", "ch6"], "49": ["00:02", "ch7"], "51": ["00:04", "ch7"], "52": ["00:18", "ch7"], "53": ["00:23", "ch7"], "54": ["00:37", "ch7"], "55": ["00:45", "ch7"], "56": ["00:55", "ch7"], "57": ["01:14", "ch7"], "58": ["01:58", "ch7"], "59": ["02:07", "ch7"], "60": ["02:13", "ch7"], "61": ["02:22", "ch7"], "62": ["02:30", "ch7"], "63": ["02:38", "ch7"], "64": ["02:41", "ch7"], "65": ["02:54", "ch7"], "66": ["03:06", "ch7"], "67": ["03:19", "ch7"], "68": ["03:38", "ch7"], "69": ["04:24", "ch7"], "70": ["04:33", "ch7"], "71": ["04:40", "ch7"], "72": ["04:46", "ch7"], "73": ["04:53", "ch7"], "74": ["05:03", "ch7"], "75": ["05:05", "ch7"], "76": ["05:24", "ch7"], "77": ["05:33", "ch7"], "78": ["05:41", "ch7"], "79": ["06:03", "ch7"], "80": ["06:41", "ch7"], "81": ["06:50", "ch7"], "82": ["06:56", "ch7"], "83": ["07:04", "ch7"], "84": ["07:10", "ch7"], "85": ["07:17", "ch7"], "86": ["07:19", "ch7"], "87": ["07:32", "ch7"], "88": ["07:43", "ch7"], "89": ["07:53", "ch7"], "90": ["08:15", "ch7"], "91": ["08:57", "ch7"], "92": ["09:06", "ch7"], "93": ["09:14", "ch7"], "94": ["09:21", "ch7"], "95": ["09:29", "ch7"], "96": ["09:35", "ch7"], "97": ["09:38", "ch7"], "98": ["09:51", "ch7"], "99": ["09:59", "ch7"], "100": ["10:08", "ch7"], "101": ["10:28", "ch7"], "102": ["11:11", "ch7"], "103": ["11:19", "ch7"], "104": ["11:27", "ch7"], "105": ["11:34", "ch7"], "106": ["11:41", "ch7"], "107": ["11:48", "ch7"], "108": ["11:50", "ch7"], "109": ["12:07", "ch7"], "110": ["12:17", "ch7"], "111": ["12:25", "ch7"], "112": ["12:49", "ch7"], "113": ["13:32", "ch7"], "114": ["13:40", "ch7"], "115": ["13:47", "ch7"], "116": ["13:54", "ch7"], "117": ["14:02", "ch7"], "118": ["14:11", "ch7"], "119": ["14:24", "ch7"], "121": ["14:36", "ch7"], "122": ["14:50", "ch7"], "123": ["15:04", "ch7"], "124": ["15:18", "ch7"], "125": ["00:02", "ch8"], "126": ["00:04", "ch8"], "127": ["00:53", "ch8"], "128": ["01:39", "ch8"], "129": ["02:31", "ch8"], "130": ["03:19", "ch8"], "131": ["04:09", "ch8"], "132": ["05:03", "ch8"], "133": ["05:19", "ch8"], "134": ["05:38", "ch8"], "135": ["06:06", "ch8"], "136": ["06:31", "ch8"], "137": ["06:40", "ch8"], "138": ["06:54", "ch8"], "139": ["07:09", "ch8"], "140": ["07:40", "ch8"], "141": ["07:48", "ch8"], "142": ["08:02", "ch8"], "143": ["00:02", "ch9"], "144": ["00:04", "ch9"], "145": ["00:26", "ch9"], "146": ["00:45", "ch9"], "147": ["00:58", "ch9"], "148": ["01:09", "ch9"], "149": ["01:19", "ch9"], "153": ["01:44", "ch9"], "154": ["01:52", "ch9"], "155": ["02:01", "ch9"], "156": ["02:04", "ch9"], "157": ["02:08", "ch9"]};
+const TRACKS = [{"id": "ch6", "len": "14:59", "file": "vol2-ch6.mp3"}, {"id": "ch7", "len": "15:34", "file": "vol2-ch7.mp3"}, {"id": "ch8", "len": "09:46", "file": "vol2-ch8.mp3"}, {"id": "ch9", "len": "02:28", "file": "vol2-ch9.mp3"}];
+const PAGES = {"1": ["00:02", "ch6", 1.6, 6.27], "3": ["00:06", "ch6", 6.27, 14.47], "4": ["00:14", "ch6", 14.47, 28.49], "5": ["00:28", "ch6", 28.49, 44.95], "6": ["00:45", "ch6", 44.95, 58.97], "7": ["00:59", "ch6", 58.97, 88.6], "8": ["01:29", "ch6", 88.6, 102.62], "9": ["01:43", "ch6", 102.62, 105.05], "10": ["01:45", "ch6", 105.05, 130.47], "11": ["02:10", "ch6", 130.47, 154.98], "12": ["02:35", "ch6", 154.98, 177.74], "13": ["02:58", "ch6", 177.74, 197.08], "14": ["03:17", "ch6", 197.08, 220.3], "15": ["03:40", "ch6", 220.3, 247.31], "16": ["04:07", "ch6", 247.31, 274.95], "17": ["04:35", "ch6", 274.95, 301.19], "18": ["05:01", "ch6", 301.19, 317.82], "19": ["05:18", "ch6", 317.82, 335.62], "20": ["05:36", "ch6", 335.62, 351.42], "21": ["05:51", "ch6", 351.42, 368.01], "22": ["06:08", "ch6", 368.01, 391.68], "23": ["06:32", "ch6", 391.68, 416.77], "24": ["06:57", "ch6", 416.77, 445.43], "25": ["07:25", "ch6", 445.43, 469.83], "26": ["07:50", "ch6", 469.83, 488.09], "27": ["08:08", "ch6", 488.09, 505.71], "28": ["08:26", "ch6", 505.71, 529.02], "29": ["08:49", "ch6", 529.02, 551.04], "30": ["09:11", "ch6", 551.04, 602.6], "31": ["10:03", "ch6", 602.6, 616.83], "32": ["10:17", "ch6", 616.83, 633.88], "33": ["10:34", "ch6", 633.88, 658.35], "34": ["10:58", "ch6", 658.35, 683.68], "35": ["11:24", "ch6", 683.68, 700.09], "36": ["11:40", "ch6", 700.09, 717.04], "37": ["11:57", "ch6", 717.04, 734.94], "38": ["12:15", "ch6", 734.94, 749.28], "39": ["12:29", "ch6", 749.28, 767.43], "40": ["12:47", "ch6", 767.43, 783.65], "41": ["13:04", "ch6", 783.65, 794.44], "42": ["13:14", "ch6", 794.44, 812.21], "43": ["13:32", "ch6", 812.21, 826.63], "44": ["13:47", "ch6", 826.63, 843.18], "45": ["14:03", "ch6", 843.18, 865.54], "46": ["14:26", "ch6", 865.54, 885.31], "47": ["14:45", "ch6", 885.31, 899.33], "49": ["00:02", "ch7", 1.6, 3.92], "51": ["00:04", "ch7", 3.92, 17.94], "52": ["00:18", "ch7", 17.94, 22.73], "53": ["00:23", "ch7", 22.73, 36.77], "54": ["00:37", "ch7", 36.77, 45.1], "55": ["00:45", "ch7", 45.1, 54.91], "56": ["00:55", "ch7", 54.91, 74.32], "57": ["01:14", "ch7", 74.32, 118.06], "58": ["01:58", "ch7", 118.06, 126.72], "59": ["02:07", "ch7", 126.72, 133.04], "60": ["02:13", "ch7", 133.04, 142.33], "61": ["02:22", "ch7", 142.33, 149.95], "62": ["02:30", "ch7", 149.95, 158.03], "63": ["02:38", "ch7", 158.03, 160.56], "64": ["02:41", "ch7", 160.56, 174.44], "65": ["02:54", "ch7", 174.44, 186.28], "66": ["03:06", "ch7", 186.28, 198.73], "67": ["03:19", "ch7", 198.73, 218.21], "68": ["03:38", "ch7", 218.21, 264.46], "69": ["04:24", "ch7", 264.46, 273.14], "70": ["04:33", "ch7", 273.14, 279.64], "71": ["04:40", "ch7", 279.64, 286.35], "72": ["04:46", "ch7", 286.35, 293.15], "73": ["04:53", "ch7", 293.15, 302.76], "74": ["05:03", "ch7", 302.76, 305.27], "75": ["05:05", "ch7", 305.27, 323.57], "76": ["05:24", "ch7", 323.57, 333.27], "77": ["05:33", "ch7", 333.27, 341.27], "78": ["05:41", "ch7", 341.27, 363.28], "79": ["06:03", "ch7", 363.28, 401.31], "80": ["06:41", "ch7", 401.31, 409.52], "81": ["06:50", "ch7", 409.52, 416.12], "82": ["06:56", "ch7", 416.12, 423.63], "83": ["07:04", "ch7", 423.63, 430.28], "84": ["07:10", "ch7", 430.28, 436.69], "85": ["07:17", "ch7", 436.69, 438.75], "86": ["07:19", "ch7", 438.75, 452.45], "87": ["07:32", "ch7", 452.45, 463.34], "88": ["07:43", "ch7", 463.34, 473.02], "89": ["07:53", "ch7", 473.02, 495.04], "90": ["08:15", "ch7", 495.04, 536.98], "91": ["08:57", "ch7", 536.98, 545.95], "92": ["09:06", "ch7", 545.95, 553.64], "93": ["09:14", "ch7", 553.64, 561.44], "94": ["09:21", "ch7", 561.44, 569.3], "95": ["09:29", "ch7", 569.3, 575.18], "96": ["09:35", "ch7", 575.18, 577.54], "97": ["09:38", "ch7", 577.54, 590.65], "98": ["09:51", "ch7", 590.65, 598.76], "99": ["09:59", "ch7", 598.76, 607.52], "100": ["10:08", "ch7", 607.52, 627.89], "101": ["10:28", "ch7", 627.89, 671.43], "102": ["11:11", "ch7", 671.43, 678.85], "103": ["11:19", "ch7", 678.85, 687.11], "104": ["11:27", "ch7", 687.11, 694.31], "105": ["11:34", "ch7", 694.31, 700.61], "106": ["11:41", "ch7", 700.61, 707.81], "107": ["11:48", "ch7", 707.81, 710.01], "108": ["11:50", "ch7", 710.01, 727.43], "109": ["12:07", "ch7", 727.43, 736.81], "110": ["12:17", "ch7", 736.81, 744.74], "111": ["12:25", "ch7", 744.74, 768.55], "112": ["12:49", "ch7", 768.55, 812.36], "113": ["13:32", "ch7", 812.36, 820.29], "114": ["13:40", "ch7", 820.29, 826.85], "115": ["13:47", "ch7", 826.85, 833.61], "116": ["13:54", "ch7", 833.61, 842.15], "117": ["14:02", "ch7", 842.15, 851.07], "118": ["14:11", "ch7", 851.07, 864.49], "119": ["14:24", "ch7", 864.49, 876.11], "121": ["14:36", "ch7", 876.11, 890.14], "122": ["14:50", "ch7", 890.14, 903.88], "123": ["15:04", "ch7", 903.88, 918.38], "124": ["15:18", "ch7", 918.38, 933.6], "125": ["00:02", "ch8", 1.6, 4.01], "126": ["00:04", "ch8", 4.01, 52.76], "127": ["00:53", "ch8", 52.76, 99.25], "128": ["01:39", "ch8", 99.25, 151.41], "129": ["02:31", "ch8", 151.41, 198.75], "130": ["03:19", "ch8", 198.75, 249.47], "131": ["04:09", "ch8", 249.47, 302.6], "132": ["05:03", "ch8", 302.6, 319.44], "133": ["05:19", "ch8", 319.44, 337.57], "134": ["05:38", "ch8", 337.57, 365.83], "135": ["06:06", "ch8", 365.83, 390.95], "136": ["06:31", "ch8", 390.95, 400.15], "137": ["06:40", "ch8", 400.15, 414.02], "138": ["06:54", "ch8", 414.02, 429.07], "139": ["07:09", "ch8", 429.07, 459.86], "140": ["07:40", "ch8", 459.86, 468.39], "141": ["07:48", "ch8", 468.39, 482.41], "142": ["08:02", "ch8", 482.41, 585.61], "143": ["00:02", "ch9", 1.6, 3.8], "144": ["00:04", "ch9", 3.8, 25.69], "145": ["00:26", "ch9", 25.69, 45.1], "146": ["00:45", "ch9", 45.1, 57.88], "147": ["00:58", "ch9", 57.88, 69.42], "148": ["01:09", "ch9", 69.42, 78.56], "149": ["01:19", "ch9", 78.56, 104.1], "153": ["01:44", "ch9", 104.1, 111.68], "154": ["01:52", "ch9", 111.68, 120.92], "155": ["02:01", "ch9", 120.92, 123.75], "156": ["02:04", "ch9", 123.75, 127.68], "157": ["02:08", "ch9", 127.68, 148.33]};
 const players = {};
 const base = location.href.replace(/[^/]*$/, "");
 TRACKS.forEach(t => { players[t.id] = document.querySelector("#" + t.id + " audio"); });
 function secs(s) { const m = s.split(":"); return (+m[0]) * 60 + (+m[1]); }
+function hhmm(sec) { const m = Math.floor(sec / 60), s = Math.floor(sec % 60); return m + ":" + (s < 10 ? "0" : "") + s; }
+let repeatN = 5;
+let loop = null;      // {track, start, end, total, count, page}
+let tick = null;
+function setRepeat(n) {
+  repeatN = n;
+  document.querySelectorAll("#looping button").forEach(b => b.classList.toggle("on", (+b.dataset.n) === n));
+  if (loop) { loop.total = n; if (loop.count > n) loop.count = n; }
+  showLoop();
+}
+function showLoop() {
+  const el = document.getElementById("loopstat");
+  if (!el) return;
+  if (!loop) { el.textContent = ""; return; }
+  el.textContent = "p." + loop.page + " · " + hhmm(loop.start) + "–" + hhmm(loop.end) + " · " + loop.count + "/" + loop.total;
+}
+function stopLoop() { loop = null; if (tick) { clearInterval(tick); tick = null; } showLoop(); }
+function startTick() {
+  if (tick) clearInterval(tick);
+  tick = setInterval(() => {
+    if (!loop) return;
+    const au = players[loop.track];
+    if (!au || au.paused) return;
+    if (au.currentTime >= loop.end - 0.02) {
+      if (loop.count < loop.total) {
+        loop.count += 1;
+        au.currentTime = loop.start;
+        showLoop();
+      } else {
+        au.pause();
+        au.currentTime = loop.end;
+        stopLoop();
+      }
+    }
+  }, 40);
+}
+function playPage(pg, scroll) {
+  const ent = PAGES[pg]; if (!ent) return null;
+  const au = players[ent[1]]; if (!au) return null;
+  document.querySelectorAll("audio").forEach(a => a.pause());
+  loop = {track: ent[1], start: ent[2] + 0.03, end: ent[3], total: repeatN, count: 1, page: String(pg)};
+  au.currentTime = loop.start;
+  au.play().catch(() => {});
+  startTick();
+  showLoop();
+  if (scroll) au.scrollIntoView({block: "center", behavior: "smooth"});
+  return au;
+}
 function playAt(track, at) {
   const au = players[track]; if (!au) return null;
   document.querySelectorAll("audio").forEach(a => a.pause());
+  stopLoop();
   au.currentTime = secs(at) + 0.05;
   au.play().catch(() => {});
   return au;
 }
+document.querySelectorAll("#looping button").forEach(b => {
+  b.onclick = () => setRepeat(+b.dataset.n);
+});
 document.querySelectorAll(".town button").forEach(b => {
   b.onclick = () => {
-    const au = playAt(b.dataset.track, b.dataset.at);
-    if (au) au.scrollIntoView({block: "center", behavior: "smooth"});
+    const au = playPage(b.dataset.page, true);
   };
 });
 const sel = document.getElementById("pg");
 document.getElementById("go").onclick = () => {
   const p = sel.value; if (!p) return;
+  const au = playPage(p, true);
   const [at, tr] = PAGES[p];
-  const au = playAt(tr, at);
   document.getElementById("tell").textContent = "p." + p + " · " + at + " · " + tr;
-  if (au) au.scrollIntoView({block: "center", behavior: "smooth"});
 };
 function jump() {
   const h = location.hash.slice(1); if (!h) return;
   if (/^p\d+$/.test(h) && PAGES[h.slice(1)]) {
-    const [at, tr] = PAGES[h.slice(1)]; playAt(tr, at);
+    playPage(h.slice(1), false);
   }
   const el = document.getElementById(h);
   if (el) el.scrollIntoView({block: "center"});
