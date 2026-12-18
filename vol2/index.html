@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>K-POP Fan Korean Vol. 2 — free audio</title>
+<title>K-POP Fan Korean Vol. 2 — free audio (3× basic · 10× intensive)</title>
 <style>
  :root{--ink:#1A1024;--mid:#3B2A57;--grey:#5C4780;--acc:#6B3FA0;--tint:#EFE9F7}
  *{box-sizing:border-box}
@@ -19,8 +19,14 @@
  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
  .chip{border:1px solid var(--acc);color:var(--acc);border-radius:999px;
        padding:8px 13px;font-size:14px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+ .tabs{display:flex;gap:8px;margin:0 0 14px}
+ .tabs button{flex:1 1 50%;background:#fff;color:var(--acc);border:2px solid var(--acc);border-radius:12px;
+              padding:13px 10px;font:inherit;font-weight:700;min-height:52px;cursor:pointer}
+ .tabs button.on{background:var(--acc);color:#fff}
+ .panel[hidden]{display:none}
  .track,.town{border:1px solid #DCD2EE;border-radius:12px;padding:14px 15px;margin:0 0 14px}
  .town{background:var(--tint);border-color:#EFE9F7}
+ .track.ten{border-color:#C9A6F2}
  .track h2,.town h2{margin:0;font-size:18px;line-height:1.35}
  .len{color:var(--grey);font-size:13px;font-weight:400;display:inline-block;margin-top:2px}
  .track p,.town p{margin:8px 0;color:var(--mid);font-size:14px}
@@ -31,7 +37,7 @@
  .jump{margin:0 0 16px;padding:14px;background:var(--tint);border-radius:12px;font-size:15px}
  .jump label{font-weight:700;display:block;margin-bottom:8px}
  .jump .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
- #go{min-height:48px;font-size:16px}
+ #go,#goten{min-height:48px;font-size:16px}
  .now{color:var(--acc);font-weight:700}
  .looping{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0;font-size:14px;color:var(--mid)}
  .looping button{background:#fff;color:var(--acc);border:1.5px solid var(--acc);border-radius:999px;
@@ -54,14 +60,14 @@
  h3{margin:24px 0 8px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#7E6A9E}
  footer{color:var(--grey);font-size:13px;border-top:1px solid #DCD2EE;margin-top:24px;padding-top:14px}
  code{background:var(--tint);padding:1px 5px;border-radius:4px;font-size:13px}
+ .hint{font-size:14px;color:var(--mid);margin:0 0 14px}
  @media (max-width:560px){
    main{padding:14px 12px 60px}
    h1{font-size:21px}
    .jump .row{display:block}
    .jump select{width:100%;margin:6px 0}
-   #go{width:100%}
+   #go,#goten{width:100%}
    .pgbar button{width:100%}
-   .looping button{flex:1 1 46%}
  }
 </style>
 </head>
@@ -69,8 +75,8 @@
 <header><div class="wrap">
  <div class="kick">WONA Korean Series · Vol. 2</div>
  <h1>K-POP Fan Korean Vol. 2 — free audio</h1>
- <p class="sub">Six small cities. Every line twice: once to hear, once to say.
-  One voice throughout.
+ <p class="sub">Six small cities. Every line read <b>3 times</b> at normal speed — and a <b>10×</b>
+  intensive track for every word and sentence. One voice throughout.
   <span class="ko">작은 도시 여섯 곳</span></p>
 </div></header>
 <main><div class="wrap">
@@ -80,341 +86,614 @@
  <a class="chip" href="#ch8">Part 3 · The table</a>
  <a class="chip" href="#ch9">Part 4 · Plans</a>
  <a class="chip" href="#full">All in one</a>
+ <a class="chip" href="?x=10">10× intensive</a>
+</div>
+<div class="tabs" id="tabs">
+ <button type="button" id="tab-body" class="on">🎧 3회 본문 (3× per line)</button>
+ <button type="button" id="tab-ten">🔁 10회 집중듣기 (10×)</button>
 </div>
 <div class="pgbar" id="pgbar" hidden>
  <button type="button" id="playpage">▶ Play</button>
  <span class="meta" id="pgmeta"></span>
 </div>
+
+<!-- ======================= 3× body ======================= -->
+<div class="panel" id="panel-body">
+<p class="hint">Each line is already read <b>three times</b> in the audio (hear it · say it · check it).
+ A page is played once, in order. Press <i>Repeat this page</i> only if you want it again and again.</p>
 <div class="jump">
- <label for="pg">Jump to a page of the book</label>
+ <label for="pg">Jump to a page of the book (3× audio)</label>
  <div class="row">
   <select id="pg"><option value="">choose a page…</option><option value="1">p.1 · 00:02 (Part 1)</option>
-<option value="3">p.3 · 00:06 (Part 1)</option>
-<option value="4">p.4 · 00:14 (Part 1)</option>
-<option value="5">p.5 · 00:28 (Part 1)</option>
-<option value="6">p.6 · 00:45 (Part 1)</option>
-<option value="7">p.7 · 00:59 (Part 1)</option>
-<option value="8">p.8 · 01:29 (Part 1)</option>
-<option value="9">p.9 · 01:43 (Part 1)</option>
-<option value="10">p.10 · 01:45 (Part 1)</option>
-<option value="11">p.11 · 02:10 (Part 1)</option>
-<option value="12">p.12 · 02:35 (Part 1)</option>
-<option value="13">p.13 · 02:58 (Part 1)</option>
-<option value="14">p.14 · 03:17 (Part 1)</option>
-<option value="15">p.15 · 03:40 (Part 1)</option>
-<option value="16">p.16 · 04:07 (Part 1)</option>
-<option value="17">p.17 · 04:35 (Part 1)</option>
-<option value="18">p.18 · 05:01 (Part 1)</option>
-<option value="19">p.19 · 05:18 (Part 1)</option>
-<option value="20">p.20 · 05:36 (Part 1)</option>
-<option value="21">p.21 · 05:51 (Part 1)</option>
-<option value="22">p.22 · 06:08 (Part 1)</option>
-<option value="23">p.23 · 06:32 (Part 1)</option>
-<option value="24">p.24 · 06:57 (Part 1)</option>
-<option value="25">p.25 · 07:25 (Part 1)</option>
-<option value="26">p.26 · 07:50 (Part 1)</option>
-<option value="27">p.27 · 08:08 (Part 1)</option>
-<option value="28">p.28 · 08:26 (Part 1)</option>
-<option value="29">p.29 · 08:49 (Part 1)</option>
-<option value="30">p.30 · 09:11 (Part 1)</option>
-<option value="31">p.31 · 10:03 (Part 1)</option>
-<option value="32">p.32 · 10:17 (Part 1)</option>
-<option value="33">p.33 · 10:34 (Part 1)</option>
-<option value="34">p.34 · 10:58 (Part 1)</option>
-<option value="35">p.35 · 11:24 (Part 1)</option>
-<option value="36">p.36 · 11:40 (Part 1)</option>
-<option value="37">p.37 · 11:57 (Part 1)</option>
-<option value="38">p.38 · 12:15 (Part 1)</option>
-<option value="39">p.39 · 12:29 (Part 1)</option>
-<option value="40">p.40 · 12:47 (Part 1)</option>
-<option value="41">p.41 · 13:04 (Part 1)</option>
-<option value="42">p.42 · 13:14 (Part 1)</option>
-<option value="43">p.43 · 13:32 (Part 1)</option>
-<option value="44">p.44 · 13:47 (Part 1)</option>
-<option value="45">p.45 · 14:03 (Part 1)</option>
-<option value="46">p.46 · 14:26 (Part 1)</option>
-<option value="47">p.47 · 14:45 (Part 1)</option>
+<option value="3">p.3 · 00:09 (Part 1)</option>
+<option value="4">p.4 · 00:21 (Part 1)</option>
+<option value="5">p.5 · 00:42 (Part 1)</option>
+<option value="6">p.6 · 01:07 (Part 1)</option>
+<option value="7">p.7 · 01:28 (Part 1)</option>
+<option value="8">p.8 · 02:12 (Part 1)</option>
+<option value="9">p.9 · 02:33 (Part 1)</option>
+<option value="10">p.10 · 02:37 (Part 1)</option>
+<option value="11">p.11 · 03:15 (Part 1)</option>
+<option value="12">p.12 · 03:52 (Part 1)</option>
+<option value="13">p.13 · 04:26 (Part 1)</option>
+<option value="14">p.14 · 04:55 (Part 1)</option>
+<option value="15">p.15 · 05:30 (Part 1)</option>
+<option value="16">p.16 · 06:10 (Part 1)</option>
+<option value="17">p.17 · 06:52 (Part 1)</option>
+<option value="18">p.18 · 07:31 (Part 1)</option>
+<option value="19">p.19 · 07:56 (Part 1)</option>
+<option value="20">p.20 · 08:23 (Part 1)</option>
+<option value="21">p.21 · 08:46 (Part 1)</option>
+<option value="22">p.22 · 09:11 (Part 1)</option>
+<option value="23">p.23 · 09:47 (Part 1)</option>
+<option value="24">p.24 · 10:24 (Part 1)</option>
+<option value="25">p.25 · 11:08 (Part 1)</option>
+<option value="26">p.26 · 11:44 (Part 1)</option>
+<option value="27">p.27 · 12:12 (Part 1)</option>
+<option value="28">p.28 · 12:38 (Part 1)</option>
+<option value="29">p.29 · 13:13 (Part 1)</option>
+<option value="30">p.30 · 13:46 (Part 1)</option>
+<option value="31">p.31 · 15:04 (Part 1)</option>
+<option value="32">p.32 · 15:25 (Part 1)</option>
+<option value="33">p.33 · 15:50 (Part 1)</option>
+<option value="34">p.34 · 16:27 (Part 1)</option>
+<option value="35">p.35 · 17:05 (Part 1)</option>
+<option value="36">p.36 · 17:30 (Part 1)</option>
+<option value="37">p.37 · 17:55 (Part 1)</option>
+<option value="38">p.38 · 18:22 (Part 1)</option>
+<option value="39">p.39 · 18:44 (Part 1)</option>
+<option value="40">p.40 · 19:11 (Part 1)</option>
+<option value="41">p.41 · 19:35 (Part 1)</option>
+<option value="42">p.42 · 19:51 (Part 1)</option>
+<option value="43">p.43 · 20:18 (Part 1)</option>
+<option value="44">p.44 · 20:40 (Part 1)</option>
+<option value="45">p.45 · 21:04 (Part 1)</option>
+<option value="46">p.46 · 21:38 (Part 1)</option>
+<option value="47">p.47 · 22:08 (Part 1)</option>
 <option value="49">p.49 · 00:02 (Part 2)</option>
-<option value="51">p.51 · 00:04 (Part 2)</option>
-<option value="52">p.52 · 00:18 (Part 2)</option>
-<option value="53">p.53 · 00:23 (Part 2)</option>
-<option value="54">p.54 · 00:37 (Part 2)</option>
-<option value="55">p.55 · 00:45 (Part 2)</option>
-<option value="56">p.56 · 00:55 (Part 2)</option>
-<option value="57">p.57 · 01:14 (Part 2)</option>
-<option value="58">p.58 · 01:58 (Part 2)</option>
-<option value="59">p.59 · 02:07 (Part 2)</option>
-<option value="60">p.60 · 02:13 (Part 2)</option>
-<option value="61">p.61 · 02:22 (Part 2)</option>
-<option value="62">p.62 · 02:30 (Part 2)</option>
-<option value="63">p.63 · 02:38 (Part 2)</option>
-<option value="64">p.64 · 02:41 (Part 2)</option>
-<option value="65">p.65 · 02:54 (Part 2)</option>
-<option value="66">p.66 · 03:06 (Part 2)</option>
-<option value="67">p.67 · 03:19 (Part 2)</option>
-<option value="68">p.68 · 03:38 (Part 2)</option>
-<option value="69">p.69 · 04:24 (Part 2)</option>
-<option value="70">p.70 · 04:33 (Part 2)</option>
-<option value="71">p.71 · 04:40 (Part 2)</option>
-<option value="72">p.72 · 04:46 (Part 2)</option>
-<option value="73">p.73 · 04:53 (Part 2)</option>
-<option value="74">p.74 · 05:03 (Part 2)</option>
-<option value="75">p.75 · 05:05 (Part 2)</option>
-<option value="76">p.76 · 05:24 (Part 2)</option>
-<option value="77">p.77 · 05:33 (Part 2)</option>
-<option value="78">p.78 · 05:41 (Part 2)</option>
-<option value="79">p.79 · 06:03 (Part 2)</option>
-<option value="80">p.80 · 06:41 (Part 2)</option>
-<option value="81">p.81 · 06:50 (Part 2)</option>
-<option value="82">p.82 · 06:56 (Part 2)</option>
-<option value="83">p.83 · 07:04 (Part 2)</option>
-<option value="84">p.84 · 07:10 (Part 2)</option>
-<option value="85">p.85 · 07:17 (Part 2)</option>
-<option value="86">p.86 · 07:19 (Part 2)</option>
-<option value="87">p.87 · 07:32 (Part 2)</option>
-<option value="88">p.88 · 07:43 (Part 2)</option>
-<option value="89">p.89 · 07:53 (Part 2)</option>
-<option value="90">p.90 · 08:15 (Part 2)</option>
-<option value="91">p.91 · 08:57 (Part 2)</option>
-<option value="92">p.92 · 09:06 (Part 2)</option>
-<option value="93">p.93 · 09:14 (Part 2)</option>
-<option value="94">p.94 · 09:21 (Part 2)</option>
-<option value="95">p.95 · 09:29 (Part 2)</option>
-<option value="96">p.96 · 09:35 (Part 2)</option>
-<option value="97">p.97 · 09:38 (Part 2)</option>
-<option value="98">p.98 · 09:51 (Part 2)</option>
-<option value="99">p.99 · 09:59 (Part 2)</option>
-<option value="100">p.100 · 10:08 (Part 2)</option>
-<option value="101">p.101 · 10:28 (Part 2)</option>
-<option value="102">p.102 · 11:11 (Part 2)</option>
-<option value="103">p.103 · 11:19 (Part 2)</option>
-<option value="104">p.104 · 11:27 (Part 2)</option>
-<option value="105">p.105 · 11:34 (Part 2)</option>
-<option value="106">p.106 · 11:41 (Part 2)</option>
-<option value="107">p.107 · 11:48 (Part 2)</option>
-<option value="108">p.108 · 11:50 (Part 2)</option>
-<option value="109">p.109 · 12:07 (Part 2)</option>
-<option value="110">p.110 · 12:17 (Part 2)</option>
-<option value="111">p.111 · 12:25 (Part 2)</option>
-<option value="112">p.112 · 12:49 (Part 2)</option>
-<option value="113">p.113 · 13:32 (Part 2)</option>
-<option value="114">p.114 · 13:40 (Part 2)</option>
-<option value="115">p.115 · 13:47 (Part 2)</option>
-<option value="116">p.116 · 13:54 (Part 2)</option>
-<option value="117">p.117 · 14:02 (Part 2)</option>
-<option value="118">p.118 · 14:11 (Part 2)</option>
-<option value="119">p.119 · 14:24 (Part 2)</option>
-<option value="121">p.121 · 14:36 (Part 2)</option>
-<option value="122">p.122 · 14:50 (Part 2)</option>
-<option value="123">p.123 · 15:04 (Part 2)</option>
-<option value="124">p.124 · 15:18 (Part 2)</option>
+<option value="51">p.51 · 00:05 (Part 2)</option>
+<option value="52">p.52 · 00:26 (Part 2)</option>
+<option value="53">p.53 · 00:33 (Part 2)</option>
+<option value="54">p.54 · 00:54 (Part 2)</option>
+<option value="55">p.55 · 01:07 (Part 2)</option>
+<option value="56">p.56 · 01:22 (Part 2)</option>
+<option value="57">p.57 · 01:51 (Part 2)</option>
+<option value="58">p.58 · 02:56 (Part 2)</option>
+<option value="59">p.59 · 03:09 (Part 2)</option>
+<option value="60">p.60 · 03:19 (Part 2)</option>
+<option value="61">p.61 · 03:33 (Part 2)</option>
+<option value="62">p.62 · 03:44 (Part 2)</option>
+<option value="63">p.63 · 03:56 (Part 2)</option>
+<option value="64">p.64 · 04:00 (Part 2)</option>
+<option value="65">p.65 · 04:21 (Part 2)</option>
+<option value="66">p.66 · 04:39 (Part 2)</option>
+<option value="67">p.67 · 04:57 (Part 2)</option>
+<option value="68">p.68 · 05:27 (Part 2)</option>
+<option value="69">p.69 · 06:36 (Part 2)</option>
+<option value="70">p.70 · 06:49 (Part 2)</option>
+<option value="71">p.71 · 06:59 (Part 2)</option>
+<option value="72">p.72 · 07:09 (Part 2)</option>
+<option value="73">p.73 · 07:19 (Part 2)</option>
+<option value="74">p.74 · 07:33 (Part 2)</option>
+<option value="75">p.75 · 07:37 (Part 2)</option>
+<option value="76">p.76 · 08:05 (Part 2)</option>
+<option value="77">p.77 · 08:19 (Part 2)</option>
+<option value="78">p.78 · 08:31 (Part 2)</option>
+<option value="79">p.79 · 09:04 (Part 2)</option>
+<option value="80">p.80 · 10:01 (Part 2)</option>
+<option value="81">p.81 · 10:13 (Part 2)</option>
+<option value="82">p.82 · 10:23 (Part 2)</option>
+<option value="83">p.83 · 10:35 (Part 2)</option>
+<option value="84">p.84 · 10:45 (Part 2)</option>
+<option value="85">p.85 · 10:54 (Part 2)</option>
+<option value="86">p.86 · 10:57 (Part 2)</option>
+<option value="87">p.87 · 11:18 (Part 2)</option>
+<option value="88">p.88 · 11:34 (Part 2)</option>
+<option value="89">p.89 · 11:49 (Part 2)</option>
+<option value="90">p.90 · 12:22 (Part 2)</option>
+<option value="91">p.91 · 13:25 (Part 2)</option>
+<option value="92">p.92 · 13:38 (Part 2)</option>
+<option value="93">p.93 · 13:50 (Part 2)</option>
+<option value="94">p.94 · 14:01 (Part 2)</option>
+<option value="95">p.95 · 14:13 (Part 2)</option>
+<option value="96">p.96 · 14:22 (Part 2)</option>
+<option value="97">p.97 · 14:26 (Part 2)</option>
+<option value="98">p.98 · 14:45 (Part 2)</option>
+<option value="99">p.99 · 14:57 (Part 2)</option>
+<option value="100">p.100 · 15:10 (Part 2)</option>
+<option value="101">p.101 · 15:41 (Part 2)</option>
+<option value="102">p.102 · 16:46 (Part 2)</option>
+<option value="103">p.103 · 16:57 (Part 2)</option>
+<option value="104">p.104 · 17:10 (Part 2)</option>
+<option value="105">p.105 · 17:21 (Part 2)</option>
+<option value="106">p.106 · 17:30 (Part 2)</option>
+<option value="107">p.107 · 17:41 (Part 2)</option>
+<option value="108">p.108 · 17:44 (Part 2)</option>
+<option value="109">p.109 · 18:10 (Part 2)</option>
+<option value="110">p.110 · 18:24 (Part 2)</option>
+<option value="111">p.111 · 18:36 (Part 2)</option>
+<option value="112">p.112 · 19:12 (Part 2)</option>
+<option value="113">p.113 · 20:18 (Part 2)</option>
+<option value="114">p.114 · 20:30 (Part 2)</option>
+<option value="115">p.115 · 20:39 (Part 2)</option>
+<option value="116">p.116 · 20:50 (Part 2)</option>
+<option value="117">p.117 · 21:02 (Part 2)</option>
+<option value="118">p.118 · 21:16 (Part 2)</option>
+<option value="119">p.119 · 21:36 (Part 2)</option>
+<option value="121">p.121 · 21:53 (Part 2)</option>
+<option value="122">p.122 · 22:14 (Part 2)</option>
+<option value="123">p.123 · 22:35 (Part 2)</option>
+<option value="124">p.124 · 22:57 (Part 2)</option>
 <option value="125">p.125 · 00:02 (Part 3)</option>
-<option value="126">p.126 · 00:04 (Part 3)</option>
-<option value="127">p.127 · 00:53 (Part 3)</option>
-<option value="128">p.128 · 01:39 (Part 3)</option>
-<option value="129">p.129 · 02:31 (Part 3)</option>
-<option value="130">p.130 · 03:19 (Part 3)</option>
-<option value="131">p.131 · 04:09 (Part 3)</option>
-<option value="132">p.132 · 05:03 (Part 3)</option>
-<option value="133">p.133 · 05:19 (Part 3)</option>
-<option value="134">p.134 · 05:38 (Part 3)</option>
-<option value="135">p.135 · 06:06 (Part 3)</option>
-<option value="136">p.136 · 06:31 (Part 3)</option>
-<option value="137">p.137 · 06:40 (Part 3)</option>
-<option value="138">p.138 · 06:54 (Part 3)</option>
-<option value="139">p.139 · 07:09 (Part 3)</option>
-<option value="140">p.140 · 07:40 (Part 3)</option>
-<option value="141">p.141 · 07:48 (Part 3)</option>
-<option value="142">p.142 · 08:02 (Part 3)</option>
+<option value="126">p.126 · 00:05 (Part 3)</option>
+<option value="127">p.127 · 01:18 (Part 3)</option>
+<option value="128">p.128 · 02:28 (Part 3)</option>
+<option value="129">p.129 · 03:46 (Part 3)</option>
+<option value="130">p.130 · 04:57 (Part 3)</option>
+<option value="131">p.131 · 06:13 (Part 3)</option>
+<option value="132">p.132 · 07:33 (Part 3)</option>
+<option value="133">p.133 · 07:58 (Part 3)</option>
+<option value="134">p.134 · 08:26 (Part 3)</option>
+<option value="135">p.135 · 09:08 (Part 3)</option>
+<option value="136">p.136 · 09:46 (Part 3)</option>
+<option value="137">p.137 · 09:59 (Part 3)</option>
+<option value="138">p.138 · 10:20 (Part 3)</option>
+<option value="139">p.139 · 10:43 (Part 3)</option>
+<option value="140">p.140 · 11:29 (Part 3)</option>
+<option value="141">p.141 · 11:42 (Part 3)</option>
+<option value="142">p.142 · 12:03 (Part 3)</option>
 <option value="143">p.143 · 00:02 (Part 4)</option>
-<option value="144">p.144 · 00:04 (Part 4)</option>
-<option value="145">p.145 · 00:26 (Part 4)</option>
-<option value="146">p.146 · 00:45 (Part 4)</option>
-<option value="147">p.147 · 00:58 (Part 4)</option>
-<option value="148">p.148 · 01:09 (Part 4)</option>
-<option value="149">p.149 · 01:19 (Part 4)</option>
-<option value="153">p.153 · 01:44 (Part 4)</option>
-<option value="154">p.154 · 01:52 (Part 4)</option>
-<option value="155">p.155 · 02:01 (Part 4)</option>
-<option value="156">p.156 · 02:04 (Part 4)</option>
-<option value="157">p.157 · 02:08 (Part 4)</option></select>
+<option value="144">p.144 · 00:05 (Part 4)</option>
+<option value="145">p.145 · 00:38 (Part 4)</option>
+<option value="146">p.146 · 01:07 (Part 4)</option>
+<option value="147">p.147 · 01:26 (Part 4)</option>
+<option value="148">p.148 · 01:43 (Part 4)</option>
+<option value="149">p.149 · 01:57 (Part 4)</option>
+<option value="153">p.153 · 02:35 (Part 4)</option>
+<option value="154">p.154 · 02:47 (Part 4)</option>
+<option value="155">p.155 · 03:01 (Part 4)</option>
+<option value="156">p.156 · 03:05 (Part 4)</option>
+<option value="157">p.157 · 03:11 (Part 4)</option></select>
   <button id="go">Play from there</button>
   <span id="tell" class="now"></span>
  </div>
  <div style="margin-top:8px;color:#3B2A57;font-size:14px">
-  The headphone time printed at the top of a page is the same time here.</div>
- <div class="looping" id="looping">
-  <span>Repeat the picked page at 1.0x:</span>
-  <button type="button" data-n="3" class="on" title="Repeat this page 3 times (default)">3회 기본반복</button>
-  <button type="button" data-n="10" title="Intensive listening: repeat this page 10 times">10회 집중듣기</button>
+  The headphone time printed at the top of a page is the same time here. Tap the badge in the PDF and it opens this page.</div>
+ <div class="looping">
+  <button type="button" id="repeat-body" title="Loop the picked page until you turn it off">🔁 Repeat this page: OFF</button>
   <span id="loopstat"></span>
  </div>
 </div>
 <h3>Tracks — tap a page to hear it from there</h3>
 <section class="track" id="ch6">
- <h2>Part 1 · Travel, in practice <span class="len">14:59 · starts p.1</span></h2>
+ <h2>Part 1 · Travel, in practice <span class="len">22:29 · 3× per line · starts p.1</span></h2>
  <p class="ko">00:02 into this track is page 1 of the book. Part 1 · travel in practice</p>
  <audio id="ch6-audio" controls preload="none" src="vol2-ch6.mp3"></audio>
- <details class="pglist"><summary>All 46 page positions (p.1–p.47)</summary><div class="pages"><button type="button" class="pchip" data-page="1">p.1 <b>00:02</b></button><button type="button" class="pchip" data-page="3">p.3 <b>00:06</b></button><button type="button" class="pchip" data-page="4">p.4 <b>00:14</b></button><button type="button" class="pchip" data-page="5">p.5 <b>00:28</b></button><button type="button" class="pchip" data-page="6">p.6 <b>00:45</b></button><button type="button" class="pchip" data-page="7">p.7 <b>00:59</b></button><button type="button" class="pchip" data-page="8">p.8 <b>01:29</b></button><button type="button" class="pchip" data-page="9">p.9 <b>01:43</b></button><button type="button" class="pchip" data-page="10">p.10 <b>01:45</b></button><button type="button" class="pchip" data-page="11">p.11 <b>02:10</b></button><button type="button" class="pchip" data-page="12">p.12 <b>02:35</b></button><button type="button" class="pchip" data-page="13">p.13 <b>02:58</b></button><button type="button" class="pchip" data-page="14">p.14 <b>03:17</b></button><button type="button" class="pchip" data-page="15">p.15 <b>03:40</b></button><button type="button" class="pchip" data-page="16">p.16 <b>04:07</b></button><button type="button" class="pchip" data-page="17">p.17 <b>04:35</b></button><button type="button" class="pchip" data-page="18">p.18 <b>05:01</b></button><button type="button" class="pchip" data-page="19">p.19 <b>05:18</b></button><button type="button" class="pchip" data-page="20">p.20 <b>05:36</b></button><button type="button" class="pchip" data-page="21">p.21 <b>05:51</b></button><button type="button" class="pchip" data-page="22">p.22 <b>06:08</b></button><button type="button" class="pchip" data-page="23">p.23 <b>06:32</b></button><button type="button" class="pchip" data-page="24">p.24 <b>06:57</b></button><button type="button" class="pchip" data-page="25">p.25 <b>07:25</b></button><button type="button" class="pchip" data-page="26">p.26 <b>07:50</b></button><button type="button" class="pchip" data-page="27">p.27 <b>08:08</b></button><button type="button" class="pchip" data-page="28">p.28 <b>08:26</b></button><button type="button" class="pchip" data-page="29">p.29 <b>08:49</b></button><button type="button" class="pchip" data-page="30">p.30 <b>09:11</b></button><button type="button" class="pchip" data-page="31">p.31 <b>10:03</b></button><button type="button" class="pchip" data-page="32">p.32 <b>10:17</b></button><button type="button" class="pchip" data-page="33">p.33 <b>10:34</b></button><button type="button" class="pchip" data-page="34">p.34 <b>10:58</b></button><button type="button" class="pchip" data-page="35">p.35 <b>11:24</b></button><button type="button" class="pchip" data-page="36">p.36 <b>11:40</b></button><button type="button" class="pchip" data-page="37">p.37 <b>11:57</b></button><button type="button" class="pchip" data-page="38">p.38 <b>12:15</b></button><button type="button" class="pchip" data-page="39">p.39 <b>12:29</b></button><button type="button" class="pchip" data-page="40">p.40 <b>12:47</b></button><button type="button" class="pchip" data-page="41">p.41 <b>13:04</b></button><button type="button" class="pchip" data-page="42">p.42 <b>13:14</b></button><button type="button" class="pchip" data-page="43">p.43 <b>13:32</b></button><button type="button" class="pchip" data-page="44">p.44 <b>13:47</b></button><button type="button" class="pchip" data-page="45">p.45 <b>14:03</b></button><button type="button" class="pchip" data-page="46">p.46 <b>14:26</b></button><button type="button" class="pchip" data-page="47">p.47 <b>14:45</b></button></div></details>
+ <details class="pglist"><summary>All 46 page positions (p.1–p.47)</summary><div class="pages"><button type="button" class="pchip" data-page="1" data-kind="body">p.1 <b>00:02</b></button><button type="button" class="pchip" data-page="3" data-kind="body">p.3 <b>00:09</b></button><button type="button" class="pchip" data-page="4" data-kind="body">p.4 <b>00:21</b></button><button type="button" class="pchip" data-page="5" data-kind="body">p.5 <b>00:42</b></button><button type="button" class="pchip" data-page="6" data-kind="body">p.6 <b>01:07</b></button><button type="button" class="pchip" data-page="7" data-kind="body">p.7 <b>01:28</b></button><button type="button" class="pchip" data-page="8" data-kind="body">p.8 <b>02:12</b></button><button type="button" class="pchip" data-page="9" data-kind="body">p.9 <b>02:33</b></button><button type="button" class="pchip" data-page="10" data-kind="body">p.10 <b>02:37</b></button><button type="button" class="pchip" data-page="11" data-kind="body">p.11 <b>03:15</b></button><button type="button" class="pchip" data-page="12" data-kind="body">p.12 <b>03:52</b></button><button type="button" class="pchip" data-page="13" data-kind="body">p.13 <b>04:26</b></button><button type="button" class="pchip" data-page="14" data-kind="body">p.14 <b>04:55</b></button><button type="button" class="pchip" data-page="15" data-kind="body">p.15 <b>05:30</b></button><button type="button" class="pchip" data-page="16" data-kind="body">p.16 <b>06:10</b></button><button type="button" class="pchip" data-page="17" data-kind="body">p.17 <b>06:52</b></button><button type="button" class="pchip" data-page="18" data-kind="body">p.18 <b>07:31</b></button><button type="button" class="pchip" data-page="19" data-kind="body">p.19 <b>07:56</b></button><button type="button" class="pchip" data-page="20" data-kind="body">p.20 <b>08:23</b></button><button type="button" class="pchip" data-page="21" data-kind="body">p.21 <b>08:46</b></button><button type="button" class="pchip" data-page="22" data-kind="body">p.22 <b>09:11</b></button><button type="button" class="pchip" data-page="23" data-kind="body">p.23 <b>09:47</b></button><button type="button" class="pchip" data-page="24" data-kind="body">p.24 <b>10:24</b></button><button type="button" class="pchip" data-page="25" data-kind="body">p.25 <b>11:08</b></button><button type="button" class="pchip" data-page="26" data-kind="body">p.26 <b>11:44</b></button><button type="button" class="pchip" data-page="27" data-kind="body">p.27 <b>12:12</b></button><button type="button" class="pchip" data-page="28" data-kind="body">p.28 <b>12:38</b></button><button type="button" class="pchip" data-page="29" data-kind="body">p.29 <b>13:13</b></button><button type="button" class="pchip" data-page="30" data-kind="body">p.30 <b>13:46</b></button><button type="button" class="pchip" data-page="31" data-kind="body">p.31 <b>15:04</b></button><button type="button" class="pchip" data-page="32" data-kind="body">p.32 <b>15:25</b></button><button type="button" class="pchip" data-page="33" data-kind="body">p.33 <b>15:50</b></button><button type="button" class="pchip" data-page="34" data-kind="body">p.34 <b>16:27</b></button><button type="button" class="pchip" data-page="35" data-kind="body">p.35 <b>17:05</b></button><button type="button" class="pchip" data-page="36" data-kind="body">p.36 <b>17:30</b></button><button type="button" class="pchip" data-page="37" data-kind="body">p.37 <b>17:55</b></button><button type="button" class="pchip" data-page="38" data-kind="body">p.38 <b>18:22</b></button><button type="button" class="pchip" data-page="39" data-kind="body">p.39 <b>18:44</b></button><button type="button" class="pchip" data-page="40" data-kind="body">p.40 <b>19:11</b></button><button type="button" class="pchip" data-page="41" data-kind="body">p.41 <b>19:35</b></button><button type="button" class="pchip" data-page="42" data-kind="body">p.42 <b>19:51</b></button><button type="button" class="pchip" data-page="43" data-kind="body">p.43 <b>20:18</b></button><button type="button" class="pchip" data-page="44" data-kind="body">p.44 <b>20:40</b></button><button type="button" class="pchip" data-page="45" data-kind="body">p.45 <b>21:04</b></button><button type="button" class="pchip" data-page="46" data-kind="body">p.46 <b>21:38</b></button><button type="button" class="pchip" data-page="47" data-kind="body">p.47 <b>22:08</b></button></div></details>
 </section><section class="track" id="ch7">
- <h2>Part 2 · Six cities <span class="len">15:34 · starts p.49</span></h2>
+ <h2>Part 2 · Six cities <span class="len">23:20 · 3× per line · starts p.49</span></h2>
  <p class="ko">00:02 into this track is page 49 of the book. Part 2 · six cities</p>
  <audio id="ch7-audio" controls preload="none" src="vol2-ch7.mp3"></audio>
- <details class="pglist"><summary>All 74 page positions (p.49–p.124)</summary><div class="pages"><button type="button" class="pchip" data-page="49">p.49 <b>00:02</b></button><button type="button" class="pchip" data-page="51">p.51 <b>00:04</b></button><button type="button" class="pchip" data-page="52">p.52 <b>00:18</b></button><button type="button" class="pchip" data-page="53">p.53 <b>00:23</b></button><button type="button" class="pchip" data-page="54">p.54 <b>00:37</b></button><button type="button" class="pchip" data-page="55">p.55 <b>00:45</b></button><button type="button" class="pchip" data-page="56">p.56 <b>00:55</b></button><button type="button" class="pchip" data-page="57">p.57 <b>01:14</b></button><button type="button" class="pchip" data-page="58">p.58 <b>01:58</b></button><button type="button" class="pchip" data-page="59">p.59 <b>02:07</b></button><button type="button" class="pchip" data-page="60">p.60 <b>02:13</b></button><button type="button" class="pchip" data-page="61">p.61 <b>02:22</b></button><button type="button" class="pchip" data-page="62">p.62 <b>02:30</b></button><button type="button" class="pchip" data-page="63">p.63 <b>02:38</b></button><button type="button" class="pchip" data-page="64">p.64 <b>02:41</b></button><button type="button" class="pchip" data-page="65">p.65 <b>02:54</b></button><button type="button" class="pchip" data-page="66">p.66 <b>03:06</b></button><button type="button" class="pchip" data-page="67">p.67 <b>03:19</b></button><button type="button" class="pchip" data-page="68">p.68 <b>03:38</b></button><button type="button" class="pchip" data-page="69">p.69 <b>04:24</b></button><button type="button" class="pchip" data-page="70">p.70 <b>04:33</b></button><button type="button" class="pchip" data-page="71">p.71 <b>04:40</b></button><button type="button" class="pchip" data-page="72">p.72 <b>04:46</b></button><button type="button" class="pchip" data-page="73">p.73 <b>04:53</b></button><button type="button" class="pchip" data-page="74">p.74 <b>05:03</b></button><button type="button" class="pchip" data-page="75">p.75 <b>05:05</b></button><button type="button" class="pchip" data-page="76">p.76 <b>05:24</b></button><button type="button" class="pchip" data-page="77">p.77 <b>05:33</b></button><button type="button" class="pchip" data-page="78">p.78 <b>05:41</b></button><button type="button" class="pchip" data-page="79">p.79 <b>06:03</b></button><button type="button" class="pchip" data-page="80">p.80 <b>06:41</b></button><button type="button" class="pchip" data-page="81">p.81 <b>06:50</b></button><button type="button" class="pchip" data-page="82">p.82 <b>06:56</b></button><button type="button" class="pchip" data-page="83">p.83 <b>07:04</b></button><button type="button" class="pchip" data-page="84">p.84 <b>07:10</b></button><button type="button" class="pchip" data-page="85">p.85 <b>07:17</b></button><button type="button" class="pchip" data-page="86">p.86 <b>07:19</b></button><button type="button" class="pchip" data-page="87">p.87 <b>07:32</b></button><button type="button" class="pchip" data-page="88">p.88 <b>07:43</b></button><button type="button" class="pchip" data-page="89">p.89 <b>07:53</b></button><button type="button" class="pchip" data-page="90">p.90 <b>08:15</b></button><button type="button" class="pchip" data-page="91">p.91 <b>08:57</b></button><button type="button" class="pchip" data-page="92">p.92 <b>09:06</b></button><button type="button" class="pchip" data-page="93">p.93 <b>09:14</b></button><button type="button" class="pchip" data-page="94">p.94 <b>09:21</b></button><button type="button" class="pchip" data-page="95">p.95 <b>09:29</b></button><button type="button" class="pchip" data-page="96">p.96 <b>09:35</b></button><button type="button" class="pchip" data-page="97">p.97 <b>09:38</b></button><button type="button" class="pchip" data-page="98">p.98 <b>09:51</b></button><button type="button" class="pchip" data-page="99">p.99 <b>09:59</b></button><button type="button" class="pchip" data-page="100">p.100 <b>10:08</b></button><button type="button" class="pchip" data-page="101">p.101 <b>10:28</b></button><button type="button" class="pchip" data-page="102">p.102 <b>11:11</b></button><button type="button" class="pchip" data-page="103">p.103 <b>11:19</b></button><button type="button" class="pchip" data-page="104">p.104 <b>11:27</b></button><button type="button" class="pchip" data-page="105">p.105 <b>11:34</b></button><button type="button" class="pchip" data-page="106">p.106 <b>11:41</b></button><button type="button" class="pchip" data-page="107">p.107 <b>11:48</b></button><button type="button" class="pchip" data-page="108">p.108 <b>11:50</b></button><button type="button" class="pchip" data-page="109">p.109 <b>12:07</b></button><button type="button" class="pchip" data-page="110">p.110 <b>12:17</b></button><button type="button" class="pchip" data-page="111">p.111 <b>12:25</b></button><button type="button" class="pchip" data-page="112">p.112 <b>12:49</b></button><button type="button" class="pchip" data-page="113">p.113 <b>13:32</b></button><button type="button" class="pchip" data-page="114">p.114 <b>13:40</b></button><button type="button" class="pchip" data-page="115">p.115 <b>13:47</b></button><button type="button" class="pchip" data-page="116">p.116 <b>13:54</b></button><button type="button" class="pchip" data-page="117">p.117 <b>14:02</b></button><button type="button" class="pchip" data-page="118">p.118 <b>14:11</b></button><button type="button" class="pchip" data-page="119">p.119 <b>14:24</b></button><button type="button" class="pchip" data-page="121">p.121 <b>14:36</b></button><button type="button" class="pchip" data-page="122">p.122 <b>14:50</b></button><button type="button" class="pchip" data-page="123">p.123 <b>15:04</b></button><button type="button" class="pchip" data-page="124">p.124 <b>15:18</b></button></div></details>
+ <details class="pglist"><summary>All 74 page positions (p.49–p.124)</summary><div class="pages"><button type="button" class="pchip" data-page="49" data-kind="body">p.49 <b>00:02</b></button><button type="button" class="pchip" data-page="51" data-kind="body">p.51 <b>00:05</b></button><button type="button" class="pchip" data-page="52" data-kind="body">p.52 <b>00:26</b></button><button type="button" class="pchip" data-page="53" data-kind="body">p.53 <b>00:33</b></button><button type="button" class="pchip" data-page="54" data-kind="body">p.54 <b>00:54</b></button><button type="button" class="pchip" data-page="55" data-kind="body">p.55 <b>01:07</b></button><button type="button" class="pchip" data-page="56" data-kind="body">p.56 <b>01:22</b></button><button type="button" class="pchip" data-page="57" data-kind="body">p.57 <b>01:51</b></button><button type="button" class="pchip" data-page="58" data-kind="body">p.58 <b>02:56</b></button><button type="button" class="pchip" data-page="59" data-kind="body">p.59 <b>03:09</b></button><button type="button" class="pchip" data-page="60" data-kind="body">p.60 <b>03:19</b></button><button type="button" class="pchip" data-page="61" data-kind="body">p.61 <b>03:33</b></button><button type="button" class="pchip" data-page="62" data-kind="body">p.62 <b>03:44</b></button><button type="button" class="pchip" data-page="63" data-kind="body">p.63 <b>03:56</b></button><button type="button" class="pchip" data-page="64" data-kind="body">p.64 <b>04:00</b></button><button type="button" class="pchip" data-page="65" data-kind="body">p.65 <b>04:21</b></button><button type="button" class="pchip" data-page="66" data-kind="body">p.66 <b>04:39</b></button><button type="button" class="pchip" data-page="67" data-kind="body">p.67 <b>04:57</b></button><button type="button" class="pchip" data-page="68" data-kind="body">p.68 <b>05:27</b></button><button type="button" class="pchip" data-page="69" data-kind="body">p.69 <b>06:36</b></button><button type="button" class="pchip" data-page="70" data-kind="body">p.70 <b>06:49</b></button><button type="button" class="pchip" data-page="71" data-kind="body">p.71 <b>06:59</b></button><button type="button" class="pchip" data-page="72" data-kind="body">p.72 <b>07:09</b></button><button type="button" class="pchip" data-page="73" data-kind="body">p.73 <b>07:19</b></button><button type="button" class="pchip" data-page="74" data-kind="body">p.74 <b>07:33</b></button><button type="button" class="pchip" data-page="75" data-kind="body">p.75 <b>07:37</b></button><button type="button" class="pchip" data-page="76" data-kind="body">p.76 <b>08:05</b></button><button type="button" class="pchip" data-page="77" data-kind="body">p.77 <b>08:19</b></button><button type="button" class="pchip" data-page="78" data-kind="body">p.78 <b>08:31</b></button><button type="button" class="pchip" data-page="79" data-kind="body">p.79 <b>09:04</b></button><button type="button" class="pchip" data-page="80" data-kind="body">p.80 <b>10:01</b></button><button type="button" class="pchip" data-page="81" data-kind="body">p.81 <b>10:13</b></button><button type="button" class="pchip" data-page="82" data-kind="body">p.82 <b>10:23</b></button><button type="button" class="pchip" data-page="83" data-kind="body">p.83 <b>10:35</b></button><button type="button" class="pchip" data-page="84" data-kind="body">p.84 <b>10:45</b></button><button type="button" class="pchip" data-page="85" data-kind="body">p.85 <b>10:54</b></button><button type="button" class="pchip" data-page="86" data-kind="body">p.86 <b>10:57</b></button><button type="button" class="pchip" data-page="87" data-kind="body">p.87 <b>11:18</b></button><button type="button" class="pchip" data-page="88" data-kind="body">p.88 <b>11:34</b></button><button type="button" class="pchip" data-page="89" data-kind="body">p.89 <b>11:49</b></button><button type="button" class="pchip" data-page="90" data-kind="body">p.90 <b>12:22</b></button><button type="button" class="pchip" data-page="91" data-kind="body">p.91 <b>13:25</b></button><button type="button" class="pchip" data-page="92" data-kind="body">p.92 <b>13:38</b></button><button type="button" class="pchip" data-page="93" data-kind="body">p.93 <b>13:50</b></button><button type="button" class="pchip" data-page="94" data-kind="body">p.94 <b>14:01</b></button><button type="button" class="pchip" data-page="95" data-kind="body">p.95 <b>14:13</b></button><button type="button" class="pchip" data-page="96" data-kind="body">p.96 <b>14:22</b></button><button type="button" class="pchip" data-page="97" data-kind="body">p.97 <b>14:26</b></button><button type="button" class="pchip" data-page="98" data-kind="body">p.98 <b>14:45</b></button><button type="button" class="pchip" data-page="99" data-kind="body">p.99 <b>14:57</b></button><button type="button" class="pchip" data-page="100" data-kind="body">p.100 <b>15:10</b></button><button type="button" class="pchip" data-page="101" data-kind="body">p.101 <b>15:41</b></button><button type="button" class="pchip" data-page="102" data-kind="body">p.102 <b>16:46</b></button><button type="button" class="pchip" data-page="103" data-kind="body">p.103 <b>16:57</b></button><button type="button" class="pchip" data-page="104" data-kind="body">p.104 <b>17:10</b></button><button type="button" class="pchip" data-page="105" data-kind="body">p.105 <b>17:21</b></button><button type="button" class="pchip" data-page="106" data-kind="body">p.106 <b>17:30</b></button><button type="button" class="pchip" data-page="107" data-kind="body">p.107 <b>17:41</b></button><button type="button" class="pchip" data-page="108" data-kind="body">p.108 <b>17:44</b></button><button type="button" class="pchip" data-page="109" data-kind="body">p.109 <b>18:10</b></button><button type="button" class="pchip" data-page="110" data-kind="body">p.110 <b>18:24</b></button><button type="button" class="pchip" data-page="111" data-kind="body">p.111 <b>18:36</b></button><button type="button" class="pchip" data-page="112" data-kind="body">p.112 <b>19:12</b></button><button type="button" class="pchip" data-page="113" data-kind="body">p.113 <b>20:18</b></button><button type="button" class="pchip" data-page="114" data-kind="body">p.114 <b>20:30</b></button><button type="button" class="pchip" data-page="115" data-kind="body">p.115 <b>20:39</b></button><button type="button" class="pchip" data-page="116" data-kind="body">p.116 <b>20:50</b></button><button type="button" class="pchip" data-page="117" data-kind="body">p.117 <b>21:02</b></button><button type="button" class="pchip" data-page="118" data-kind="body">p.118 <b>21:16</b></button><button type="button" class="pchip" data-page="119" data-kind="body">p.119 <b>21:36</b></button><button type="button" class="pchip" data-page="121" data-kind="body">p.121 <b>21:53</b></button><button type="button" class="pchip" data-page="122" data-kind="body">p.122 <b>22:14</b></button><button type="button" class="pchip" data-page="123" data-kind="body">p.123 <b>22:35</b></button><button type="button" class="pchip" data-page="124" data-kind="body">p.124 <b>22:57</b></button></div></details>
 </section><section class="track" id="ch8">
- <h2>Part 3 · The local table <span class="len">09:46 · starts p.125</span></h2>
+ <h2>Part 3 · The local table <span class="len">14:38 · 3× per line · starts p.125</span></h2>
  <p class="ko">00:02 into this track is page 125 of the book. Part 3 · the local table</p>
  <audio id="ch8-audio" controls preload="none" src="vol2-ch8.mp3"></audio>
- <details class="pglist"><summary>All 18 page positions (p.125–p.142)</summary><div class="pages"><button type="button" class="pchip" data-page="125">p.125 <b>00:02</b></button><button type="button" class="pchip" data-page="126">p.126 <b>00:04</b></button><button type="button" class="pchip" data-page="127">p.127 <b>00:53</b></button><button type="button" class="pchip" data-page="128">p.128 <b>01:39</b></button><button type="button" class="pchip" data-page="129">p.129 <b>02:31</b></button><button type="button" class="pchip" data-page="130">p.130 <b>03:19</b></button><button type="button" class="pchip" data-page="131">p.131 <b>04:09</b></button><button type="button" class="pchip" data-page="132">p.132 <b>05:03</b></button><button type="button" class="pchip" data-page="133">p.133 <b>05:19</b></button><button type="button" class="pchip" data-page="134">p.134 <b>05:38</b></button><button type="button" class="pchip" data-page="135">p.135 <b>06:06</b></button><button type="button" class="pchip" data-page="136">p.136 <b>06:31</b></button><button type="button" class="pchip" data-page="137">p.137 <b>06:40</b></button><button type="button" class="pchip" data-page="138">p.138 <b>06:54</b></button><button type="button" class="pchip" data-page="139">p.139 <b>07:09</b></button><button type="button" class="pchip" data-page="140">p.140 <b>07:40</b></button><button type="button" class="pchip" data-page="141">p.141 <b>07:48</b></button><button type="button" class="pchip" data-page="142">p.142 <b>08:02</b></button></div></details>
+ <details class="pglist"><summary>All 18 page positions (p.125–p.142)</summary><div class="pages"><button type="button" class="pchip" data-page="125" data-kind="body">p.125 <b>00:02</b></button><button type="button" class="pchip" data-page="126" data-kind="body">p.126 <b>00:05</b></button><button type="button" class="pchip" data-page="127" data-kind="body">p.127 <b>01:18</b></button><button type="button" class="pchip" data-page="128" data-kind="body">p.128 <b>02:28</b></button><button type="button" class="pchip" data-page="129" data-kind="body">p.129 <b>03:46</b></button><button type="button" class="pchip" data-page="130" data-kind="body">p.130 <b>04:57</b></button><button type="button" class="pchip" data-page="131" data-kind="body">p.131 <b>06:13</b></button><button type="button" class="pchip" data-page="132" data-kind="body">p.132 <b>07:33</b></button><button type="button" class="pchip" data-page="133" data-kind="body">p.133 <b>07:58</b></button><button type="button" class="pchip" data-page="134" data-kind="body">p.134 <b>08:26</b></button><button type="button" class="pchip" data-page="135" data-kind="body">p.135 <b>09:08</b></button><button type="button" class="pchip" data-page="136" data-kind="body">p.136 <b>09:46</b></button><button type="button" class="pchip" data-page="137" data-kind="body">p.137 <b>09:59</b></button><button type="button" class="pchip" data-page="138" data-kind="body">p.138 <b>10:20</b></button><button type="button" class="pchip" data-page="139" data-kind="body">p.139 <b>10:43</b></button><button type="button" class="pchip" data-page="140" data-kind="body">p.140 <b>11:29</b></button><button type="button" class="pchip" data-page="141" data-kind="body">p.141 <b>11:42</b></button><button type="button" class="pchip" data-page="142" data-kind="body">p.142 <b>12:03</b></button></div></details>
 </section><section class="track" id="ch9">
- <h2>Part 4 · Plans and the back matter <span class="len">02:28 · starts p.143</span></h2>
+ <h2>Part 4 · Plans and the back matter <span class="len">03:42 · 3× per line · starts p.143</span></h2>
  <p class="ko">00:02 into this track is page 143 of the book. Part 4 · plans and the back matter</p>
  <audio id="ch9-audio" controls preload="none" src="vol2-ch9.mp3"></audio>
- <div class="pages"><button type="button" class="pchip" data-page="143">p.143 <b>00:02</b></button><button type="button" class="pchip" data-page="144">p.144 <b>00:04</b></button><button type="button" class="pchip" data-page="145">p.145 <b>00:26</b></button><button type="button" class="pchip" data-page="146">p.146 <b>00:45</b></button><button type="button" class="pchip" data-page="147">p.147 <b>00:58</b></button><button type="button" class="pchip" data-page="148">p.148 <b>01:09</b></button><button type="button" class="pchip" data-page="149">p.149 <b>01:19</b></button><button type="button" class="pchip" data-page="153">p.153 <b>01:44</b></button><button type="button" class="pchip" data-page="154">p.154 <b>01:52</b></button><button type="button" class="pchip" data-page="155">p.155 <b>02:01</b></button><button type="button" class="pchip" data-page="156">p.156 <b>02:04</b></button><button type="button" class="pchip" data-page="157">p.157 <b>02:08</b></button></div>
+ <div class="pages"><button type="button" class="pchip" data-page="143" data-kind="body">p.143 <b>00:02</b></button><button type="button" class="pchip" data-page="144" data-kind="body">p.144 <b>00:05</b></button><button type="button" class="pchip" data-page="145" data-kind="body">p.145 <b>00:38</b></button><button type="button" class="pchip" data-page="146" data-kind="body">p.146 <b>01:07</b></button><button type="button" class="pchip" data-page="147" data-kind="body">p.147 <b>01:26</b></button><button type="button" class="pchip" data-page="148" data-kind="body">p.148 <b>01:43</b></button><button type="button" class="pchip" data-page="149" data-kind="body">p.149 <b>01:57</b></button><button type="button" class="pchip" data-page="153" data-kind="body">p.153 <b>02:35</b></button><button type="button" class="pchip" data-page="154" data-kind="body">p.154 <b>02:47</b></button><button type="button" class="pchip" data-page="155" data-kind="body">p.155 <b>03:01</b></button><button type="button" class="pchip" data-page="156" data-kind="body">p.156 <b>03:05</b></button><button type="button" class="pchip" data-page="157" data-kind="body">p.157 <b>03:11</b></button></div>
 </section>
 <h3>Inside Part 2 — one section a town</h3>
 <section class="town" id="ch7-gangneung">
- <h2>강릉 Gangneung <span class="len">00:18 · p.52</span></h2>
+ <h2>강릉 Gangneung <span class="len">00:26 · p.52</span></h2>
  <p>sea · coffee · sunrise</p>
- <button type="button" data-page="52">▶ Play p.52 · 00:18</button>
+ <button type="button" data-page="52" data-kind="body">▶ Play p.52 · 00:26</button>
 </section><section class="town" id="ch7-sokcho">
- <h2>속초 Sokcho <span class="len">02:38 · p.63</span></h2>
+ <h2>속초 Sokcho <span class="len">03:56 · p.63</span></h2>
  <p>mountain · harbour · ferry</p>
- <button type="button" data-page="63">▶ Play p.63 · 02:38</button>
+ <button type="button" data-page="63" data-kind="body">▶ Play p.63 · 03:56</button>
 </section><section class="town" id="ch7-jeongseon">
- <h2>정선 Jeongseon <span class="len">05:03 · p.74</span></h2>
+ <h2>정선 Jeongseon <span class="len">07:33 · p.74</span></h2>
  <p>market · two rivers · song</p>
- <button type="button" data-page="74">▶ Play p.74 · 05:03</button>
+ <button type="button" data-page="74" data-kind="body">▶ Play p.74 · 07:33</button>
 </section><section class="town" id="ch7-buyeo">
- <h2>부여 Buyeo <span class="len">07:17 · p.85</span></h2>
+ <h2>부여 Buyeo <span class="len">10:54 · p.85</span></h2>
  <p>fortress · pond · river</p>
- <button type="button" data-page="85">▶ Play p.85 · 07:17</button>
+ <button type="button" data-page="85" data-kind="body">▶ Play p.85 · 10:54</button>
 </section><section class="town" id="ch7-namwon">
- <h2>남원 Namwon <span class="len">09:35 · p.96</span></h2>
+ <h2>남원 Namwon <span class="len">14:22 · p.96</span></h2>
  <p>pavilion · story · plain</p>
- <button type="button" data-page="96">▶ Play p.96 · 09:35</button>
+ <button type="button" data-page="96" data-kind="body">▶ Play p.96 · 14:22</button>
 </section><section class="town" id="ch7-gurye">
- <h2>구례 Gurye <span class="len">11:48 · p.107</span></h2>
+ <h2>구례 Gurye <span class="len">17:41 · p.107</span></h2>
  <p>river · valley · temple</p>
- <button type="button" data-page="107">▶ Play p.107 · 11:48</button>
+ <button type="button" data-page="107" data-kind="body">▶ Play p.107 · 17:41</button>
 </section>
 <section class="track" id="full">
- <h2>All four in one file <span class="len">42:47</span></h2>
+ <h2>All four in one file <span class="len">64:09 · 3× per line</span></h2>
  <audio id="full-audio" controls preload="none" src="vol2-full.mp3"></audio>
 </section>
+</div>
+
+<!-- ======================= 10× intensive ======================= -->
+<div class="panel" id="panel-ten" hidden>
+<p class="hint">Every core word and sentence of the book, read <b>ten times</b> at normal speed — the list in
+ the back of the book (Appendix · 10× intensive listening, p.161–212).
+ Tap a page below, or tap a time in the book, and it plays from there.</p>
+<div class="jump">
+ <label for="pgt">Jump to a page of the 10× list</label>
+ <div class="row">
+  <select id="pgt"><option value="">choose a page…</option><option value="1">p.1 · 00:02 (Part 1)</option>
+<option value="3">p.3 · 00:25 (Part 1)</option>
+<option value="4">p.4 · 01:08 (Part 1)</option>
+<option value="5">p.5 · 02:20 (Part 1)</option>
+<option value="6">p.6 · 03:46 (Part 1)</option>
+<option value="7">p.7 · 04:59 (Part 1)</option>
+<option value="8">p.8 · 07:32 (Part 1)</option>
+<option value="9">p.9 · 08:45 (Part 1)</option>
+<option value="10">p.10 · 08:57 (Part 1)</option>
+<option value="11">p.11 · 11:08 (Part 1)</option>
+<option value="12">p.12 · 15:14 (Part 1)</option>
+<option value="13">p.13 · 17:10 (Part 1)</option>
+<option value="14">p.14 · 19:52 (Part 1)</option>
+<option value="15">p.15 · 21:50 (Part 1)</option>
+<option value="16">p.16 · 25:44 (Part 1)</option>
+<option value="17">p.17 · 28:05 (Part 1)</option>
+<option value="18">p.18 · 31:37 (Part 1)</option>
+<option value="19">p.19 · 33:02 (Part 1)</option>
+<option value="20">p.20 · 35:22 (Part 1)</option>
+<option value="21">p.21 · 36:43 (Part 1)</option>
+<option value="22">p.22 · 39:25 (Part 1)</option>
+<option value="23">p.23 · 41:26 (Part 1)</option>
+<option value="24">p.24 · 44:52 (Part 1)</option>
+<option value="25">p.25 · 47:19 (Part 1)</option>
+<option value="26">p.26 · 50:36 (Part 1)</option>
+<option value="27">p.27 · 52:09 (Part 1)</option>
+<option value="28">p.28 · 54:40 (Part 1)</option>
+<option value="29">p.29 · 56:39 (Part 1)</option>
+<option value="30">p.30 · 59:32 (Part 1)</option>
+<option value="31">p.31 · 1:03:58 (Part 1)</option>
+<option value="32">p.32 · 1:05:11 (Part 1)</option>
+<option value="33">p.33 · 1:07:34 (Part 1)</option>
+<option value="34">p.34 · 1:09:39 (Part 1)</option>
+<option value="35">p.35 · 1:13:02 (Part 1)</option>
+<option value="36">p.36 · 1:14:26 (Part 1)</option>
+<option value="37">p.37 · 1:16:50 (Part 1)</option>
+<option value="38">p.38 · 1:18:21 (Part 1)</option>
+<option value="39">p.39 · 1:20:23 (Part 1)</option>
+<option value="40">p.40 · 1:21:55 (Part 1)</option>
+<option value="41">p.41 · 1:23:18 (Part 1)</option>
+<option value="42">p.42 · 1:24:14 (Part 1)</option>
+<option value="43">p.43 · 1:25:44 (Part 1)</option>
+<option value="44">p.44 · 1:26:58 (Part 1)</option>
+<option value="45">p.45 · 1:28:23 (Part 1)</option>
+<option value="46">p.46 · 1:30:17 (Part 1)</option>
+<option value="47">p.47 · 1:31:58 (Part 1)</option>
+<option value="49">p.49 · 1:33:13 (Part 2)</option>
+<option value="51">p.51 · 1:33:25 (Part 2)</option>
+<option value="52">p.52 · 1:34:37 (Part 2)</option>
+<option value="53">p.53 · 1:35:02 (Part 2)</option>
+<option value="54">p.54 · 1:36:15 (Part 2)</option>
+<option value="55">p.55 · 1:36:58 (Part 2)</option>
+<option value="56">p.56 · 1:37:48 (Part 2)</option>
+<option value="57">p.57 · 1:39:27 (Part 2)</option>
+<option value="58">p.58 · 1:43:09 (Part 2)</option>
+<option value="59">p.59 · 1:43:53 (Part 2)</option>
+<option value="60">p.60 · 1:44:25 (Part 2)</option>
+<option value="61">p.61 · 1:45:13 (Part 2)</option>
+<option value="62">p.62 · 1:45:52 (Part 2)</option>
+<option value="63">p.63 · 1:46:33 (Part 2)</option>
+<option value="64">p.64 · 1:46:46 (Part 2)</option>
+<option value="65">p.65 · 1:47:58 (Part 2)</option>
+<option value="66">p.66 · 1:48:59 (Part 2)</option>
+<option value="67">p.67 · 1:50:02 (Part 2)</option>
+<option value="68">p.68 · 1:51:41 (Part 2)</option>
+<option value="69">p.69 · 1:55:36 (Part 2)</option>
+<option value="70">p.70 · 1:56:20 (Part 2)</option>
+<option value="71">p.71 · 1:56:53 (Part 2)</option>
+<option value="72">p.72 · 1:57:28 (Part 2)</option>
+<option value="73">p.73 · 1:58:02 (Part 2)</option>
+<option value="74">p.74 · 1:58:51 (Part 2)</option>
+<option value="75">p.75 · 1:59:04 (Part 2)</option>
+<option value="76">p.76 · 2:00:38 (Part 2)</option>
+<option value="77">p.77 · 2:01:28 (Part 2)</option>
+<option value="78">p.78 · 2:02:10 (Part 2)</option>
+<option value="79">p.79 · 2:04:01 (Part 2)</option>
+<option value="80">p.80 · 2:07:15 (Part 2)</option>
+<option value="81">p.81 · 2:07:57 (Part 2)</option>
+<option value="82">p.82 · 2:08:30 (Part 2)</option>
+<option value="83">p.83 · 2:09:09 (Part 2)</option>
+<option value="84">p.84 · 2:09:43 (Part 2)</option>
+<option value="85">p.85 · 2:10:16 (Part 2)</option>
+<option value="86">p.86 · 2:10:26 (Part 2)</option>
+<option value="87">p.87 · 2:11:38 (Part 2)</option>
+<option value="88">p.88 · 2:12:33 (Part 2)</option>
+<option value="89">p.89 · 2:13:23 (Part 2)</option>
+<option value="90">p.90 · 2:15:15 (Part 2)</option>
+<option value="91">p.91 · 2:18:48 (Part 2)</option>
+<option value="92">p.92 · 2:19:33 (Part 2)</option>
+<option value="93">p.93 · 2:20:13 (Part 2)</option>
+<option value="94">p.94 · 2:20:53 (Part 2)</option>
+<option value="95">p.95 · 2:21:33 (Part 2)</option>
+<option value="96">p.96 · 2:22:03 (Part 2)</option>
+<option value="97">p.97 · 2:22:15 (Part 2)</option>
+<option value="98">p.98 · 2:23:23 (Part 2)</option>
+<option value="99">p.99 · 2:24:05 (Part 2)</option>
+<option value="100">p.100 · 2:24:50 (Part 2)</option>
+<option value="101">p.101 · 2:26:34 (Part 2)</option>
+<option value="102">p.102 · 2:30:15 (Part 2)</option>
+<option value="103">p.103 · 2:30:53 (Part 2)</option>
+<option value="104">p.104 · 2:31:35 (Part 2)</option>
+<option value="105">p.105 · 2:32:12 (Part 2)</option>
+<option value="106">p.106 · 2:32:44 (Part 2)</option>
+<option value="107">p.107 · 2:33:21 (Part 2)</option>
+<option value="108">p.108 · 2:33:32 (Part 2)</option>
+<option value="109">p.109 · 2:35:02 (Part 2)</option>
+<option value="110">p.110 · 2:35:50 (Part 2)</option>
+<option value="111">p.111 · 2:36:31 (Part 2)</option>
+<option value="112">p.112 · 2:38:32 (Part 2)</option>
+<option value="113">p.113 · 2:42:15 (Part 2)</option>
+<option value="114">p.114 · 2:42:55 (Part 2)</option>
+<option value="115">p.115 · 2:43:28 (Part 2)</option>
+<option value="116">p.116 · 2:44:03 (Part 2)</option>
+<option value="117">p.117 · 2:44:47 (Part 2)</option>
+<option value="118">p.118 · 2:45:32 (Part 2)</option>
+<option value="119">p.119 · 2:46:41 (Part 2)</option>
+<option value="121">p.121 · 2:47:42 (Part 2)</option>
+<option value="122">p.122 · 2:48:54 (Part 2)</option>
+<option value="123">p.123 · 2:50:06 (Part 2)</option>
+<option value="124">p.124 · 2:51:21 (Part 2)</option>
+<option value="125">p.125 · 2:52:41 (Part 3)</option>
+<option value="126">p.126 · 2:52:54 (Part 3)</option>
+<option value="127">p.127 · 2:57:03 (Part 3)</option>
+<option value="128">p.128 · 3:01:01 (Part 3)</option>
+<option value="129">p.129 · 3:05:27 (Part 3)</option>
+<option value="130">p.130 · 3:09:29 (Part 3)</option>
+<option value="131">p.131 · 3:13:48 (Part 3)</option>
+<option value="132">p.132 · 3:18:19 (Part 3)</option>
+<option value="133">p.133 · 3:19:45 (Part 3)</option>
+<option value="134">p.134 · 3:21:17 (Part 3)</option>
+<option value="135">p.135 · 3:23:43 (Part 3)</option>
+<option value="136">p.136 · 3:25:51 (Part 3)</option>
+<option value="137">p.137 · 3:26:39 (Part 3)</option>
+<option value="138">p.138 · 3:27:51 (Part 3)</option>
+<option value="139">p.139 · 3:29:09 (Part 3)</option>
+<option value="140">p.140 · 3:31:46 (Part 3)</option>
+<option value="141">p.141 · 3:32:31 (Part 3)</option>
+<option value="142">p.142 · 3:33:44 (Part 3)</option>
+<option value="143">p.143 · 3:42:37 (Part 4)</option>
+<option value="144">p.144 · 3:42:48 (Part 4)</option>
+<option value="145">p.145 · 3:44:41 (Part 4)</option>
+<option value="146">p.146 · 3:46:22 (Part 4)</option>
+<option value="147">p.147 · 3:47:28 (Part 4)</option>
+<option value="148">p.148 · 3:48:28 (Part 4)</option>
+<option value="149">p.149 · 3:49:15 (Part 4)</option>
+<option value="153">p.153 · 3:51:26 (Part 4)</option>
+<option value="154">p.154 · 3:52:05 (Part 4)</option>
+<option value="155">p.155 · 3:52:53 (Part 4)</option>
+<option value="156">p.156 · 3:53:08 (Part 4)</option>
+<option value="157">p.157 · 3:53:28 (Part 4)</option></select>
+  <button id="goten">Play 10× from there</button>
+  <span id="tellten" class="now"></span>
+ </div>
+ <div style="margin-top:8px;color:#3B2A57;font-size:14px">
+  Times in the list run on through all four 10× tracks (mm:ss, then h:mm:ss after the first hour).</div>
+ <div class="looping">
+  <button type="button" id="repeat-ten" title="Loop the picked page until you turn it off">🔁 Repeat this page: OFF</button>
+  <span id="loopstat2"></span>
+ </div>
+</div>
+<h3>10× tracks — tap a page to hear its words and lines ten times</h3>
+<section class="track ten" id="ch6x">
+ <h2>Part 1 · Getting there · 10× <span class="len">1:33:11 · every word and line 10× · global 00:00</span></h2>
+ <p class="ko">p.1–p.47 · 10× track 1 of 4 · file <code>vol2-ch6-10x.mp3</code></p>
+ <audio id="ch6x-audio" controls preload="none" src="vol2-ch6-10x.mp3"></audio>
+ <details class="pglist"><summary>All 46 page positions (p.1–p.47)</summary><div class="pages"><button type="button" class="pchip tchip" data-page="1">p.1 <b>00:02</b></button><button type="button" class="pchip tchip" data-page="3">p.3 <b>00:25</b></button><button type="button" class="pchip tchip" data-page="4">p.4 <b>01:08</b></button><button type="button" class="pchip tchip" data-page="5">p.5 <b>02:20</b></button><button type="button" class="pchip tchip" data-page="6">p.6 <b>03:46</b></button><button type="button" class="pchip tchip" data-page="7">p.7 <b>04:59</b></button><button type="button" class="pchip tchip" data-page="8">p.8 <b>07:32</b></button><button type="button" class="pchip tchip" data-page="9">p.9 <b>08:45</b></button><button type="button" class="pchip tchip" data-page="10">p.10 <b>08:57</b></button><button type="button" class="pchip tchip" data-page="11">p.11 <b>11:08</b></button><button type="button" class="pchip tchip" data-page="12">p.12 <b>15:14</b></button><button type="button" class="pchip tchip" data-page="13">p.13 <b>17:10</b></button><button type="button" class="pchip tchip" data-page="14">p.14 <b>19:52</b></button><button type="button" class="pchip tchip" data-page="15">p.15 <b>21:50</b></button><button type="button" class="pchip tchip" data-page="16">p.16 <b>25:44</b></button><button type="button" class="pchip tchip" data-page="17">p.17 <b>28:05</b></button><button type="button" class="pchip tchip" data-page="18">p.18 <b>31:37</b></button><button type="button" class="pchip tchip" data-page="19">p.19 <b>33:02</b></button><button type="button" class="pchip tchip" data-page="20">p.20 <b>35:22</b></button><button type="button" class="pchip tchip" data-page="21">p.21 <b>36:43</b></button><button type="button" class="pchip tchip" data-page="22">p.22 <b>39:25</b></button><button type="button" class="pchip tchip" data-page="23">p.23 <b>41:26</b></button><button type="button" class="pchip tchip" data-page="24">p.24 <b>44:52</b></button><button type="button" class="pchip tchip" data-page="25">p.25 <b>47:19</b></button><button type="button" class="pchip tchip" data-page="26">p.26 <b>50:36</b></button><button type="button" class="pchip tchip" data-page="27">p.27 <b>52:09</b></button><button type="button" class="pchip tchip" data-page="28">p.28 <b>54:40</b></button><button type="button" class="pchip tchip" data-page="29">p.29 <b>56:39</b></button><button type="button" class="pchip tchip" data-page="30">p.30 <b>59:32</b></button><button type="button" class="pchip tchip" data-page="31">p.31 <b>1:03:58</b></button><button type="button" class="pchip tchip" data-page="32">p.32 <b>1:05:11</b></button><button type="button" class="pchip tchip" data-page="33">p.33 <b>1:07:34</b></button><button type="button" class="pchip tchip" data-page="34">p.34 <b>1:09:39</b></button><button type="button" class="pchip tchip" data-page="35">p.35 <b>1:13:02</b></button><button type="button" class="pchip tchip" data-page="36">p.36 <b>1:14:26</b></button><button type="button" class="pchip tchip" data-page="37">p.37 <b>1:16:50</b></button><button type="button" class="pchip tchip" data-page="38">p.38 <b>1:18:21</b></button><button type="button" class="pchip tchip" data-page="39">p.39 <b>1:20:23</b></button><button type="button" class="pchip tchip" data-page="40">p.40 <b>1:21:55</b></button><button type="button" class="pchip tchip" data-page="41">p.41 <b>1:23:18</b></button><button type="button" class="pchip tchip" data-page="42">p.42 <b>1:24:14</b></button><button type="button" class="pchip tchip" data-page="43">p.43 <b>1:25:44</b></button><button type="button" class="pchip tchip" data-page="44">p.44 <b>1:26:58</b></button><button type="button" class="pchip tchip" data-page="45">p.45 <b>1:28:23</b></button><button type="button" class="pchip tchip" data-page="46">p.46 <b>1:30:17</b></button><button type="button" class="pchip tchip" data-page="47">p.47 <b>1:31:58</b></button></div></details>
+</section><section class="track ten" id="ch7x">
+ <h2>Part 2 · Six cities · 10× <span class="len">1:19:29 · every word and line 10× · global 1:33:11</span></h2>
+ <p class="ko">p.49–p.124 · 10× track 2 of 4 · file <code>vol2-ch7-10x.mp3</code></p>
+ <audio id="ch7x-audio" controls preload="none" src="vol2-ch7-10x.mp3"></audio>
+ <details class="pglist"><summary>All 74 page positions (p.49–p.124)</summary><div class="pages"><button type="button" class="pchip tchip" data-page="49">p.49 <b>1:33:13</b></button><button type="button" class="pchip tchip" data-page="51">p.51 <b>1:33:25</b></button><button type="button" class="pchip tchip" data-page="52">p.52 <b>1:34:37</b></button><button type="button" class="pchip tchip" data-page="53">p.53 <b>1:35:02</b></button><button type="button" class="pchip tchip" data-page="54">p.54 <b>1:36:15</b></button><button type="button" class="pchip tchip" data-page="55">p.55 <b>1:36:58</b></button><button type="button" class="pchip tchip" data-page="56">p.56 <b>1:37:48</b></button><button type="button" class="pchip tchip" data-page="57">p.57 <b>1:39:27</b></button><button type="button" class="pchip tchip" data-page="58">p.58 <b>1:43:09</b></button><button type="button" class="pchip tchip" data-page="59">p.59 <b>1:43:53</b></button><button type="button" class="pchip tchip" data-page="60">p.60 <b>1:44:25</b></button><button type="button" class="pchip tchip" data-page="61">p.61 <b>1:45:13</b></button><button type="button" class="pchip tchip" data-page="62">p.62 <b>1:45:52</b></button><button type="button" class="pchip tchip" data-page="63">p.63 <b>1:46:33</b></button><button type="button" class="pchip tchip" data-page="64">p.64 <b>1:46:46</b></button><button type="button" class="pchip tchip" data-page="65">p.65 <b>1:47:58</b></button><button type="button" class="pchip tchip" data-page="66">p.66 <b>1:48:59</b></button><button type="button" class="pchip tchip" data-page="67">p.67 <b>1:50:02</b></button><button type="button" class="pchip tchip" data-page="68">p.68 <b>1:51:41</b></button><button type="button" class="pchip tchip" data-page="69">p.69 <b>1:55:36</b></button><button type="button" class="pchip tchip" data-page="70">p.70 <b>1:56:20</b></button><button type="button" class="pchip tchip" data-page="71">p.71 <b>1:56:53</b></button><button type="button" class="pchip tchip" data-page="72">p.72 <b>1:57:28</b></button><button type="button" class="pchip tchip" data-page="73">p.73 <b>1:58:02</b></button><button type="button" class="pchip tchip" data-page="74">p.74 <b>1:58:51</b></button><button type="button" class="pchip tchip" data-page="75">p.75 <b>1:59:04</b></button><button type="button" class="pchip tchip" data-page="76">p.76 <b>2:00:38</b></button><button type="button" class="pchip tchip" data-page="77">p.77 <b>2:01:28</b></button><button type="button" class="pchip tchip" data-page="78">p.78 <b>2:02:10</b></button><button type="button" class="pchip tchip" data-page="79">p.79 <b>2:04:01</b></button><button type="button" class="pchip tchip" data-page="80">p.80 <b>2:07:15</b></button><button type="button" class="pchip tchip" data-page="81">p.81 <b>2:07:57</b></button><button type="button" class="pchip tchip" data-page="82">p.82 <b>2:08:30</b></button><button type="button" class="pchip tchip" data-page="83">p.83 <b>2:09:09</b></button><button type="button" class="pchip tchip" data-page="84">p.84 <b>2:09:43</b></button><button type="button" class="pchip tchip" data-page="85">p.85 <b>2:10:16</b></button><button type="button" class="pchip tchip" data-page="86">p.86 <b>2:10:26</b></button><button type="button" class="pchip tchip" data-page="87">p.87 <b>2:11:38</b></button><button type="button" class="pchip tchip" data-page="88">p.88 <b>2:12:33</b></button><button type="button" class="pchip tchip" data-page="89">p.89 <b>2:13:23</b></button><button type="button" class="pchip tchip" data-page="90">p.90 <b>2:15:15</b></button><button type="button" class="pchip tchip" data-page="91">p.91 <b>2:18:48</b></button><button type="button" class="pchip tchip" data-page="92">p.92 <b>2:19:33</b></button><button type="button" class="pchip tchip" data-page="93">p.93 <b>2:20:13</b></button><button type="button" class="pchip tchip" data-page="94">p.94 <b>2:20:53</b></button><button type="button" class="pchip tchip" data-page="95">p.95 <b>2:21:33</b></button><button type="button" class="pchip tchip" data-page="96">p.96 <b>2:22:03</b></button><button type="button" class="pchip tchip" data-page="97">p.97 <b>2:22:15</b></button><button type="button" class="pchip tchip" data-page="98">p.98 <b>2:23:23</b></button><button type="button" class="pchip tchip" data-page="99">p.99 <b>2:24:05</b></button><button type="button" class="pchip tchip" data-page="100">p.100 <b>2:24:50</b></button><button type="button" class="pchip tchip" data-page="101">p.101 <b>2:26:34</b></button><button type="button" class="pchip tchip" data-page="102">p.102 <b>2:30:15</b></button><button type="button" class="pchip tchip" data-page="103">p.103 <b>2:30:53</b></button><button type="button" class="pchip tchip" data-page="104">p.104 <b>2:31:35</b></button><button type="button" class="pchip tchip" data-page="105">p.105 <b>2:32:12</b></button><button type="button" class="pchip tchip" data-page="106">p.106 <b>2:32:44</b></button><button type="button" class="pchip tchip" data-page="107">p.107 <b>2:33:21</b></button><button type="button" class="pchip tchip" data-page="108">p.108 <b>2:33:32</b></button><button type="button" class="pchip tchip" data-page="109">p.109 <b>2:35:02</b></button><button type="button" class="pchip tchip" data-page="110">p.110 <b>2:35:50</b></button><button type="button" class="pchip tchip" data-page="111">p.111 <b>2:36:31</b></button><button type="button" class="pchip tchip" data-page="112">p.112 <b>2:38:32</b></button><button type="button" class="pchip tchip" data-page="113">p.113 <b>2:42:15</b></button><button type="button" class="pchip tchip" data-page="114">p.114 <b>2:42:55</b></button><button type="button" class="pchip tchip" data-page="115">p.115 <b>2:43:28</b></button><button type="button" class="pchip tchip" data-page="116">p.116 <b>2:44:03</b></button><button type="button" class="pchip tchip" data-page="117">p.117 <b>2:44:47</b></button><button type="button" class="pchip tchip" data-page="118">p.118 <b>2:45:32</b></button><button type="button" class="pchip tchip" data-page="119">p.119 <b>2:46:41</b></button><button type="button" class="pchip tchip" data-page="121">p.121 <b>2:47:42</b></button><button type="button" class="pchip tchip" data-page="122">p.122 <b>2:48:54</b></button><button type="button" class="pchip tchip" data-page="123">p.123 <b>2:50:06</b></button><button type="button" class="pchip tchip" data-page="124">p.124 <b>2:51:21</b></button></div></details>
+</section><section class="track ten" id="ch8x">
+ <h2>Part 3 · The local table · 10× <span class="len">49:55 · every word and line 10× · global 2:52:40</span></h2>
+ <p class="ko">p.125–p.142 · 10× track 3 of 4 · file <code>vol2-ch8-10x.mp3</code></p>
+ <audio id="ch8x-audio" controls preload="none" src="vol2-ch8-10x.mp3"></audio>
+ <details class="pglist"><summary>All 18 page positions (p.125–p.142)</summary><div class="pages"><button type="button" class="pchip tchip" data-page="125">p.125 <b>2:52:41</b></button><button type="button" class="pchip tchip" data-page="126">p.126 <b>2:52:54</b></button><button type="button" class="pchip tchip" data-page="127">p.127 <b>2:57:03</b></button><button type="button" class="pchip tchip" data-page="128">p.128 <b>3:01:01</b></button><button type="button" class="pchip tchip" data-page="129">p.129 <b>3:05:27</b></button><button type="button" class="pchip tchip" data-page="130">p.130 <b>3:09:29</b></button><button type="button" class="pchip tchip" data-page="131">p.131 <b>3:13:48</b></button><button type="button" class="pchip tchip" data-page="132">p.132 <b>3:18:19</b></button><button type="button" class="pchip tchip" data-page="133">p.133 <b>3:19:45</b></button><button type="button" class="pchip tchip" data-page="134">p.134 <b>3:21:17</b></button><button type="button" class="pchip tchip" data-page="135">p.135 <b>3:23:43</b></button><button type="button" class="pchip tchip" data-page="136">p.136 <b>3:25:51</b></button><button type="button" class="pchip tchip" data-page="137">p.137 <b>3:26:39</b></button><button type="button" class="pchip tchip" data-page="138">p.138 <b>3:27:51</b></button><button type="button" class="pchip tchip" data-page="139">p.139 <b>3:29:09</b></button><button type="button" class="pchip tchip" data-page="140">p.140 <b>3:31:46</b></button><button type="button" class="pchip tchip" data-page="141">p.141 <b>3:32:31</b></button><button type="button" class="pchip tchip" data-page="142">p.142 <b>3:33:44</b></button></div></details>
+</section><section class="track ten" id="ch9x">
+ <h2>Part 4 · Plans and the back matter · 10× <span class="len">12:40 · every word and line 10× · global 3:42:35</span></h2>
+ <p class="ko">p.143–p.157 · 10× track 4 of 4 · file <code>vol2-ch9-10x.mp3</code></p>
+ <audio id="ch9x-audio" controls preload="none" src="vol2-ch9-10x.mp3"></audio>
+ <div class="pages"><button type="button" class="pchip tchip" data-page="143">p.143 <b>3:42:37</b></button><button type="button" class="pchip tchip" data-page="144">p.144 <b>3:42:48</b></button><button type="button" class="pchip tchip" data-page="145">p.145 <b>3:44:41</b></button><button type="button" class="pchip tchip" data-page="146">p.146 <b>3:46:22</b></button><button type="button" class="pchip tchip" data-page="147">p.147 <b>3:47:28</b></button><button type="button" class="pchip tchip" data-page="148">p.148 <b>3:48:28</b></button><button type="button" class="pchip tchip" data-page="149">p.149 <b>3:49:15</b></button><button type="button" class="pchip tchip" data-page="153">p.153 <b>3:51:26</b></button><button type="button" class="pchip tchip" data-page="154">p.154 <b>3:52:05</b></button><button type="button" class="pchip tchip" data-page="155">p.155 <b>3:52:53</b></button><button type="button" class="pchip tchip" data-page="156">p.156 <b>3:53:08</b></button><button type="button" class="pchip tchip" data-page="157">p.157 <b>3:53:28</b></button></div>
+</section>
+</div>
+
 <footer>
- Files: <code>vol2-ch6.mp3</code> … <code>vol2-ch9.mp3</code> and
- <code>vol2-full.mp3</code>. Vol. 1's five tracks are at the <a href="../">root of this site</a>.
- Every line is read twice, with a gap to say it back — one young male Korean
- voice, no music. The voice is the lesson.
+ Files: 3× <code>vol2-ch6.mp3</code> … <code>vol2-ch9.mp3</code> and <code>vol2-full.mp3</code>;
+ 10× <code>vol2-ch6-10x.mp3</code> … <code>vol2-ch9-10x.mp3</code>. Vol. 1's audio is at the
+ <a href="../">root of this site</a>. One young male Korean voice, no music, always 1.0x.
  <p>WONA Global · <a href="https://wonaglobal.blogspot.com">wonaglobal.blogspot.com</a></p>
 </footer>
 </div></main>
 <script>
-const TRACKS = [{"id": "ch6", "len": "14:59", "name": "Part 1 \u00b7 Travel, in practice"}, {"id": "ch7", "len": "15:34", "name": "Part 2 \u00b7 Six cities"}, {"id": "ch8", "len": "09:46", "name": "Part 3 \u00b7 The local table"}, {"id": "ch9", "len": "02:28", "name": "Part 4 \u00b7 Plans and the back matter"}];
-const PAGES = {"1": ["00:02", "ch6", 1.6, 6.27], "3": ["00:06", "ch6", 6.27, 14.47], "4": ["00:14", "ch6", 14.47, 28.49], "5": ["00:28", "ch6", 28.49, 44.95], "6": ["00:45", "ch6", 44.95, 58.97], "7": ["00:59", "ch6", 58.97, 88.6], "8": ["01:29", "ch6", 88.6, 102.62], "9": ["01:43", "ch6", 102.62, 105.05], "10": ["01:45", "ch6", 105.05, 130.47], "11": ["02:10", "ch6", 130.47, 154.98], "12": ["02:35", "ch6", 154.98, 177.74], "13": ["02:58", "ch6", 177.74, 197.08], "14": ["03:17", "ch6", 197.08, 220.3], "15": ["03:40", "ch6", 220.3, 247.31], "16": ["04:07", "ch6", 247.31, 274.95], "17": ["04:35", "ch6", 274.95, 301.19], "18": ["05:01", "ch6", 301.19, 317.82], "19": ["05:18", "ch6", 317.82, 335.62], "20": ["05:36", "ch6", 335.62, 351.42], "21": ["05:51", "ch6", 351.42, 368.01], "22": ["06:08", "ch6", 368.01, 391.68], "23": ["06:32", "ch6", 391.68, 416.77], "24": ["06:57", "ch6", 416.77, 445.43], "25": ["07:25", "ch6", 445.43, 469.83], "26": ["07:50", "ch6", 469.83, 488.09], "27": ["08:08", "ch6", 488.09, 505.71], "28": ["08:26", "ch6", 505.71, 529.02], "29": ["08:49", "ch6", 529.02, 551.04], "30": ["09:11", "ch6", 551.04, 602.6], "31": ["10:03", "ch6", 602.6, 616.83], "32": ["10:17", "ch6", 616.83, 633.88], "33": ["10:34", "ch6", 633.88, 658.35], "34": ["10:58", "ch6", 658.35, 683.68], "35": ["11:24", "ch6", 683.68, 700.09], "36": ["11:40", "ch6", 700.09, 717.04], "37": ["11:57", "ch6", 717.04, 734.94], "38": ["12:15", "ch6", 734.94, 749.28], "39": ["12:29", "ch6", 749.28, 767.43], "40": ["12:47", "ch6", 767.43, 783.65], "41": ["13:04", "ch6", 783.65, 794.44], "42": ["13:14", "ch6", 794.44, 812.21], "43": ["13:32", "ch6", 812.21, 826.63], "44": ["13:47", "ch6", 826.63, 843.18], "45": ["14:03", "ch6", 843.18, 865.54], "46": ["14:26", "ch6", 865.54, 885.31], "47": ["14:45", "ch6", 885.31, 899.33], "49": ["00:02", "ch7", 1.6, 3.92], "51": ["00:04", "ch7", 3.92, 17.94], "52": ["00:18", "ch7", 17.94, 22.73], "53": ["00:23", "ch7", 22.73, 36.77], "54": ["00:37", "ch7", 36.77, 45.1], "55": ["00:45", "ch7", 45.1, 54.91], "56": ["00:55", "ch7", 54.91, 74.32], "57": ["01:14", "ch7", 74.32, 118.06], "58": ["01:58", "ch7", 118.06, 126.72], "59": ["02:07", "ch7", 126.72, 133.04], "60": ["02:13", "ch7", 133.04, 142.33], "61": ["02:22", "ch7", 142.33, 149.95], "62": ["02:30", "ch7", 149.95, 158.03], "63": ["02:38", "ch7", 158.03, 160.56], "64": ["02:41", "ch7", 160.56, 174.44], "65": ["02:54", "ch7", 174.44, 186.28], "66": ["03:06", "ch7", 186.28, 198.73], "67": ["03:19", "ch7", 198.73, 218.21], "68": ["03:38", "ch7", 218.21, 264.46], "69": ["04:24", "ch7", 264.46, 273.14], "70": ["04:33", "ch7", 273.14, 279.64], "71": ["04:40", "ch7", 279.64, 286.35], "72": ["04:46", "ch7", 286.35, 293.15], "73": ["04:53", "ch7", 293.15, 302.76], "74": ["05:03", "ch7", 302.76, 305.27], "75": ["05:05", "ch7", 305.27, 323.57], "76": ["05:24", "ch7", 323.57, 333.27], "77": ["05:33", "ch7", 333.27, 341.27], "78": ["05:41", "ch7", 341.27, 363.28], "79": ["06:03", "ch7", 363.28, 401.31], "80": ["06:41", "ch7", 401.31, 409.52], "81": ["06:50", "ch7", 409.52, 416.12], "82": ["06:56", "ch7", 416.12, 423.63], "83": ["07:04", "ch7", 423.63, 430.28], "84": ["07:10", "ch7", 430.28, 436.69], "85": ["07:17", "ch7", 436.69, 438.75], "86": ["07:19", "ch7", 438.75, 452.45], "87": ["07:32", "ch7", 452.45, 463.34], "88": ["07:43", "ch7", 463.34, 473.02], "89": ["07:53", "ch7", 473.02, 495.04], "90": ["08:15", "ch7", 495.04, 536.98], "91": ["08:57", "ch7", 536.98, 545.95], "92": ["09:06", "ch7", 545.95, 553.64], "93": ["09:14", "ch7", 553.64, 561.44], "94": ["09:21", "ch7", 561.44, 569.3], "95": ["09:29", "ch7", 569.3, 575.18], "96": ["09:35", "ch7", 575.18, 577.54], "97": ["09:38", "ch7", 577.54, 590.65], "98": ["09:51", "ch7", 590.65, 598.76], "99": ["09:59", "ch7", 598.76, 607.52], "100": ["10:08", "ch7", 607.52, 627.89], "101": ["10:28", "ch7", 627.89, 671.43], "102": ["11:11", "ch7", 671.43, 678.85], "103": ["11:19", "ch7", 678.85, 687.11], "104": ["11:27", "ch7", 687.11, 694.31], "105": ["11:34", "ch7", 694.31, 700.61], "106": ["11:41", "ch7", 700.61, 707.81], "107": ["11:48", "ch7", 707.81, 710.01], "108": ["11:50", "ch7", 710.01, 727.43], "109": ["12:07", "ch7", 727.43, 736.81], "110": ["12:17", "ch7", 736.81, 744.74], "111": ["12:25", "ch7", 744.74, 768.55], "112": ["12:49", "ch7", 768.55, 812.36], "113": ["13:32", "ch7", 812.36, 820.29], "114": ["13:40", "ch7", 820.29, 826.85], "115": ["13:47", "ch7", 826.85, 833.61], "116": ["13:54", "ch7", 833.61, 842.15], "117": ["14:02", "ch7", 842.15, 851.07], "118": ["14:11", "ch7", 851.07, 864.49], "119": ["14:24", "ch7", 864.49, 876.11], "121": ["14:36", "ch7", 876.11, 890.14], "122": ["14:50", "ch7", 890.14, 903.88], "123": ["15:04", "ch7", 903.88, 918.38], "124": ["15:18", "ch7", 918.38, 933.6], "125": ["00:02", "ch8", 1.6, 4.01], "126": ["00:04", "ch8", 4.01, 52.76], "127": ["00:53", "ch8", 52.76, 99.25], "128": ["01:39", "ch8", 99.25, 151.41], "129": ["02:31", "ch8", 151.41, 198.75], "130": ["03:19", "ch8", 198.75, 249.47], "131": ["04:09", "ch8", 249.47, 302.6], "132": ["05:03", "ch8", 302.6, 319.44], "133": ["05:19", "ch8", 319.44, 337.57], "134": ["05:38", "ch8", 337.57, 365.83], "135": ["06:06", "ch8", 365.83, 390.95], "136": ["06:31", "ch8", 390.95, 400.15], "137": ["06:40", "ch8", 400.15, 414.02], "138": ["06:54", "ch8", 414.02, 429.07], "139": ["07:09", "ch8", 429.07, 459.86], "140": ["07:40", "ch8", 459.86, 468.39], "141": ["07:48", "ch8", 468.39, 482.41], "142": ["08:02", "ch8", 482.41, 585.61], "143": ["00:02", "ch9", 1.6, 3.8], "144": ["00:04", "ch9", 3.8, 25.69], "145": ["00:26", "ch9", 25.69, 45.1], "146": ["00:45", "ch9", 45.1, 57.88], "147": ["00:58", "ch9", 57.88, 69.42], "148": ["01:09", "ch9", 69.42, 78.56], "149": ["01:19", "ch9", 78.56, 104.1], "153": ["01:44", "ch9", 104.1, 111.68], "154": ["01:52", "ch9", 111.68, 120.92], "155": ["02:01", "ch9", 120.92, 123.75], "156": ["02:04", "ch9", 123.75, 127.68], "157": ["02:08", "ch9", 127.68, 148.33]};
+const TRACKS = [{"id": "ch6", "len": "22:29", "name": "Part 1 \u00b7 Travel, in practice"}, {"id": "ch7", "len": "23:20", "name": "Part 2 \u00b7 Six cities"}, {"id": "ch8", "len": "14:38", "name": "Part 3 \u00b7 The local table"}, {"id": "ch9", "len": "03:42", "name": "Part 4 \u00b7 Plans and the back matter"}];
+const PAGES = {"1": ["00:02", "ch6", 1.6, 8.61], "3": ["00:09", "ch6", 8.61, 20.91], "4": ["00:21", "ch6", 20.91, 41.94], "5": ["00:42", "ch6", 41.94, 66.63], "6": ["01:07", "ch6", 66.63, 87.66], "7": ["01:28", "ch6", 87.66, 132.1], "8": ["02:12", "ch6", 132.1, 153.14], "9": ["02:33", "ch6", 153.14, 156.77], "10": ["02:37", "ch6", 156.77, 194.91], "11": ["03:15", "ch6", 194.91, 231.67], "12": ["03:52", "ch6", 231.67, 265.81], "13": ["04:26", "ch6", 265.81, 294.82], "14": ["04:55", "ch6", 294.82, 329.64], "15": ["05:30", "ch6", 329.64, 370.17], "16": ["06:10", "ch6", 370.17, 411.62], "17": ["06:52", "ch6", 411.62, 450.98], "18": ["07:31", "ch6", 450.98, 475.93], "19": ["07:56", "ch6", 475.93, 502.63], "20": ["08:23", "ch6", 502.63, 526.33], "21": ["08:46", "ch6", 526.33, 551.22], "22": ["09:11", "ch6", 551.22, 586.72], "23": ["09:47", "ch6", 586.72, 624.36], "24": ["10:24", "ch6", 624.36, 667.77], "25": ["11:08", "ch6", 667.77, 704.37], "26": ["11:44", "ch6", 704.37, 731.75], "27": ["12:12", "ch6", 731.75, 758.19], "28": ["12:38", "ch6", 758.19, 793.15], "29": ["13:13", "ch6", 793.15, 826.19], "30": ["13:46", "ch6", 826.19, 903.52], "31": ["15:04", "ch6", 903.52, 924.87], "32": ["15:25", "ch6", 924.87, 950.45], "33": ["15:50", "ch6", 950.45, 987.15], "34": ["16:27", "ch6", 987.15, 1025.14], "35": ["17:05", "ch6", 1025.14, 1049.76], "36": ["17:30", "ch6", 1049.76, 1075.19], "37": ["17:55", "ch6", 1075.19, 1102.04], "38": ["18:22", "ch6", 1102.04, 1123.55], "39": ["18:44", "ch6", 1123.55, 1150.76], "40": ["19:11", "ch6", 1150.76, 1175.1], "41": ["19:35", "ch6", 1175.1, 1191.29], "42": ["19:51", "ch6", 1191.29, 1217.94], "43": ["20:18", "ch6", 1217.94, 1239.56], "44": ["20:40", "ch6", 1239.56, 1264.4], "45": ["21:04", "ch6", 1264.4, 1297.93], "46": ["21:38", "ch6", 1297.93, 1327.59], "47": ["22:08", "ch6", 1327.59, 1349.02], "49": ["00:02", "ch7", 1.6, 5.08], "51": ["00:05", "ch7", 5.08, 26.12], "52": ["00:26", "ch7", 26.12, 33.29], "53": ["00:33", "ch7", 33.29, 54.36], "54": ["00:54", "ch7", 54.36, 66.86], "55": ["01:07", "ch7", 66.86, 81.56], "56": ["01:22", "ch7", 81.56, 110.68], "57": ["01:51", "ch7", 110.68, 176.28], "58": ["02:56", "ch7", 176.28, 189.29], "59": ["03:09", "ch7", 189.29, 198.75], "60": ["03:19", "ch7", 198.75, 212.7], "61": ["03:33", "ch7", 212.7, 224.13], "62": ["03:44", "ch7", 224.13, 236.25], "63": ["03:56", "ch7", 236.25, 240.03], "64": ["04:00", "ch7", 240.03, 260.87], "65": ["04:21", "ch7", 260.87, 278.63], "66": ["04:39", "ch7", 278.63, 297.3], "67": ["04:57", "ch7", 297.3, 326.52], "68": ["05:27", "ch7", 326.52, 395.89], "69": ["06:36", "ch7", 395.89, 408.91], "70": ["06:49", "ch7", 408.91, 418.67], "71": ["06:59", "ch7", 418.67, 428.73], "72": ["07:09", "ch7", 428.73, 438.92], "73": ["07:19", "ch7", 438.92, 453.35], "74": ["07:33", "ch7", 453.35, 457.11], "75": ["07:37", "ch7", 457.11, 484.55], "76": ["08:05", "ch7", 484.55, 499.1], "77": ["08:19", "ch7", 499.1, 511.11], "78": ["08:31", "ch7", 511.11, 544.12], "79": ["09:04", "ch7", 544.12, 601.17], "80": ["10:01", "ch7", 601.17, 613.48], "81": ["10:13", "ch7", 613.48, 623.38], "82": ["10:23", "ch7", 623.38, 634.65], "83": ["10:35", "ch7", 634.65, 644.62], "84": ["10:45", "ch7", 644.62, 654.23], "85": ["10:54", "ch7", 654.23, 657.33], "86": ["10:57", "ch7", 657.33, 677.87], "87": ["11:18", "ch7", 677.87, 694.22], "88": ["11:34", "ch7", 694.22, 708.72], "89": ["11:49", "ch7", 708.72, 741.76], "90": ["12:22", "ch7", 741.76, 804.67], "91": ["13:25", "ch7", 804.67, 818.13], "92": ["13:38", "ch7", 818.13, 829.65], "93": ["13:50", "ch7", 829.65, 841.36], "94": ["14:01", "ch7", 841.36, 853.15], "95": ["14:13", "ch7", 853.15, 861.98], "96": ["14:22", "ch7", 861.98, 865.51], "97": ["14:26", "ch7", 865.51, 885.18], "98": ["14:45", "ch7", 885.18, 897.35], "99": ["14:57", "ch7", 897.35, 910.47], "100": ["15:10", "ch7", 910.47, 941.04], "101": ["15:41", "ch7", 941.04, 1006.35], "102": ["16:46", "ch7", 1006.35, 1017.47], "103": ["16:57", "ch7", 1017.47, 1029.86], "104": ["17:10", "ch7", 1029.86, 1040.67], "105": ["17:21", "ch7", 1040.67, 1050.11], "106": ["17:30", "ch7", 1050.11, 1060.91], "107": ["17:41", "ch7", 1060.91, 1064.22], "108": ["17:44", "ch7", 1064.22, 1090.34], "109": ["18:10", "ch7", 1090.34, 1104.41], "110": ["18:24", "ch7", 1104.41, 1116.32], "111": ["18:36", "ch7", 1116.32, 1152.03], "112": ["19:12", "ch7", 1152.03, 1217.74], "113": ["20:18", "ch7", 1217.74, 1229.63], "114": ["20:30", "ch7", 1229.63, 1239.47], "115": ["20:39", "ch7", 1239.47, 1249.62], "116": ["20:50", "ch7", 1249.62, 1262.43], "117": ["21:02", "ch7", 1262.43, 1275.8], "118": ["21:16", "ch7", 1275.8, 1295.93], "119": ["21:36", "ch7", 1295.93, 1313.37], "121": ["21:53", "ch7", 1313.37, 1334.41], "122": ["22:14", "ch7", 1334.41, 1355.02], "123": ["22:35", "ch7", 1355.02, 1376.77], "124": ["22:57", "ch7", 1376.77, 1399.99], "125": ["00:02", "ch8", 1.6, 5.22], "126": ["00:05", "ch8", 5.22, 78.34], "127": ["01:18", "ch8", 78.34, 148.08], "128": ["02:28", "ch8", 148.08, 226.31], "129": ["03:46", "ch8", 226.31, 297.32], "130": ["04:57", "ch8", 297.32, 373.4], "131": ["06:13", "ch8", 373.4, 453.11], "132": ["07:33", "ch8", 453.11, 478.37], "133": ["07:58", "ch8", 478.37, 505.55], "134": ["08:26", "ch8", 505.55, 547.95], "135": ["09:08", "ch8", 547.95, 585.62], "136": ["09:46", "ch8", 585.62, 599.42], "137": ["09:59", "ch8", 599.42, 620.22], "138": ["10:20", "ch8", 620.22, 642.81], "139": ["10:43", "ch8", 642.81, 688.99], "140": ["11:29", "ch8", 688.99, 701.78], "141": ["11:42", "ch8", 701.78, 722.82], "142": ["12:03", "ch8", 722.82, 878.02], "143": ["00:02", "ch9", 1.6, 4.9], "144": ["00:05", "ch9", 4.9, 37.73], "145": ["00:38", "ch9", 37.73, 66.85], "146": ["01:07", "ch9", 66.85, 86.02], "147": ["01:26", "ch9", 86.02, 103.33], "148": ["01:43", "ch9", 103.33, 117.04], "149": ["01:57", "ch9", 117.04, 155.34], "153": ["02:35", "ch9", 155.34, 166.72], "154": ["02:47", "ch9", 166.72, 180.58], "155": ["03:01", "ch9", 180.58, 184.83], "156": ["03:05", "ch9", 184.83, 190.72], "157": ["03:11", "ch9", 190.72, 222.09]};
+const TEN_TRACKS = [{"id": "ch6x", "part": "ch6", "file": "vol2-ch6-10x.mp3", "name": "Part 1 \u00b7 Getting there \u00b7 10\u00d7", "at": "00:00", "at_secs": 0.0, "len": "1:33:11", "secs": 5590.986}, {"id": "ch7x", "part": "ch7", "file": "vol2-ch7-10x.mp3", "name": "Part 2 \u00b7 Six cities \u00b7 10\u00d7", "at": "1:33:11", "at_secs": 5590.99, "len": "1:19:29", "secs": 4768.775}, {"id": "ch8x", "part": "ch8", "file": "vol2-ch8-10x.mp3", "name": "Part 3 \u00b7 The local table \u00b7 10\u00d7", "at": "2:52:40", "at_secs": 10359.76, "len": "49:55", "secs": 2995.22}, {"id": "ch9x", "part": "ch9", "file": "vol2-ch9-10x.mp3", "name": "Part 4 \u00b7 Plans and the back matter \u00b7 10\u00d7", "at": "3:42:35", "at_secs": 13354.98, "len": "12:40", "secs": 759.579}];
+const TEN_PAGES = {"1": ["00:02", "ch6x", 1.6, 25.36], "3": ["00:25", "ch6x", 25.36, 67.66], "4": ["01:08", "ch6x", 67.66, 140.41], "5": ["02:20", "ch6x", 140.41, 225.81], "6": ["03:46", "ch6x", 225.81, 298.57], "7": ["04:59", "ch6x", 298.57, 452.06], "8": ["07:32", "ch6x", 452.06, 524.82], "9": ["08:45", "ch6x", 524.82, 537.34], "10": ["08:57", "ch6x", 537.34, 668.46], "11": ["11:08", "ch6x", 668.46, 913.65], "12": ["15:14", "ch6x", 913.65, 1030.12], "13": ["17:10", "ch6x", 1030.12, 1191.6], "14": ["19:52", "ch6x", 1191.6, 1310.31], "15": ["21:50", "ch6x", 1310.31, 1544.32], "16": ["25:44", "ch6x", 1544.32, 1685.14], "17": ["28:05", "ch6x", 1685.14, 1897.01], "18": ["31:37", "ch6x", 1897.01, 1981.94], "19": ["33:02", "ch6x", 1981.94, 2122.4], "20": ["35:22", "ch6x", 2122.4, 2203.16], "21": ["36:43", "ch6x", 2203.16, 2365.49], "22": ["39:25", "ch6x", 2365.49, 2486.48], "23": ["41:26", "ch6x", 2486.48, 2691.87], "24": ["44:52", "ch6x", 2691.87, 2839.23], "25": ["47:19", "ch6x", 2839.23, 3035.79], "26": ["50:36", "ch6x", 3035.79, 3128.83], "27": ["52:09", "ch6x", 3128.83, 3279.7], "28": ["54:40", "ch6x", 3279.7, 3398.88], "29": ["56:39", "ch6x", 3398.88, 3571.65], "30": ["59:32", "ch6x", 3571.65, 3838.39], "31": ["1:03:58", "ch6x", 3838.39, 3911.29], "32": ["1:05:11", "ch6x", 3911.29, 4054.28], "33": ["1:07:34", "ch6x", 4054.28, 4179.28], "34": ["1:09:39", "ch6x", 4179.28, 4381.78], "35": ["1:13:02", "ch6x", 4381.78, 4465.6], "36": ["1:14:26", "ch6x", 4465.6, 4609.54], "37": ["1:16:50", "ch6x", 4609.54, 4700.8], "38": ["1:18:21", "ch6x", 4700.8, 4823.44], "39": ["1:20:23", "ch6x", 4823.44, 4915.46], "40": ["1:21:55", "ch6x", 4915.46, 4997.87], "41": ["1:23:18", "ch6x", 4997.87, 5053.58], "42": ["1:24:14", "ch6x", 5053.58, 5144.18], "43": ["1:25:44", "ch6x", 5144.18, 5218.0], "44": ["1:26:58", "ch6x", 5218.0, 5302.54], "45": ["1:28:23", "ch6x", 5302.54, 5416.95], "46": ["1:30:17", "ch6x", 5416.95, 5518.03], "47": ["1:31:58", "ch6x", 5518.03, 5590.99], "49": ["1:33:13", "ch7x", 1.6, 13.61], "51": ["1:33:25", "ch7x", 13.61, 86.37], "52": ["1:34:37", "ch7x", 86.37, 111.14], "53": ["1:35:02", "ch7x", 111.15, 184.02], "54": ["1:36:15", "ch7x", 184.02, 226.96], "55": ["1:36:58", "ch7x", 226.97, 277.28], "56": ["1:37:48", "ch7x", 277.29, 376.09], "57": ["1:39:27", "ch7x", 376.1, 598.33], "58": ["1:43:09", "ch7x", 598.33, 642.07], "59": ["1:43:53", "ch7x", 642.07, 674.48], "60": ["1:44:25", "ch7x", 674.48, 721.8], "61": ["1:45:13", "ch7x", 721.8, 760.75], "62": ["1:45:52", "ch7x", 760.76, 802.01], "63": ["1:46:33", "ch7x", 802.01, 815.03], "64": ["1:46:46", "ch7x", 815.03, 887.12], "65": ["1:47:58", "ch7x", 887.12, 947.62], "66": ["1:48:59", "ch7x", 947.62, 1011.15], "67": ["1:50:02", "ch7x", 1011.15, 1110.31], "68": ["1:51:41", "ch7x", 1110.31, 1345.1], "69": ["1:55:36", "ch7x", 1345.11, 1388.89], "70": ["1:56:20", "ch7x", 1388.9, 1422.26], "71": ["1:56:53", "ch7x", 1422.27, 1456.65], "72": ["1:57:28", "ch7x", 1456.65, 1491.48], "73": ["1:58:02", "ch7x", 1491.48, 1540.41], "74": ["1:58:51", "ch7x", 1540.42, 1553.36], "75": ["1:59:04", "ch7x", 1553.37, 1647.48], "76": ["2:00:38", "ch7x", 1647.48, 1697.29], "77": ["2:01:28", "ch7x", 1697.29, 1738.61], "78": ["2:02:10", "ch7x", 1738.61, 1850.39], "79": ["2:04:01", "ch7x", 1850.39, 2044.1], "80": ["2:07:15", "ch7x", 2044.11, 2085.53], "81": ["2:07:57", "ch7x", 2085.53, 2119.4], "82": ["2:08:30", "ch7x", 2119.4, 2157.81], "83": ["2:09:09", "ch7x", 2157.81, 2191.9], "84": ["2:09:43", "ch7x", 2191.91, 2224.78], "85": ["2:10:16", "ch7x", 2224.79, 2235.5], "86": ["2:10:26", "ch7x", 2235.51, 2306.64], "87": ["2:11:38", "ch7x", 2306.65, 2362.41], "88": ["2:12:33", "ch7x", 2362.42, 2412.07], "89": ["2:13:23", "ch7x", 2412.08, 2523.94], "90": ["2:15:15", "ch7x", 2523.95, 2737.19], "91": ["2:18:48", "ch7x", 2737.19, 2782.45], "92": ["2:19:33", "ch7x", 2782.46, 2821.73], "93": ["2:20:13", "ch7x", 2821.73, 2861.61], "94": ["2:20:53", "ch7x", 2861.61, 2901.75], "95": ["2:21:33", "ch7x", 2901.76, 2932.01], "96": ["2:22:03", "ch7x", 2932.02, 2944.19], "97": ["2:22:15", "ch7x", 2944.19, 3012.42], "98": ["2:23:23", "ch7x", 3012.42, 3054.26], "99": ["2:24:05", "ch7x", 3054.27, 3099.32], "100": ["2:24:50", "ch7x", 3099.33, 3202.96], "101": ["2:26:34", "ch7x", 3202.96, 3424.21], "102": ["2:30:15", "ch7x", 3424.22, 3461.68], "103": ["2:30:53", "ch7x", 3461.69, 3503.83], "104": ["2:31:35", "ch7x", 3503.84, 3540.7], "105": ["2:32:12", "ch7x", 3540.71, 3573.03], "106": ["2:32:44", "ch7x", 3573.04, 3609.88], "107": ["2:33:21", "ch7x", 3609.88, 3621.32], "108": ["2:33:32", "ch7x", 3621.32, 3711.03], "109": ["2:35:02", "ch7x", 3711.03, 3759.24], "110": ["2:35:50", "ch7x", 3759.25, 3800.21], "111": ["2:36:31", "ch7x", 3800.22, 3921.0], "112": ["2:38:32", "ch7x", 3921.01, 4143.59], "113": ["2:42:15", "ch7x", 4143.59, 4183.64], "114": ["2:42:55", "ch7x", 4183.65, 4217.29], "115": ["2:43:28", "ch7x", 4217.3, 4251.95], "116": ["2:44:03", "ch7x", 4251.96, 4295.52], "117": ["2:44:47", "ch7x", 4295.52, 4340.93], "118": ["2:45:32", "ch7x", 4340.93, 4410.22], "119": ["2:46:41", "ch7x", 4410.23, 4470.56], "121": ["2:47:42", "ch7x", 4470.56, 4543.36], "122": ["2:48:54", "ch7x", 4543.36, 4614.7], "123": ["2:50:06", "ch7x", 4614.71, 4689.85], "124": ["2:51:21", "ch7x", 4689.85, 4768.77], "125": ["2:52:41", "ch8x", 1.6, 14.07], "126": ["2:52:54", "ch8x", 14.07, 263.15], "127": ["2:57:03", "ch8x", 263.14, 500.96], "128": ["3:01:01", "ch8x", 500.96, 767.1], "129": ["3:05:27", "ch8x", 767.1, 1009.15], "130": ["3:09:29", "ch8x", 1009.15, 1268.1], "131": ["3:13:48", "ch8x", 1268.1, 1539.12], "132": ["3:18:19", "ch8x", 1539.12, 1625.07], "133": ["3:19:45", "ch8x", 1625.07, 1717.43], "134": ["3:21:17", "ch8x", 1717.43, 1863.22], "135": ["3:23:43", "ch8x", 1863.22, 1991.44], "136": ["3:25:51", "ch8x", 1991.44, 2039.2], "137": ["3:26:39", "ch8x", 2039.19, 2111.18], "138": ["3:27:51", "ch8x", 2111.18, 2189.11], "139": ["3:29:09", "ch8x", 2189.11, 2346.59], "140": ["3:31:46", "ch8x", 2346.59, 2390.99], "141": ["3:32:31", "ch8x", 2390.99, 2463.75], "142": ["3:33:44", "ch8x", 2463.75, 2995.22], "143": ["3:42:37", "ch9x", 1.6, 13.02], "144": ["3:42:48", "ch9x", 13.02, 126.0], "145": ["3:44:41", "ch9x", 126.0, 226.59], "146": ["3:46:22", "ch9x", 226.59, 292.69], "147": ["3:47:28", "ch9x", 292.69, 352.62], "148": ["3:48:28", "ch9x", 352.62, 400.05], "149": ["3:49:15", "ch9x", 400.05, 531.28], "153": ["3:51:26", "ch9x", 531.28, 570.5], "154": ["3:52:05", "ch9x", 570.5, 617.99], "155": ["3:52:53", "ch9x", 617.99, 632.56], "156": ["3:53:08", "ch9x", 632.56, 652.61], "157": ["3:53:28", "ch9x", 652.61, 759.58]};
+const TEN_ITEMS = {"00:02": [1, "ch6x", 1.6], "00:25": [3, "ch6x", 25.36], "00:39": [3, "ch6x", 38.64], "00:55": [3, "ch6x", 55.37], "01:08": [4, "ch6x", 67.66], "01:20": [4, "ch6x", 79.91], "01:33": [4, "ch6x", 92.98], "01:46": [4, "ch6x", 105.98], "01:57": [4, "ch6x", 116.75], "02:09": [4, "ch6x", 128.97], "02:20": [5, "ch6x", 140.41], "02:33": [5, "ch6x", 153.05], "02:45": [5, "ch6x", 165.3], "02:58": [5, "ch6x", 178.37], "03:11": [5, "ch6x", 191.38], "03:22": [5, "ch6x", 202.15], "03:34": [5, "ch6x", 214.37], "03:46": [6, "ch6x", 225.81], "03:58": [6, "ch6x", 238.06], "04:11": [6, "ch6x", 251.13], "04:24": [6, "ch6x", 264.13], "04:35": [6, "ch6x", 274.91], "04:47": [6, "ch6x", 287.13], "04:59": [7, "ch6x", 298.57], "05:11": [7, "ch6x", 310.82], "05:24": [7, "ch6x", 323.89], "05:37": [7, "ch6x", 336.89], "05:48": [7, "ch6x", 347.66], "06:00": [7, "ch6x", 359.88], "06:11": [7, "ch6x", 371.37], "06:23": [7, "ch6x", 382.97], "06:36": [7, "ch6x", 395.77], "06:50": [7, "ch6x", 409.72], "07:03": [7, "ch6x", 423.2], "07:17": [7, "ch6x", 437.41], "07:32": [8, "ch6x", 452.06], "07:44": [8, "ch6x", 464.31], "07:57": [8, "ch6x", 477.38], "08:10": [8, "ch6x", 490.38], "08:21": [8, "ch6x", 501.16], "08:33": [8, "ch6x", 513.38], "08:45": [9, "ch6x", 524.82], "08:57": [10, "ch6x", 537.34], "09:12": [10, "ch6x", 552.45], "09:29": [10, "ch6x", 569.28], "09:46": [10, "ch6x", 585.77], "10:00": [10, "ch6x", 600.27], "10:12": [10, "ch6x", 611.88], "10:24": [10, "ch6x", 624.25], "10:40": [10, "ch6x", 640.05], "10:55": [10, "ch6x", 654.56], "11:08": [11, "ch6x", 668.46], "11:20": [11, "ch6x", 679.78], "11:32": [11, "ch6x", 691.86], "11:43": [11, "ch6x", 703.2], "11:53": [11, "ch6x", 713.14], "12:04": [11, "ch6x", 723.83], "12:18": [11, "ch6x", 738.03], "12:30": [11, "ch6x", 750.17], "12:42": [11, "ch6x", 761.78], "12:54": [11, "ch6x", 774.28], "13:07": [11, "ch6x", 787.12], "13:20": [11, "ch6x", 800.22], "13:34": [11, "ch6x", 813.75], "13:49": [11, "ch6x", 828.87], "14:05": [11, "ch6x", 845.17], "14:20": [11, "ch6x", 860.09], "14:35": [11, "ch6x", 875.23], "14:50": [11, "ch6x", 889.73], "15:01": [11, "ch6x", 901.34], "15:14": [12, "ch6x", 913.65], "15:33": [12, "ch6x", 933.47], "15:49": [12, "ch6x", 948.61], "16:11": [12, "ch6x", 970.82], "16:35": [12, "ch6x", 995.24], "16:49": [12, "ch6x", 1008.96], "17:10": [13, "ch6x", 1030.12], "17:23": [13, "ch6x", 1042.74], "17:35": [13, "ch6x", 1054.89], "17:47": [13, "ch6x", 1067.23], "18:00": [13, "ch6x", 1079.74], "18:12": [13, "ch6x", 1092.24], "18:29": [13, "ch6x", 1108.75], "18:41": [13, "ch6x", 1121.07], "18:59": [13, "ch6x", 1139.04], "19:16": [13, "ch6x", 1155.53], "19:34": [13, "ch6x", 1174.46], "19:52": [14, "ch6x", 1191.6], "20:15": [14, "ch6x", 1215.45], "20:30": [14, "ch6x", 1230.18], "20:43": [14, "ch6x", 1243.19], "21:06": [14, "ch6x", 1265.75], "21:29": [14, "ch6x", 1289.32], "21:50": [15, "ch6x", 1310.31], "22:02": [15, "ch6x", 1321.72], "22:14": [15, "ch6x", 1334.27], "22:47": [15, "ch6x", 1367.44], "22:59": [15, "ch6x", 1378.79], "23:09": [15, "ch6x", 1388.66], "23:27": [15, "ch6x", 1406.58], "23:48": [15, "ch6x", 1427.75], "24:06": [15, "ch6x", 1445.51], "24:32": [15, "ch6x", 1471.66], "24:58": [15, "ch6x", 1497.52], "25:22": [15, "ch6x", 1521.58], "25:44": [16, "ch6x", 1544.32], "26:07": [16, "ch6x", 1567.16], "26:29": [16, "ch6x", 1589.07], "26:52": [16, "ch6x", 1611.62], "27:16": [16, "ch6x", 1635.87], "27:41": [16, "ch6x", 1661.01], "28:05": [17, "ch6x", 1685.14], "28:19": [17, "ch6x", 1699.32], "28:32": [17, "ch6x", 1711.86], "28:45": [17, "ch6x", 1724.84], "28:57": [17, "ch6x", 1737.43], "29:09": [17, "ch6x", 1749.47], "29:23": [17, "ch6x", 1763.17], "29:46": [17, "ch6x", 1786.49], "30:09": [17, "ch6x", 1809.15], "30:34": [17, "ch6x", 1834.12], "30:54": [17, "ch6x", 1853.93], "31:14": [17, "ch6x", 1874.22], "31:37": [18, "ch6x", 1897.01], "32:03": [18, "ch6x", 1922.95], "32:21": [18, "ch6x", 1940.9], "32:40": [18, "ch6x", 1960.05], "33:02": [19, "ch6x", 1981.94], "33:12": [19, "ch6x", 1991.81], "33:24": [19, "ch6x", 2003.65], "33:37": [19, "ch6x", 2017.43], "33:52": [19, "ch6x", 2031.65], "34:10": [19, "ch6x", 2050.28], "34:39": [19, "ch6x", 2078.94], "35:05": [19, "ch6x", 2105.01], "35:22": [20, "ch6x", 2122.4], "35:51": [20, "ch6x", 2150.8], "36:15": [20, "ch6x", 2174.99], "36:29": [20, "ch6x", 2189.49], "36:43": [21, "ch6x", 2203.16], "36:55": [21, "ch6x", 2214.5], "37:06": [21, "ch6x", 2225.88], "37:22": [21, "ch6x", 2242.39], "37:35": [21, "ch6x", 2254.73], "37:48": [21, "ch6x", 2267.91], "38:01": [21, "ch6x", 2280.78], "38:24": [21, "ch6x", 2304.1], "38:44": [21, "ch6x", 2324.32], "39:06": [21, "ch6x", 2346.49], "39:25": [22, "ch6x", 2365.49], "39:44": [22, "ch6x", 2383.93], "40:05": [22, "ch6x", 2405.2], "40:29": [22, "ch6x", 2429.45], "40:45": [22, "ch6x", 2444.56], "41:06": [22, "ch6x", 2466.19], "41:26": [23, "ch6x", 2486.48], "41:40": [23, "ch6x", 2499.73], "41:51": [23, "ch6x", 2510.7], "42:02": [23, "ch6x", 2522.15], "42:14": [23, "ch6x", 2534.29], "42:27": [23, "ch6x", 2546.51], "42:44": [23, "ch6x", 2563.78], "43:09": [23, "ch6x", 2589.41], "43:29": [23, "ch6x", 2608.55], "43:51": [23, "ch6x", 2631.34], "44:07": [23, "ch6x", 2647.13], "44:29": [23, "ch6x", 2669.1], "44:52": [24, "ch6x", 2691.87], "45:09": [24, "ch6x", 2708.95], "45:36": [24, "ch6x", 2736.28], "46:00": [24, "ch6x", 2759.54], "46:21": [24, "ch6x", 2780.54], "46:55": [24, "ch6x", 2815.3], "47:19": [25, "ch6x", 2839.23], "47:30": [25, "ch6x", 2849.91], "47:41": [25, "ch6x", 2861.25], "47:54": [25, "ch6x", 2873.82], "48:07": [25, "ch6x", 2886.51], "48:19": [25, "ch6x", 2899.4], "48:31": [25, "ch6x", 2911.15], "48:52": [25, "ch6x", 2932.35], "49:16": [25, "ch6x", 2956.41], "49:38": [25, "ch6x", 2978.09], "49:54": [25, "ch6x", 2993.67], "50:13": [25, "ch6x", 3012.55], "50:36": [26, "ch6x", 3035.79], "50:59": [26, "ch6x", 3059.36], "51:22": [26, "ch6x", 3081.99], "51:45": [26, "ch6x", 3104.65], "52:09": [27, "ch6x", 3128.83], "52:27": [27, "ch6x", 3146.55], "52:41": [27, "ch6x", 3160.72], "52:57": [27, "ch6x", 3177.27], "53:10": [27, "ch6x", 3189.82], "53:36": [27, "ch6x", 3216.44], "53:58": [27, "ch6x", 3238.37], "54:20": [27, "ch6x", 3260.34], "54:40": [28, "ch6x", 3279.7], "54:54": [28, "ch6x", 3293.9], "55:07": [28, "ch6x", 3307.17], "55:31": [28, "ch6x", 3330.9], "55:52": [28, "ch6x", 3352.35], "56:15": [28, "ch6x", 3375.18], "56:39": [29, "ch6x", 3398.88], "56:50": [29, "ch6x", 3410.22], "57:03": [29, "ch6x", 3423.18], "57:15": [29, "ch6x", 3435.12], "57:27": [29, "ch6x", 3447.47], "57:39": [29, "ch6x", 3458.88], "57:59": [29, "ch6x", 3479.41], "58:18": [29, "ch6x", 3498.49], "58:34": [29, "ch6x", 3514.11], "58:52": [29, "ch6x", 3531.61], "59:11": [29, "ch6x", 3550.54], "59:32": [30, "ch6x", 3571.65], "59:42": [30, "ch6x", 3581.87], "59:53": [30, "ch6x", 3592.69], "1:00:05": [30, "ch6x", 3604.5], "1:00:17": [30, "ch6x", 3617.3], "1:00:31": [30, "ch6x", 3631.05], "1:00:44": [30, "ch6x", 3643.59], "1:00:58": [30, "ch6x", 3658.06], "1:01:11": [30, "ch6x", 3670.89], "1:01:24": [30, "ch6x", 3683.64], "1:01:36": [30, "ch6x", 3696.37], "1:01:50": [30, "ch6x", 3709.56], "1:02:02": [30, "ch6x", 3722.43], "1:02:13": [30, "ch6x", 3733.34], "1:02:25": [30, "ch6x", 3744.94], "1:02:38": [30, "ch6x", 3757.74], "1:02:49": [30, "ch6x", 3768.86], "1:03:01": [30, "ch6x", 3781.16], "1:03:14": [30, "ch6x", 3794.2], "1:03:25": [30, "ch6x", 3805.27], "1:03:58": [31, "ch6x", 3838.39], "1:04:17": [31, "ch6x", 3857.32], "1:04:31": [31, "ch6x", 3871.03], "1:04:51": [31, "ch6x", 3891.12], "1:05:11": [32, "ch6x", 3911.29], "1:05:23": [32, "ch6x", 3922.59], "1:05:40": [32, "ch6x", 3940.25], "1:05:53": [32, "ch6x", 3952.76], "1:06:07": [32, "ch6x", 3967.28], "1:06:31": [32, "ch6x", 3990.62], "1:06:59": [32, "ch6x", 4018.8], "1:07:20": [32, "ch6x", 4039.83], "1:07:34": [33, "ch6x", 4054.28], "1:07:52": [33, "ch6x", 4071.95], "1:08:11": [33, "ch6x", 4091.0], "1:08:32": [33, "ch6x", 4112.22], "1:08:53": [33, "ch6x", 4132.75], "1:09:14": [33, "ch6x", 4153.95], "1:09:39": [34, "ch6x", 4179.28], "1:09:51": [34, "ch6x", 4191.08], "1:10:03": [34, "ch6x", 4203.3], "1:10:17": [34, "ch6x", 4217.03], "1:10:29": [34, "ch6x", 4228.65], "1:10:41": [34, "ch6x", 4241.16], "1:10:52": [34, "ch6x", 4252.5], "1:11:16": [34, "ch6x", 4276.24], "1:11:33": [34, "ch6x", 4293.05], "1:12:01": [34, "ch6x", 4320.54], "1:12:24": [34, "ch6x", 4343.83], "1:12:41": [34, "ch6x", 4360.9], "1:13:02": [35, "ch6x", 4381.78], "1:13:15": [35, "ch6x", 4394.95], "1:13:37": [35, "ch6x", 4416.85], "1:14:00": [35, "ch6x", 4440.21], "1:14:26": [36, "ch6x", 4465.6], "1:14:39": [36, "ch6x", 4478.74], "1:14:56": [36, "ch6x", 4496.01], "1:15:09": [36, "ch6x", 4508.55], "1:15:23": [36, "ch6x", 4523.05], "1:15:48": [36, "ch6x", 4548.49], "1:16:05": [36, "ch6x", 4565.01], "1:16:33": [36, "ch6x", 4593.47], "1:16:50": [37, "ch6x", 4609.54], "1:17:11": [37, "ch6x", 4631.47], "1:17:36": [37, "ch6x", 4655.89], "1:17:57": [37, "ch6x", 4676.83], "1:18:21": [38, "ch6x", 4700.8], "1:18:34": [38, "ch6x", 4713.81], "1:18:43": [38, "ch6x", 4723.31], "1:18:54": [38, "ch6x", 4734.17], "1:19:10": [38, "ch6x", 4749.99], "1:19:27": [38, "ch6x", 4767.0], "1:19:42": [38, "ch6x", 4782.15], "1:20:04": [38, "ch6x", 4803.64], "1:20:23": [39, "ch6x", 4823.44], "1:20:52": [39, "ch6x", 4851.88], "1:21:26": [39, "ch6x", 4886.16], "1:21:55": [40, "ch6x", 4915.46], "1:22:18": [40, "ch6x", 4938.48], "1:22:48": [40, "ch6x", 4967.84], "1:23:18": [41, "ch6x", 4997.87], "1:23:31": [41, "ch6x", 5010.87], "1:23:49": [41, "ch6x", 5029.23], "1:24:02": [41, "ch6x", 5041.77], "1:24:14": [42, "ch6x", 5053.58], "1:24:33": [42, "ch6x", 5073.42], "1:24:56": [42, "ch6x", 5095.98], "1:25:20": [42, "ch6x", 5120.16], "1:25:44": [43, "ch6x", 5144.18], "1:25:58": [43, "ch6x", 5158.38], "1:26:22": [43, "ch6x", 5182.13], "1:26:36": [43, "ch6x", 5195.84], "1:26:58": [44, "ch6x", 5218.0], "1:27:22": [44, "ch6x", 5242.42], "1:27:50": [44, "ch6x", 5269.91], "1:28:07": [44, "ch6x", 5286.75], "1:28:23": [45, "ch6x", 5302.54], "1:28:46": [45, "ch6x", 5326.39], "1:29:04": [45, "ch6x", 5344.11], "1:29:24": [45, "ch6x", 5364.37], "1:29:38": [45, "ch6x", 5378.08], "1:30:00": [45, "ch6x", 5400.16], "1:30:17": [46, "ch6x", 5416.95], "1:30:37": [46, "ch6x", 5437.47], "1:30:57": [46, "ch6x", 5456.55], "1:31:20": [46, "ch6x", 5480.3], "1:31:39": [46, "ch6x", 5499.23], "1:31:58": [47, "ch6x", 5518.03], "1:32:10": [47, "ch6x", 5530.28], "1:32:23": [47, "ch6x", 5543.35], "1:32:36": [47, "ch6x", 5556.35], "1:32:47": [47, "ch6x", 5567.12], "1:32:59": [47, "ch6x", 5579.35], "1:33:13": [49, "ch7x", 1.6], "1:33:25": [51, "ch7x", 13.61], "1:33:37": [51, "ch7x", 25.86], "1:33:50": [51, "ch7x", 38.93], "1:34:03": [51, "ch7x", 51.94], "1:34:14": [51, "ch7x", 62.71], "1:34:26": [51, "ch7x", 74.93], "1:34:37": [52, "ch7x", 86.37], "1:34:50": [52, "ch7x", 98.62], "1:35:02": [53, "ch7x", 111.15], "1:35:14": [53, "ch7x", 122.64], "1:35:26": [53, "ch7x", 135.2], "1:35:39": [53, "ch7x", 148.06], "1:35:51": [53, "ch7x", 159.9], "1:36:03": [53, "ch7x", 172.28], "1:36:15": [54, "ch7x", 184.02], "1:36:28": [54, "ch7x", 197.25], "1:36:44": [54, "ch7x", 213.05], "1:36:58": [55, "ch7x", 226.97], "1:37:17": [55, "ch7x", 246.28], "1:37:32": [55, "ch7x", 261.46], "1:37:48": [56, "ch7x", 277.29], "1:38:11": [56, "ch7x", 299.69], "1:38:38": [56, "ch7x", 327.17], "1:39:02": [56, "ch7x", 351.19], "1:39:27": [57, "ch7x", 376.1], "1:39:53": [57, "ch7x", 402.26], "1:40:18": [57, "ch7x", 426.78], "1:40:39": [57, "ch7x", 448.48], "1:41:01": [57, "ch7x", 469.64], "1:41:30": [57, "ch7x", 499.48], "1:42:15": [57, "ch7x", 544.01], "1:42:44": [57, "ch7x", 572.93], "1:43:09": [58, "ch7x", 598.33], "1:43:53": [59, "ch7x", 642.07], "1:44:08": [59, "ch7x", 656.53], "1:44:25": [60, "ch7x", 674.48], "1:44:51": [60, "ch7x", 700.17], "1:45:13": [61, "ch7x", 721.8], "1:45:32": [61, "ch7x", 741.18], "1:45:52": [62, "ch7x", 760.76], "1:46:13": [62, "ch7x", 782.24], "1:46:33": [63, "ch7x", 802.01], "1:46:46": [64, "ch7x", 815.03], "1:46:58": [64, "ch7x", 827.44], "1:47:10": [64, "ch7x", 838.94], "1:47:21": [64, "ch7x", 850.34], "1:47:33": [64, "ch7x", 862.1], "1:47:45": [64, "ch7x", 874.31], "1:47:58": [65, "ch7x", 887.12], "1:48:27": [65, "ch7x", 915.56], "1:48:44": [65, "ch7x", 932.55], "1:48:59": [66, "ch7x", 947.62], "1:49:23": [66, "ch7x", 971.65], "1:49:37": [66, "ch7x", 985.82], "1:50:02": [67, "ch7x", 1011.15], "1:50:22": [67, "ch7x", 1030.56], "1:50:56": [67, "ch7x", 1064.66], "1:51:16": [67, "ch7x", 1084.98], "1:51:41": [68, "ch7x", 1110.31], "1:52:04": [68, "ch7x", 1132.92], "1:52:28": [68, "ch7x", 1157.44], "1:52:56": [68, "ch7x", 1184.73], "1:53:16": [68, "ch7x", 1205.5], "1:53:47": [68, "ch7x", 1236.02], "1:54:14": [68, "ch7x", 1263.51], "1:54:38": [68, "ch7x", 1287.48], "1:55:36": [69, "ch7x", 1345.11], "1:56:20": [70, "ch7x", 1388.9], "1:56:34": [70, "ch7x", 1402.94], "1:56:53": [71, "ch7x", 1422.27], "1:57:08": [71, "ch7x", 1436.7], "1:57:28": [72, "ch7x", 1456.65], "1:57:41": [72, "ch7x", 1469.79], "1:58:02": [73, "ch7x", 1491.48], "1:58:27": [73, "ch7x", 1515.79], "1:58:51": [74, "ch7x", 1540.42], "1:59:04": [75, "ch7x", 1553.37], "1:59:17": [75, "ch7x", 1565.74], "1:59:30": [75, "ch7x", 1578.56], "1:59:41": [75, "ch7x", 1590.4], "1:59:53": [75, "ch7x", 1601.8], "2:00:05": [75, "ch7x", 1614.37], "2:00:38": [76, "ch7x", 1647.48], "2:01:01": [76, "ch7x", 1669.87], "2:01:15": [76, "ch7x", 1683.63], "2:01:28": [77, "ch7x", 1697.29], "2:01:44": [77, "ch7x", 1713.19], "2:01:57": [77, "ch7x", 1726.07], "2:02:10": [78, "ch7x", 1738.61], "2:02:40": [78, "ch7x", 1768.88], "2:03:06": [78, "ch7x", 1795.22], "2:03:30": [78, "ch7x", 1819.23], "2:04:01": [79, "ch7x", 1850.39], "2:04:27": [79, "ch7x", 1875.6], "2:04:45": [79, "ch7x", 1894.24], "2:05:08": [79, "ch7x", 1916.66], "2:05:31": [79, "ch7x", 1939.94], "2:06:01": [79, "ch7x", 1970.05], "2:06:28": [79, "ch7x", 1997.07], "2:06:56": [79, "ch7x", 2024.79], "2:07:15": [80, "ch7x", 2044.11], "2:07:57": [81, "ch7x", 2085.53], "2:08:09": [81, "ch7x", 2097.77], "2:08:30": [82, "ch7x", 2119.4], "2:08:45": [82, "ch7x", 2133.62], "2:09:09": [83, "ch7x", 2157.81], "2:09:22": [83, "ch7x", 2170.93], "2:09:43": [84, "ch7x", 2191.91], "2:09:55": [84, "ch7x", 2204.28], "2:10:16": [85, "ch7x", 2224.79], "2:10:26": [86, "ch7x", 2235.51], "2:10:37": [86, "ch7x", 2246.24], "2:10:50": [86, "ch7x", 2258.53], "2:11:01": [86, "ch7x", 2270.13], "2:11:13": [86, "ch7x", 2281.8], "2:11:28": [86, "ch7x", 2296.54], "2:11:38": [87, "ch7x", 2306.65], "2:11:55": [87, "ch7x", 2323.92], "2:12:19": [87, "ch7x", 2348.0], "2:12:33": [88, "ch7x", 2362.42], "2:12:50": [88, "ch7x", 2379.21], "2:13:04": [88, "ch7x", 2392.99], "2:13:23": [89, "ch7x", 2412.08], "2:13:45": [89, "ch7x", 2433.81], "2:14:17": [89, "ch7x", 2466.4], "2:14:48": [89, "ch7x", 2496.66], "2:15:15": [90, "ch7x", 2523.95], "2:15:39": [90, "ch7x", 2547.68], "2:16:04": [90, "ch7x", 2572.64], "2:16:34": [90, "ch7x", 2602.98], "2:17:02": [90, "ch7x", 2631.41], "2:17:33": [90, "ch7x", 2661.66], "2:17:57": [90, "ch7x", 2686.19], "2:18:24": [90, "ch7x", 2712.58], "2:18:48": [91, "ch7x", 2737.19], "2:19:33": [92, "ch7x", 2782.46], "2:19:53": [92, "ch7x", 2802.0], "2:20:13": [93, "ch7x", 2821.73], "2:20:27": [93, "ch7x", 2835.53], "2:20:53": [94, "ch7x", 2861.61], "2:21:10": [94, "ch7x", 2878.9], "2:21:33": [95, "ch7x", 2901.76], "2:21:45": [95, "ch7x", 2913.92], "2:22:03": [96, "ch7x", 2932.02], "2:22:15": [97, "ch7x", 2944.19], "2:22:27": [97, "ch7x", 2955.72], "2:22:38": [97, "ch7x", 2966.84], "2:22:50": [97, "ch7x", 2978.93], "2:23:01": [97, "ch7x", 2990.07], "2:23:13": [97, "ch7x", 3001.74], "2:23:23": [98, "ch7x", 3012.42], "2:23:36": [98, "ch7x", 3025.36], "2:23:52": [98, "ch7x", 3040.57], "2:24:05": [99, "ch7x", 3054.27], "2:24:18": [99, "ch7x", 3066.7], "2:24:34": [99, "ch7x", 3082.8], "2:24:50": [100, "ch7x", 3099.33], "2:25:17": [100, "ch7x", 3125.96], "2:25:43": [100, "ch7x", 3151.82], "2:26:06": [100, "ch7x", 3174.84], "2:26:34": [101, "ch7x", 3202.96], "2:27:02": [101, "ch7x", 3230.53], "2:27:30": [101, "ch7x", 3258.71], "2:27:55": [101, "ch7x", 3284.31], "2:28:20": [101, "ch7x", 3308.6], "2:28:51": [101, "ch7x", 3340.13], "2:29:27": [101, "ch7x", 3375.54], "2:29:54": [101, "ch7x", 3403.04], "2:30:15": [102, "ch7x", 3424.22], "2:30:53": [103, "ch7x", 3461.69], "2:31:08": [103, "ch7x", 3476.56], "2:31:35": [104, "ch7x", 3503.84], "2:31:51": [104, "ch7x", 3519.71], "2:32:12": [105, "ch7x", 3540.71], "2:32:26": [105, "ch7x", 3555.1], "2:32:44": [106, "ch7x", 3573.04], "2:33:00": [106, "ch7x", 3588.69], "2:33:21": [107, "ch7x", 3609.88], "2:33:32": [108, "ch7x", 3621.32], "2:33:43": [108, "ch7x", 3632.46], "2:34:17": [108, "ch7x", 3665.63], "2:34:27": [108, "ch7x", 3676.36], "2:34:38": [108, "ch7x", 3687.3], "2:34:50": [108, "ch7x", 3698.71], "2:35:02": [109, "ch7x", 3711.03], "2:35:16": [109, "ch7x", 3725.5], "2:35:32": [109, "ch7x", 3740.88], "2:35:50": [110, "ch7x", 3759.25], "2:36:04": [110, "ch7x", 3773.01], "2:36:18": [110, "ch7x", 3786.93], "2:36:31": [111, "ch7x", 3800.22], "2:37:02": [111, "ch7x", 3831.26], "2:37:32": [111, "ch7x", 3861.09], "2:38:03": [111, "ch7x", 3891.93], "2:38:32": [112, "ch7x", 3921.01], "2:38:56": [112, "ch7x", 3945.22], "2:39:29": [112, "ch7x", 3977.84], "2:40:00": [112, "ch7x", 4008.59], "2:40:19": [112, "ch7x", 4028.21], "2:40:52": [112, "ch7x", 4060.59], "2:41:18": [112, "ch7x", 4086.97], "2:41:50": [112, "ch7x", 4118.97], "2:42:15": [113, "ch7x", 4143.59], "2:42:55": [114, "ch7x", 4183.65], "2:43:08": [114, "ch7x", 4196.58], "2:43:28": [115, "ch7x", 4217.3], "2:43:44": [115, "ch7x", 4233.36], "2:44:03": [116, "ch7x", 4251.96], "2:44:24": [116, "ch7x", 4273.47], "2:44:47": [117, "ch7x", 4295.52], "2:45:11": [117, "ch7x", 4320.26], "2:45:32": [118, "ch7x", 4340.93], "2:45:44": [118, "ch7x", 4353.18], "2:45:59": [118, "ch7x", 4367.57], "2:46:14": [118, "ch7x", 4382.75], "2:46:27": [118, "ch7x", 4395.83], "2:46:41": [119, "ch7x", 4410.23], "2:46:54": [119, "ch7x", 4423.23], "2:47:05": [119, "ch7x", 4434.0], "2:47:17": [119, "ch7x", 4446.22], "2:47:29": [119, "ch7x", 4457.71], "2:47:42": [121, "ch7x", 4470.56], "2:47:53": [121, "ch7x", 4482.06], "2:48:06": [121, "ch7x", 4494.61], "2:48:18": [121, "ch7x", 4507.47], "2:48:30": [121, "ch7x", 4519.01], "2:48:42": [121, "ch7x", 4531.0], "2:48:54": [122, "ch7x", 4543.36], "2:49:06": [122, "ch7x", 4554.96], "2:49:17": [122, "ch7x", 4565.88], "2:49:29": [122, "ch7x", 4578.25], "2:49:41": [122, "ch7x", 4590.46], "2:49:54": [122, "ch7x", 4602.92], "2:50:06": [123, "ch7x", 4614.71], "2:50:18": [123, "ch7x", 4627.0], "2:50:31": [123, "ch7x", 4639.71], "2:50:43": [123, "ch7x", 4652.34], "2:50:54": [123, "ch7x", 4663.07], "2:51:07": [123, "ch7x", 4676.13], "2:51:21": [124, "ch7x", 4689.85], "2:51:34": [124, "ch7x", 4702.62], "2:51:48": [124, "ch7x", 4716.83], "2:52:01": [124, "ch7x", 4730.4], "2:52:14": [124, "ch7x", 4743.48], "2:52:25": [124, "ch7x", 4754.43], "2:52:41": [125, "ch8x", 1.6], "2:52:54": [126, "ch8x", 14.07], "2:53:11": [126, "ch8x", 31.26], "2:53:28": [126, "ch8x", 48.01], "2:53:39": [126, "ch8x", 59.61], "2:53:57": [126, "ch8x", 76.92], "2:54:11": [126, "ch8x", 90.92], "2:54:28": [126, "ch8x", 107.98], "2:54:55": [126, "ch8x", 135.49], "2:55:18": [126, "ch8x", 157.9], "2:55:42": [126, "ch8x", 182.41], "2:56:06": [126, "ch8x", 206.42], "2:56:35": [126, "ch8x", 234.93], "2:57:03": [127, "ch8x", 263.14], "2:57:19": [127, "ch8x", 279.47], "2:57:36": [127, "ch8x", 296.55], "2:57:48": [127, "ch8x", 308.14], "2:58:04": [127, "ch8x", 324.63], "2:58:20": [127, "ch8x", 340.24], "2:58:32": [127, "ch8x", 352.02], "2:58:57": [127, "ch8x", 377.72], "2:59:26": [127, "ch8x", 406.38], "2:59:51": [127, "ch8x", 430.89], "3:00:16": [127, "ch8x", 456.61], "3:00:40": [127, "ch8x", 479.98], "3:01:01": [128, "ch8x", 500.96], "3:01:20": [128, "ch8x", 520.72], "3:01:38": [128, "ch8x", 537.78], "3:01:54": [128, "ch8x", 554.09], "3:02:08": [128, "ch8x", 568.06], "3:02:25": [128, "ch8x", 585.3], "3:02:39": [128, "ch8x", 599.46], "3:03:04": [128, "ch8x", 624.66], "3:03:35": [128, "ch8x", 655.19], "3:04:06": [128, "ch8x", 686.42], "3:04:31": [128, "ch8x", 711.18], "3:05:00": [128, "ch8x", 740.36], "3:05:27": [129, "ch8x", 767.1], "3:05:40": [129, "ch8x", 780.57], "3:05:54": [129, "ch8x", 794.08], "3:06:08": [129, "ch8x", 808.3], "3:06:29": [129, "ch8x", 829.0], "3:06:42": [129, "ch8x", 841.93], "3:06:56": [129, "ch8x", 856.16], "3:07:20": [129, "ch8x", 879.89], "3:07:45": [129, "ch8x", 905.36], "3:08:14": [129, "ch8x", 934.11], "3:08:39": [129, "ch8x", 958.84], "3:09:04": [129, "ch8x", 984.26], "3:09:29": [130, "ch8x", 1009.15], "3:09:43": [130, "ch8x", 1023.36], "3:09:54": [130, "ch8x", 1034.43], "3:10:07": [130, "ch8x", 1047.69], "3:10:27": [130, "ch8x", 1067.55], "3:10:48": [130, "ch8x", 1087.87], "3:11:02": [130, "ch8x", 1101.91], "3:11:30": [130, "ch8x", 1130.09], "3:11:56": [130, "ch8x", 1156.2], "3:12:19": [130, "ch8x", 1179.54], "3:12:51": [130, "ch8x", 1210.83], "3:13:19": [130, "ch8x", 1239.28], "3:13:48": [131, "ch8x", 1268.1], "3:14:07": [131, "ch8x", 1287.17], "3:14:22": [131, "ch8x", 1301.87], "3:14:41": [131, "ch8x", 1321.73], "3:14:58": [131, "ch8x", 1337.84], "3:15:11": [131, "ch8x", 1350.8], "3:15:28": [131, "ch8x", 1367.76], "3:15:59": [131, "ch8x", 1399.04], "3:16:28": [131, "ch8x", 1428.16], "3:16:59": [131, "ch8x", 1459.45], "3:17:25": [131, "ch8x", 1484.87], "3:17:50": [131, "ch8x", 1510.04], "3:18:19": [132, "ch8x", 1539.12], "3:18:41": [132, "ch8x", 1561.52], "3:19:05": [132, "ch8x", 1584.83], "3:19:27": [132, "ch8x", 1607.62], "3:19:45": [133, "ch8x", 1625.07], "3:20:05": [133, "ch8x", 1645.33], "3:20:26": [133, "ch8x", 1666.05], "3:20:47": [133, "ch8x", 1687.21], "3:21:17": [134, "ch8x", 1717.43], "3:21:31": [134, "ch8x", 1731.41], "3:21:44": [134, "ch8x", 1743.9], "3:21:56": [134, "ch8x", 1756.59], "3:22:09": [134, "ch8x", 1769.35], "3:22:21": [134, "ch8x", 1781.32], "3:22:36": [134, "ch8x", 1796.74], "3:22:53": [134, "ch8x", 1813.24], "3:23:10": [134, "ch8x", 1830.07], "3:23:29": [134, "ch8x", 1848.76], "3:23:43": [135, "ch8x", 1863.22], "3:24:08": [135, "ch8x", 1888.17], "3:24:31": [135, "ch8x", 1911.03], "3:24:55": [135, "ch8x", 1935.7], "3:25:13": [135, "ch8x", 1953.19], "3:25:33": [135, "ch8x", 1973.25], "3:25:51": [136, "ch8x", 1991.44], "3:26:02": [136, "ch8x", 2002.58], "3:26:15": [136, "ch8x", 2015.09], "3:26:27": [136, "ch8x", 2027.3], "3:26:39": [137, "ch8x", 2039.19], "3:26:52": [137, "ch8x", 2052.07], "3:27:04": [137, "ch8x", 2064.61], "3:27:18": [137, "ch8x", 2078.36], "3:27:29": [137, "ch8x", 2089.42], "3:27:41": [137, "ch8x", 2101.02], "3:27:51": [138, "ch8x", 2111.18], "3:28:03": [138, "ch8x", 2123.73], "3:28:15": [138, "ch8x", 2135.47], "3:28:28": [138, "ch8x", 2147.95], "3:28:42": [138, "ch8x", 2161.99], "3:28:55": [138, "ch8x", 2174.96], "3:29:09": [139, "ch8x", 2189.11], "3:29:36": [139, "ch8x", 2216.14], "3:29:50": [139, "ch8x", 2230.65], "3:30:15": [139, "ch8x", 2255.32], "3:30:35": [139, "ch8x", 2275.41], "3:30:54": [139, "ch8x", 2294.56], "3:31:11": [139, "ch8x", 2311.11], "3:31:30": [139, "ch8x", 2329.8], "3:31:46": [140, "ch8x", 2346.59], "3:31:58": [140, "ch8x", 2358.36], "3:32:08": [140, "ch8x", 2368.45], "3:32:18": [140, "ch8x", 2378.64], "3:32:31": [141, "ch8x", 2390.99], "3:32:42": [141, "ch8x", 2401.76], "3:32:54": [141, "ch8x", 2413.99], "3:33:05": [141, "ch8x", 2425.48], "3:33:18": [141, "ch8x", 2438.48], "3:33:30": [141, "ch8x", 2450.73], "3:33:44": [142, "ch8x", 2463.75], "3:34:01": [142, "ch8x", 2480.94], "3:34:17": [142, "ch8x", 2497.7], "3:34:29": [142, "ch8x", 2509.29], "3:34:46": [142, "ch8x", 2526.6], "3:35:00": [142, "ch8x", 2540.61], "3:35:17": [142, "ch8x", 2557.66], "3:35:34": [142, "ch8x", 2573.99], "3:35:51": [142, "ch8x", 2591.07], "3:36:07": [142, "ch8x", 2607.56], "3:36:23": [142, "ch8x", 2623.17], "3:36:35": [142, "ch8x", 2634.95], "3:36:54": [142, "ch8x", 2654.7], "3:37:12": [142, "ch8x", 2671.77], "3:37:28": [142, "ch8x", 2688.07], "3:37:42": [142, "ch8x", 2702.05], "3:37:59": [142, "ch8x", 2719.29], "3:38:13": [142, "ch8x", 2733.44], "3:38:27": [142, "ch8x", 2746.92], "3:38:40": [142, "ch8x", 2760.43], "3:38:54": [142, "ch8x", 2774.65], "3:39:15": [142, "ch8x", 2795.35], "3:39:28": [142, "ch8x", 2808.28], "3:39:42": [142, "ch8x", 2822.5], "3:39:56": [142, "ch8x", 2836.71], "3:40:08": [142, "ch8x", 2847.78], "3:40:21": [142, "ch8x", 2861.04], "3:40:41": [142, "ch8x", 2880.9], "3:41:01": [142, "ch8x", 2901.22], "3:41:15": [142, "ch8x", 2915.26], "3:41:34": [142, "ch8x", 2934.34], "3:41:49": [142, "ch8x", 2949.04], "3:42:05": [142, "ch8x", 2965.15], "3:42:18": [142, "ch8x", 2978.12], "3:42:37": [143, "ch9x", 1.6], "3:42:48": [144, "ch9x", 13.02], "3:43:01": [144, "ch9x", 25.74], "3:43:12": [144, "ch9x", 37.08], "3:43:26": [144, "ch9x", 51.26], "3:43:41": [144, "ch9x", 66.2], "3:43:59": [144, "ch9x", 83.86], "3:44:16": [144, "ch9x", 100.59], "3:44:29": [144, "ch9x", 113.68], "3:44:41": [145, "ch9x", 126.0], "3:44:53": [145, "ch9x", 138.49], "3:45:09": [145, "ch9x", 153.83], "3:45:22": [145, "ch9x", 166.83], "3:45:35": [145, "ch9x", 179.9], "3:45:47": [145, "ch9x", 192.15], "3:45:58": [145, "ch9x", 202.92], "3:46:10": [145, "ch9x", 215.15], "3:46:22": [146, "ch9x", 226.59], "3:46:34": [146, "ch9x", 239.08], "3:46:49": [146, "ch9x", 254.41], "3:47:02": [146, "ch9x", 267.41], "3:47:15": [146, "ch9x", 280.49], "3:47:28": [147, "ch9x", 292.69], "3:47:41": [147, "ch9x", 305.69], "3:47:51": [147, "ch9x", 316.46], "3:48:04": [147, "ch9x", 328.68], "3:48:15": [147, "ch9x", 340.17], "3:48:28": [148, "ch9x", 352.62], "3:48:41": [148, "ch9x", 365.62], "3:48:51": [148, "ch9x", 376.39], "3:49:04": [148, "ch9x", 388.61], "3:49:15": [149, "ch9x", 400.05], "3:49:30": [149, "ch9x", 414.98], "3:49:43": [149, "ch9x", 427.87], "3:50:01": [149, "ch9x", 446.34], "3:50:14": [149, "ch9x", 458.95], "3:50:30": [149, "ch9x", 475.23], "3:50:52": [149, "ch9x", 497.38], "3:51:07": [149, "ch9x", 512.48], "3:51:26": [153, "ch9x", 531.28], "3:51:38": [153, "ch9x", 543.36], "3:51:52": [153, "ch9x", 556.53], "3:52:05": [154, "ch9x", 570.5], "3:52:25": [154, "ch9x", 590.11], "3:52:41": [154, "ch9x", 605.96], "3:52:53": [155, "ch9x", 617.99], "3:53:08": [156, "ch9x", 632.56], "3:53:28": [157, "ch9x", 652.61], "3:53:40": [157, "ch9x", 665.0], "3:53:53": [157, "ch9x", 678.07], "3:54:05": [157, "ch9x", 689.91], "3:54:22": [157, "ch9x", 706.68], "3:54:34": [157, "ch9x", 719.11], "3:54:46": [157, "ch9x", 731.25], "3:55:01": [157, "ch9x", 746.43]};
 const PARTNAME = {};
 TRACKS.forEach(t => { PARTNAME[t.id] = t.name.split(" · ")[0]; });
 const players = {};
 TRACKS.forEach(t => { const el = document.getElementById(t.id + "-audio"); if (el) players[t.id] = el; });
 const fa = document.getElementById("full-audio"); if (fa) players.full = fa;
+TEN_TRACKS.forEach(t => { const el = document.getElementById(t.id + "-audio"); if (el) players[t.id] = el; });
+const allAudio = () => document.querySelectorAll("audio");
 
 const sel = document.getElementById("pg");
+const selT = document.getElementById("pgt");
 const bar = document.getElementById("pgbar");
 const playBtn = document.getElementById("playpage");
 const meta = document.getElementById("pgmeta");
 const stat = document.getElementById("loopstat");
+const stat2 = document.getElementById("loopstat2");
+const tell = document.getElementById("tell");
+const tellT = document.getElementById("tellten");
 
-function secs(s) { const m = s.split(":"); return (+m[0]) * 60 + (+m[1]); }
+function secs(s) { const p = s.split(":").map(Number); return p.length === 3 ? p[0]*3600+p[1]*60+p[2] : p[0]*60+p[1]; }
 function hhmm(sec) { const m = Math.floor(sec / 60), s = Math.floor(sec % 60); return m + ":" + (s < 10 ? "0" : "") + s; }
 function plabel(p) { const e = PAGES[p]; return "p." + p + " · " + e[0] + " (" + (PARTNAME[e[1]] || e[1]) + ")"; }
+function tlabel(p) { const e = TEN_PAGES[p]; return "p." + p + " · " + e[0]; }
 
-let repeatN = 3;
-let loop = null;      // {track, start, end, total, count, page}
+let repeatPage = { body: false, ten: false };
+let cur = null;   // {track, start, end, page, kind, label}
 let tick = null;
+let lastLabel = {body: "", ten: ""};
 
-function setRepeat(n) {
-  repeatN = n;
-  document.querySelectorAll("#looping button").forEach(b => b.classList.toggle("on", (+b.dataset.n) === n));
-  if (loop) { loop.total = n; if (loop.count > n) loop.count = n; }
-  showLoop();
+function setTab(which) {
+  document.getElementById("tab-body").classList.toggle("on", which === "body");
+  document.getElementById("tab-ten").classList.toggle("on", which === "ten");
+  document.getElementById("panel-body").hidden = which !== "body";
+  document.getElementById("panel-ten").hidden = which !== "ten";
+  window.scrollTo({top: 0, behavior: "auto"});
 }
+function curTab() { return document.getElementById("panel-ten").hidden ? "body" : "ten"; }
+function stopLoop() { cur = null; if (tick) { clearInterval(tick); tick = null; } showLoop(); }
 function showLoop() {
-  stat.textContent = loop ? ("p." + loop.page + " · " + loop.count + "/" + loop.total) : "";
+  stat.textContent = (cur && cur.kind === "body") ? ("p." + cur.page + (repeatPage.body ? " · looping" : "")) : "";
+  stat2.textContent = (cur && cur.kind === "ten") ? ("p." + cur.page + (repeatPage.ten ? " · looping" : "")) : "";
 }
-function stopLoop() { loop = null; if (tick) { clearInterval(tick); tick = null; } showLoop(); }
 function startTick() {
   if (tick) clearInterval(tick);
   tick = setInterval(() => {
-    if (!loop) return;
-    const au = players[loop.track];
+    if (!cur) return;
+    const au = players[cur.track];
     if (!au || au.paused) return;
-    if (au.currentTime >= loop.end - 0.02) {
-      if (loop.count < loop.total) {
-        loop.count += 1; au.currentTime = loop.start; showLoop();
-      } else {
-        au.pause(); au.currentTime = loop.end; stopLoop();
-      }
+    if (au.currentTime >= cur.end - 0.03) {
+      if (repeatPage[cur.kind]) { au.currentTime = cur.start; }
+      else { au.pause(); au.currentTime = cur.end; stopLoop(); }
     }
   }, 40);
 }
-function showBar(p) {
+function showBar(label, kind) {
   bar.hidden = false;
-  playBtn.textContent = "▶ Play " + plabel(p);
-  meta.textContent = "repeat: " + repeatN + "× · 1.0x";
+  playBtn.textContent = "▶ Play " + label;
+  playBtn.dataset.kind = kind;
+  meta.textContent = repeatPage[kind] ? "repeat: ON · 1.0x" : "plays once · 1.0x";
 }
-function playPage(p, scroll) {
-  const ent = PAGES[p]; if (!ent) return null;
-  const au = players[ent[1]]; if (!au) return null;
-  document.querySelectorAll("audio").forEach(a => a.pause());
-  loop = {track: ent[1], start: ent[2] + 0.03, end: ent[3], total: repeatN, count: 1, page: String(p)};
-  au.currentTime = loop.start;
-  const pr = au.play();
-  if (pr && pr.catch) pr.catch(() => {});
-  startTick(); showLoop(); showBar(p);
+function pauseAll(except) { allAudio().forEach(a => { if (a !== except) a.pause(); }); }
+function startSeg(kind, track, start, end, page, label, scroll) {
+  const au = players[track]; if (!au) return null;
+  pauseAll(au);
+  cur = {track, start: start + 0.03, end, page: String(page), kind, label};
+  au.currentTime = cur.start;
+  const pr = au.play(); if (pr && pr.catch) pr.catch(() => {});
+  startTick(); showLoop(); showBar(label, kind);
+  lastLabel[kind] = label;
   if (scroll) au.scrollIntoView({block: "center", behavior: "smooth"});
   return au;
 }
-function openPage(p, scroll) {
-  if (!PAGES[p]) return;
-  sel.value = p;
-  const au = playPage(p, scroll);
-  document.getElementById("tell").textContent = plabel(p);
-  return au;
+function playBodyPage(p, scroll) {
+  const e = PAGES[p]; if (!e) return null;
+  sel.value = p; tell.textContent = plabel(p);
+  return startSeg("body", e[1], e[2], e[3], p, plabel(p), scroll);
 }
-function playAt(track, at) {
-  const au = players[track]; if (!au) return null;
-  document.querySelectorAll("audio").forEach(a => a.pause());
-  stopLoop();
-  au.currentTime = secs(at) + 0.05;
-  const pr = au.play(); if (pr && pr.catch) pr.catch(() => {});
-  return au;
+function playTenPage(p, scroll) {
+  const e = TEN_PAGES[p]; if (!e) return null;
+  selT.value = p; tellT.textContent = tlabel(p);
+  return startSeg("ten", e[1], e[2], e[3], p, tlabel(p), scroll);
+}
+function findTenPos(t) {
+  if (TEN_ITEMS[t]) return TEN_ITEMS[t];
+  const s = secs(String(t));
+  const tr = TEN_TRACKS.find(x => s >= x.at_secs && s < x.at_secs + x.secs - 0.01);
+  if (tr) return [pageAtTen(tr.id, s - tr.at_secs), tr.id, s - tr.at_secs];
+  return null;
+}
+function pageAtTen(track, local) {
+  let best = null;
+  Object.keys(TEN_PAGES).forEach(p => {
+    const e = TEN_PAGES[p];
+    if (e[1] === track && local >= e[2] - 0.05 && local < e[3]) best = p;
+  });
+  return best;
+}
+function playTenAt(t, scroll) {
+  const pos = findTenPos(t);
+  if (!pos) return null;
+  const page = pos[0], track = pos[1], local = pos[2];
+  const e = TEN_PAGES[page];
+  if (!e) return null;
+  selT.value = page;
+  tellT.textContent = "p." + page + " · " + (String(t).includes(":") ? t : hhmm(local + (TEN_TRACKS.find(x => x.id === track) || {}).at_secs));
+  return startSeg("ten", track, local, e[3], page, "p." + page + " · " + t, scroll);
 }
 
-document.querySelectorAll("#looping button").forEach(b => { b.onclick = () => setRepeat(+b.dataset.n); });
-document.querySelectorAll(".pchip, .town button").forEach(b => {
-  b.onclick = () => openPage(b.dataset.page, true);
+document.getElementById("tab-body").onclick = () => setTab("body");
+document.getElementById("tab-ten").onclick = () => setTab("ten");
+document.getElementById("go").onclick = () => { if (sel.value) { setTab("body"); playBodyPage(sel.value, true); } };
+sel.onchange = () => { if (sel.value) { setTab("body"); tell.textContent = plabel(sel.value); showBar(plabel(sel.value), "body"); } };
+document.getElementById("goten").onclick = () => { if (selT.value) { setTab("ten"); playTenPage(selT.value, true); } };
+selT.onchange = () => { if (selT.value) { setTab("ten"); tellT.textContent = tlabel(selT.value); showBar(tlabel(selT.value), "ten"); } };
+document.getElementById("repeat-body").onclick = (e) => {
+  repeatPage.body = !repeatPage.body; e.target.classList.toggle("on", repeatPage.body);
+  e.target.textContent = "🔁 Repeat this page: " + (repeatPage.body ? "ON" : "OFF");
+  if (cur) { meta.textContent = repeatPage[cur.kind] ? "repeat: ON · 1.0x" : "plays once · 1.0x"; }
+};
+document.getElementById("repeat-ten").onclick = (e) => {
+  repeatPage.ten = !repeatPage.ten; e.target.classList.toggle("on", repeatPage.ten);
+  e.target.textContent = "🔁 Repeat this page: " + (repeatPage.ten ? "ON" : "OFF");
+  if (cur) { meta.textContent = repeatPage[cur.kind] ? "repeat: ON · 1.0x" : "plays once · 1.0x"; }
+};
+document.querySelectorAll(".pchip[data-kind='body'], .town button").forEach(b => {
+  b.onclick = () => { setTab("body"); playBodyPage(b.dataset.page, true); };
 });
-document.getElementById("go").onclick = () => { if (sel.value) openPage(sel.value, true); };
-playBtn.onclick = () => { const p = sel.value || bar.dataset.page; if (p) openPage(p, true); };
-sel.onchange = () => { if (sel.value) { showBar(sel.value); } };
+document.querySelectorAll(".tchip").forEach(b => {
+  b.onclick = () => { setTab("ten"); playTenPage(b.dataset.page, true); };
+});
+playBtn.onclick = () => {
+  if (playBtn.dataset.kind === "ten" && selT.value) playTenPage(selT.value, true);
+  else if (sel.value) { setTab("body"); playBodyPage(sel.value, true); }
+};
 
 function fromUrl() {
-  const q = new URLSearchParams(location.search).get("p");
-  const m = location.hash.match(/^#p(\d+)$/);
-  return q || (m ? m[1] : null);
+  const q = new URLSearchParams(location.search);
+  return {p: q.get("p"), t: q.get("t"), x: q.get("x")};
 }
 function jump() {
   const h = location.hash.slice(1);
   if (!h) return;
-  const m = h.match(/^p(\d+)$/);
-  if (m && PAGES[m[1]]) { openPage(m[1], true); return; }
+  let m = h.match(/^t=(.+)$/);
+  if (m) { setTab("ten"); playTenAt(decodeURIComponent(m[1]), true); return; }
+  m = h.match(/^p(\d+)x$/);
+  if (m && TEN_PAGES[m[1]]) { setTab("ten"); playTenPage(m[1], true); return; }
+  m = h.match(/^p(\d+)$/);
+  if (m && PAGES[m[1]]) { setTab("body"); playBodyPage(m[1], true); return; }
+  if (/^ch\dx$/.test(h)) setTab("ten");
   const el = document.getElementById(h);
   if (el) el.scrollIntoView({block: "center"});
 }
 window.addEventListener("hashchange", jump);
-const initial = fromUrl();
-if (initial && PAGES[initial]) { openPage(initial, false); }
-else { jump(); }
+
+(function init() {
+  const u = fromUrl();
+  if (u.x === "10") setTab("ten");
+  if (u.t) {
+    setTab("ten");
+    const pos = findTenPos(u.t);
+    if (pos) { playTenAt(u.t, false); }
+    return;
+  }
+  if (u.p && (u.x === "10" || TEN_PAGES[u.p] && !PAGES[u.p])) {
+    setTab("ten");
+    if (TEN_PAGES[u.p]) playTenPage(u.p, false);
+    return;
+  }
+  if (u.p && PAGES[u.p]) { setTab("body"); playBodyPage(u.p, false); return; }
+  const h = location.hash.slice(1);
+  if (h) { jump(); return; }
+  if (u.x === "10") return;
+})();
 </script>
 </body></html>
