@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WONA K-POP Idol Live, Fan Chat &amp; Fan Sign Korean Mini-Pack #4 — 30 tracks</title>
+<style>
+:root{--ink:#10161F;--violet:#1477C4;--deep:#0B4F86;--lilac:#9CCDF2;--paper:#FBF9F5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:28px 20px 18px;background:var(--ink);color:var(--paper)}
+header h1{margin:0 0 4px;font-size:20px;letter-spacing:.02em}
+header p{margin:0;color:var(--lilac);font-size:13px}
+main{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+.modes{display:flex;gap:8px;margin:6px 0 12px;flex-wrap:wrap}
+.modes button{border:1px solid var(--violet);background:#fff;color:var(--deep)}
+.modes button.on{background:var(--violet);color:#fff}
+.full{margin:14px 0;padding:14px;border:1px solid var(--lilac);border-radius:10px;background:#fff}
+.full h2{margin:0 0 8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--deep)}
+audio{width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:12px 0 18px}
+.grid button{border:1px solid var(--lilac);background:#fff;border-radius:10px;padding:8px 10px;text-align:left;cursor:pointer;color:var(--ink);font-size:12px;line-height:1.35}
+.grid button.trackon{background:#E3F1FC;border-color:var(--violet)}
+.grid .p{display:block;font-weight:700;color:var(--deep);font-size:14px}
+.grid .t{display:block;color:#4F6A85;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px 8px;border-bottom:1px solid #CFE2F2}
+li.on{background:#E3F1FC}
+.n{font-weight:700;color:var(--deep);font-size:13px}
+.ko{font-weight:700}
+.read{color:#4F6A85;font-size:12px}
+.en{color:#33404F;font-size:13px}
+.t{color:var(--deep);font-size:12px;text-align:right;white-space:nowrap}
+.rep{font-size:12px;color:#33404F;margin:8px 0}
+button{border:0;background:var(--violet);color:#fff;border-radius:999px;padding:7px 12px;font-size:12px;cursor:pointer}
+</style></head><body>
+<header><h1>WONA K-POP · Idol Live, Fan Chat &amp; Fan Sign Mini-Pack #4 — WONA 4 Edition</h1>
+<p>30 sentences for one fan night · 1.0x normal speed · 3× repeat main file · 10× intensive listening · tap a page button to jump</p></header>
+<main>
+<div class="modes">
+  <button id="m3" class="on">3× Main (1.0x)</button>
+  <button id="m10">10× Intensive (1.0x)</button>
+</div>
+<div class="full"><h2 id="fulltitle">Main file — 30 sentences × 3 · 1.0x normal speed</h2>
+<audio id="full3" controls preload="metadata" src="WONA_KPOP_04_EN_FULL_3x.mp3"></audio>
+<audio id="full10" controls preload="metadata" src="WONA_KPOP_04_EN_FULL_10x.mp3" style="display:none"></audio></div>
+<p class="rep"><label><input type="checkbox" id="rep" checked> 1.0x · 3× Repeat (Default) on the single tracks · 10× mode repeats the intensive file</label></p>
+<div class="grid" id="grid"></div>
+<ol id="list"></ol>
+<audio id="one" preload="none"></audio>
+</main>
+<script>
+const TRACKS = [{"n": 1, "ko": "오늘 라이브 {몇 시}예요?", "rom": "o-neul ra-i-beu myeo-ssi-ye-yo", "en": "What time is today's live?", "start": "00:19", "start10": "00:16", "x10_seconds": 16.08, "x10_duration": 19.471, "page": 6, "file": "tracks/WONA_KPOP_04_EN_track-01.mp3"}, {"n": 2, "ko": "라이브 {켜졌어요}?", "rom": "ra-i-beu kyeo-jeo-sseo-yo", "en": "Has the live started?", "start": "00:27", "start10": "00:36", "x10_seconds": 36.08, "x10_duration": 17.367, "page": 6, "file": "tracks/WONA_KPOP_04_EN_track-02.mp3"}, {"n": 3, "ko": "라이브 {언제} 끝나요?", "rom": "ra-i-beu eon-je kkeun-na-yo", "en": "When does the live end?", "start": "00:34", "start10": "00:53", "x10_seconds": 53.08, "x10_duration": 19.658, "page": 6, "file": "tracks/WONA_KPOP_04_EN_track-03.mp3"}, {"n": 4, "ko": "이 노래 {제목이} 뭐예요?", "rom": "i no-rae je-mo-gi mwo-ye-yo", "en": "What is this song's title?", "start": "00:42", "start10": "01:13", "x10_seconds": 73.08, "x10_duration": 20.65, "page": 7, "file": "tracks/WONA_KPOP_04_EN_track-04.mp3"}, {"n": 5, "ko": "댓글 {읽어} 주세요.", "rom": "daet-kkeul il-geo ju-se-yo", "en": "Please read my comment.", "start": "00:50", "start10": "01:33", "x10_seconds": 93.08, "x10_duration": 16.615, "page": 7, "file": "tracks/WONA_KPOP_04_EN_track-05.mp3"}, {"n": 6, "ko": "다시 보기 {어디서} 봐요?", "rom": "da-si bo-gi eo-di-seo bwa-yo", "en": "Where can I watch the replay?", "start": "00:57", "start10": "01:50", "x10_seconds": 110.08, "x10_duration": 19.766, "page": 7, "file": "tracks/WONA_KPOP_04_EN_track-06.mp3"}, {"n": 7, "ko": "팬챗 {설치}했어요.", "rom": "paen-chaet seol-chi-hae-sseo-yo", "en": "I installed Fan Chat.", "start": "01:05", "start10": "02:10", "x10_seconds": 130.08, "x10_duration": 18.05, "page": 9, "file": "tracks/WONA_KPOP_04_EN_track-07.mp3"}, {"n": 8, "ko": "메시지를 {못} 보냈어요.", "rom": "me-si-ji-reul mot-ppo-nae-sseo-yo", "en": "I couldn't send the message.", "start": "01:13", "start10": "02:28", "x10_seconds": 148.08, "x10_duration": 20.66, "page": 9, "file": "tracks/WONA_KPOP_04_EN_track-08.mp3"}, {"n": 9, "ko": "이모티콘 {어떻게} 사요?", "rom": "i-mo-ti-kon eo-tteo-ke sa-yo", "en": "How do I buy emojis?", "start": "01:21", "start10": "02:49", "x10_seconds": 169.08, "x10_duration": 21.175, "page": 9, "file": "tracks/WONA_KPOP_04_EN_track-09.mp3"}, {"n": 10, "ko": "음성 메시지 {보내도} 돼요?", "rom": "eum-seong me-si-ji bo-nae-do dwae-yo", "en": "May I send a voice message?", "start": "01:30", "start10": "03:10", "x10_seconds": 190.08, "x10_duration": 21.453, "page": 10, "file": "tracks/WONA_KPOP_04_EN_track-10.mp3"}, {"n": 11, "ko": "답장 {왔어요}!", "rom": "dap-jjang wa-sseo-yo", "en": "I got a reply!", "start": "01:39", "start10": "03:31", "x10_seconds": 211.08, "x10_duration": 14.715, "page": 10, "file": "tracks/WONA_KPOP_04_EN_track-11.mp3"}, {"n": 12, "ko": "자동 {번역} 켜 주세요.", "rom": "ja-dong beo-nyeok kyeo ju-se-yo", "en": "Please turn on auto-translate.", "start": "01:45", "start10": "03:46", "x10_seconds": 226.08, "x10_duration": 18.272, "page": 10, "file": "tracks/WONA_KPOP_04_EN_track-12.mp3"}, {"n": 13, "ko": "팬사인회 {입구} 어디예요?", "rom": "paen-sa-in-hoe ip-kku eo-di-ye-yo", "en": "Where is the fan sign entrance?", "start": "01:53", "start10": "04:04", "x10_seconds": 244.08, "x10_duration": 21.473, "page": 12, "file": "tracks/WONA_KPOP_04_EN_track-13.mp3"}, {"n": 14, "ko": "번호표 {확인}해 주세요.", "rom": "beon-ho-pyo hwa-gin-hae ju-se-yo", "en": "Please check my number ticket.", "start": "02:02", "start10": "04:26", "x10_seconds": 266.08, "x10_duration": 19.244, "page": 12, "file": "tracks/WONA_KPOP_04_EN_track-14.mp3"}, {"n": 15, "ko": "제 {자리} 어디예요?", "rom": "je ja-ri eo-di-ye-yo", "en": "Where is my seat?", "start": "02:10", "start10": "04:45", "x10_seconds": 285.08, "x10_duration": 18.321, "page": 12, "file": "tracks/WONA_KPOP_04_EN_track-15.mp3"}, {"n": 16, "ko": "앨범 {가져왔어요}.", "rom": "ael-beom ga-jeo-wa-sseo-yo", "en": "I brought my album.", "start": "02:17", "start10": "05:03", "x10_seconds": 303.08, "x10_duration": 17.415, "page": 13, "file": "tracks/WONA_KPOP_04_EN_track-16.mp3"}, {"n": 17, "ko": "포스트잇 {붙여도} 돼요?", "rom": "po-seu-teu-it bu-chyeo-do dwae-yo", "en": "May I stick a post-it on it?", "start": "02:24", "start10": "05:21", "x10_seconds": 321.08, "x10_duration": 18.895, "page": 13, "file": "tracks/WONA_KPOP_04_EN_track-17.mp3"}, {"n": 18, "ko": "여기 {앉아도} 돼요?", "rom": "yeo-gi an-ja-do dwae-yo", "en": "May I sit here?", "start": "02:32", "start10": "05:39", "x10_seconds": 339.08, "x10_duration": 15.94, "page": 13, "file": "tracks/WONA_KPOP_04_EN_track-18.mp3"}, {"n": 19, "ko": "사인 {해} 주세요.", "rom": "sa-in hae ju-se-yo", "en": "Please sign this for me.", "start": "02:39", "start10": "05:55", "x10_seconds": 355.08, "x10_duration": 14.613, "page": 15, "file": "tracks/WONA_KPOP_04_EN_track-19.mp3"}, {"n": 20, "ko": "이름 {써} 주세요.", "rom": "i-reum sseo ju-se-yo", "en": "Please write my name.", "start": "02:46", "start10": "06:10", "x10_seconds": 370.08, "x10_duration": 15.81, "page": 15, "file": "tracks/WONA_KPOP_04_EN_track-20.mp3"}, {"n": 21, "ko": "팬사인회 처음 {왔어요}.", "rom": "paen-sa-in-hoe cheo-eum wa-sseo-yo", "en": "It's my first time at a fan sign.", "start": "02:53", "start10": "06:26", "x10_seconds": 386.08, "x10_duration": 20.891, "page": 15, "file": "tracks/WONA_KPOP_04_EN_track-21.mp3"}, {"n": 22, "ko": "한국어 {잘} 못해요.", "rom": "han-gu-geo jal mo-tae-yo", "en": "I don't speak Korean well.", "start": "03:02", "start10": "06:47", "x10_seconds": 407.08, "x10_duration": 18.37, "page": 16, "file": "tracks/WONA_KPOP_04_EN_track-22.mp3"}, {"n": 23, "ko": "한 번 더 {말해} 주세요.", "rom": "han beon deo ma-rae ju-se-yo", "en": "Please say that one more time.", "start": "03:09", "start10": "07:05", "x10_seconds": 425.08, "x10_duration": 19.073, "page": 16, "file": "tracks/WONA_KPOP_04_EN_track-23.mp3"}, {"n": 24, "ko": "편지 써서 {왔어요}.", "rom": "pyeon-ji sseo-seo wa-sseo-yo", "en": "I brought a letter I wrote.", "start": "03:17", "start10": "07:24", "x10_seconds": 444.08, "x10_duration": 16.924, "page": 16, "file": "tracks/WONA_KPOP_04_EN_track-24.mp3"}, {"n": 25, "ko": "오늘 {최고}였어요!", "rom": "o-neul choe-go-ye-sseo-yo", "en": "Today was the best!", "start": "03:24", "start10": "07:41", "x10_seconds": 461.08, "x10_duration": 17.786, "page": 18, "file": "tracks/WONA_KPOP_04_EN_track-25.mp3"}, {"n": 26, "ko": "{응원}할게요!", "rom": "eung-won-hal-kke-yo", "en": "I'll cheer for you!", "start": "03:31", "start10": "07:59", "x10_seconds": 479.08, "x10_duration": 14.325, "page": 18, "file": "tracks/WONA_KPOP_04_EN_track-26.mp3"}, {"n": 27, "ko": "오늘 너무 {예뻤어요}.", "rom": "o-neul neo-mu ye-ppeo-sseo-yo", "en": "You were so pretty today.", "start": "03:37", "start10": "08:13", "x10_seconds": 493.08, "x10_duration": 18.83, "page": 18, "file": "tracks/WONA_KPOP_04_EN_track-27.mp3"}, {"n": 28, "ko": "다음 팬사인회 {언제}예요?", "rom": "da-eum paen-sa-in-hoe eon-je-ye-yo", "en": "When is the next fan sign?", "start": "03:45", "start10": "08:32", "x10_seconds": 512.08, "x10_duration": 21.112, "page": 19, "file": "tracks/WONA_KPOP_04_EN_track-28.mp3"}, {"n": 29, "ko": "새 노래 언제 {나와요}?", "rom": "sae no-rae eon-je na-wa-yo", "en": "When does the new song come out?", "start": "03:54", "start10": "08:53", "x10_seconds": 533.08, "x10_duration": 19.031, "page": 19, "file": "tracks/WONA_KPOP_04_EN_track-29.mp3"}, {"n": 30, "ko": "다음에 또 {만나요}.", "rom": "da-eu-me tto man-na-yo", "en": "Let's meet again next time.", "start": "04:02", "start10": "09:12", "x10_seconds": 552.08, "x10_duration": 17.3, "page": 19, "file": "tracks/WONA_KPOP_04_EN_track-30.mp3"}];
+let mode = 3;
+const grid = document.getElementById('grid');
+const list = document.getElementById('list');
+const one = document.getElementById('one');
+const full3 = document.getElementById('full3');
+const full10 = document.getElementById('full10');
+const fulltitle = document.getElementById('fulltitle');
+const repBox = document.getElementById('rep');
+let repCount = 0, playEnd = null;
+function repTarget(){ return mode === 3 ? (repBox && repBox.checked ? 3 : 1) : 1; }
+one.addEventListener('ended', () => { if (repCount < repTarget() - 1) { repCount++; one.currentTime = 0; one.play(); } });
+function stopAll(){ if (playEnd) { clearInterval(playEnd); playEnd = null; } try { full3.pause(); } catch(e){} try { full10.pause(); } catch(e){} try { one.pause(); } catch(e){} }
+function take(n, play){
+  document.querySelectorAll('.trackon').forEach(e => e.classList.remove('trackon'));
+  document.querySelectorAll('li.on').forEach(e => e.classList.remove('on'));
+  const g = document.getElementById('tr' + String(n).padStart(2,'0'));
+  if (g) { g.classList.add('trackon'); g.scrollIntoView({block:'nearest'}); }
+  const li = document.getElementById('li' + String(n).padStart(2,'0'));
+  if (li) li.classList.add('on');
+  if (!play) return;
+  const t = TRACKS.find(x => x.n === n); if (!t) return;
+  stopAll();
+  if (mode === 3) { repCount = 0; one.src = t.file; one.play(); }
+  else {
+    const st = t.x10_seconds, en = st + t.x10_duration - 0.05;
+    full10.currentTime = st; full10.play();
+    playEnd = setInterval(() => { if (full10.currentTime >= en) { full10.pause(); clearInterval(playEnd); playEnd = null; } }, 150);
+  }
+}
+function render(){
+  grid.innerHTML = ''; list.innerHTML = '';
+  TRACKS.forEach(t => {
+    const b = document.createElement('button');
+    b.id = 'tr' + String(t.n).padStart(2,'0');
+    b.innerHTML = '<span class="p">' + (t.page ? 'p.' + String(t.page).padStart(2,'0') + ' · ' : '') + (mode === 3 ? t.start : t.start10) + '</span>' +
+      '<span class="t">' + String(t.n).padStart(2,'0') + '. ' + t.en + '</span>';
+    b.onclick = () => take(t.n, true);
+    grid.appendChild(b);
+    const li = document.createElement('li');
+    li.id = 'li' + String(t.n).padStart(2,'0');
+    li.innerHTML = '<span class="n">' + String(t.n).padStart(2,'0') + '</span>' +
+      '<span><span class="ko">' + t.ko.replace(/[{}]/g,'') + '</span>' +
+      '<span class="read"> · ' + t.rom + '</span>' +
+      '<div class="en">' + t.en + '</div></span>' +
+      '<span class="t">🎧 ' + (mode === 3 ? t.start : t.start10) + '<br><button>play</button></span>';
+    li.querySelector('button').onclick = () => take(t.n, true);
+    list.appendChild(li);
+  });
+}
+function setMode(m){
+  mode = m;
+  document.getElementById('m3').classList.toggle('on', m === 3);
+  document.getElementById('m10').classList.toggle('on', m === 10);
+  full3.style.display = m === 3 ? 'block' : 'none';
+  full10.style.display = m === 10 ? 'block' : 'none';
+  fulltitle.textContent = m === 3 ? 'Main file — 30 sentences × 3 · 1.0x normal speed' : 'Intensive file — 30 sentences × 10 · 1.0x normal speed';
+  render();
+}
+document.getElementById('m3').onclick = () => setMode(3);
+document.getElementById('m10').onclick = () => setMode(10);
+const qs = new URLSearchParams(location.search);
+const hs = new URLSearchParams(location.hash.replace(/^#/, ''));
+const uT = qs.get('t') || hs.get('t');
+const uP = qs.get('p');
+if (qs.get('mode') === '10' || qs.get('mode') === '10x') setMode(10); else render();
+if (uT) { take(parseInt(uT, 10), true); }
+else if (uP) { const first = TRACKS.find(x => String(x.page) === String(parseInt(uP, 10))); if (first) take(first.n, false); }
+</script></body></html>

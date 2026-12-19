@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WONA K-POP · Mini-Pack de Coreano #1 — 30 pistas</title>
+<style>
+:root{--ink:#14121C;--violet:#5B3DF5;--deep:#4326B8;--lilac:#C9B8FF;--paper:#FBF9F5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:28px 20px 18px;background:var(--ink);color:var(--paper)}
+header h1{margin:0 0 4px;font-size:20px;letter-spacing:.02em}
+header p{margin:0;color:var(--lilac);font-size:13px}
+main{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+.modes{display:flex;gap:8px;margin:6px 0 12px;flex-wrap:wrap}
+.modes button{border:1px solid var(--violet);background:#fff;color:var(--deep)}
+.modes button.on{background:var(--violet);color:#fff}
+.full{margin:14px 0;padding:14px;border:1px solid var(--lilac);border-radius:10px;background:#fff}
+.full h2{margin:0 0 8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--deep)}
+audio{width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:12px 0 18px}
+.grid button{border:1px solid var(--lilac);background:#fff;border-radius:10px;padding:8px 10px;text-align:left;cursor:pointer;color:var(--ink);font-size:12px;line-height:1.35}
+.grid button.trackon{background:#F3EEFF;border-color:var(--violet)}
+.grid .p{display:block;font-weight:700;color:var(--deep);font-size:14px}
+.grid .t{display:block;color:#51607a;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px 8px;border-bottom:1px solid #E8E2F6}
+li.on{background:#F3EEFF}
+.n{font-weight:700;color:var(--deep);font-size:13px}
+.ko{font-weight:700}
+.read{color:#6C6480;font-size:12px}
+.en{color:#3B3550;font-size:13px}
+.t{color:var(--deep);font-size:12px;text-align:right;white-space:nowrap}
+.rep{font-size:12px;color:#3B3550;margin:8px 0}
+button{border:0;background:var(--violet);color:#fff;border-radius:999px;padding:7px 12px;font-size:12px;cursor:pointer}
+</style></head><body>
+<header><h1>WONA K-POP · Mini-Pack de Coreano #1 — Edición WONA 4</h1>
+<p>30 frases · velocidad normal 1.0x · archivo principal 3× · escucha intensiva 10× · toca un botón de página para saltar</p></header>
+<main>
+<div class="modes">
+  <button id="m3" class="on">3× repetición (principal, 1.0x)</button>
+  <button id="m10">10× escucha intensiva (1.0x)</button>
+</div>
+<div class="full"><h2 id="fulltitle">Archivo principal — 30 frases × 3 · velocidad normal 1.0x</h2>
+<audio id="full3" controls preload="metadata" src="WONA_KPOP_01_ES_FULL_3x.mp3"></audio>
+<audio id="full10" controls preload="metadata" src="WONA_KPOP_01_ES_FULL_10x.mp3" style="display:none"></audio></div>
+<p class="rep"><label><input type="checkbox" id="rep" checked> 1.0x · 3× repetición (por defecto) en las pistas sueltas · el modo 10× repite el archivo intensivo</label></p>
+<div class="grid" id="grid"></div>
+<ol id="list"></ol>
+<audio id="one" preload="none"></audio>
+</main>
+<script>
+const TRACKS = [{"n": 1, "ko": "안녕하세요.", "rom": "an-nyeong-ha-se-yo", "en": "Hola.", "start": "00:18", "start10": "00:15", "x10_seconds": 15.08, "x10_duration": 12.717, "page": 6, "file": "tracks/WONA_KPOP_track-01.mp3"}, {"n": 2, "ko": "감사합니다.", "rom": "gam-sa-ham-ni-da", "en": "Gracias.", "start": "00:23", "start10": "00:28", "x10_seconds": 28.08, "x10_duration": 14.153, "page": 6, "file": "tracks/WONA_KPOP_track-02.mp3"}, {"n": 3, "ko": "실례합니다.", "rom": "sil-lye-ham-ni-da", "en": "Disculpe.", "start": "00:29", "start10": "00:42", "x10_seconds": 42.08, "x10_duration": 14.726, "page": 6, "file": "tracks/WONA_KPOP_track-03.mp3"}, {"n": 4, "ko": "화장실은 {어디} 있어요?", "rom": "hwa-jang-si-reun eo-di i-sseo-yo", "en": "¿Dónde está el baño?", "start": "00:35", "start10": "00:57", "x10_seconds": 57.08, "x10_duration": 21.054, "page": 7, "file": "tracks/WONA_KPOP_track-04.mp3"}, {"n": 5, "ko": "물은 {어디서} 사나요?", "rom": "mu-reun eo-di-seo sa-na-yo", "en": "¿Dónde puedo comprar agua?", "start": "00:43", "start10": "01:18", "x10_seconds": 78.08, "x10_duration": 19.79, "page": 7, "file": "tracks/WONA_KPOP_track-05.mp3"}, {"n": 6, "ko": "몇 시에 {시작}해요?", "rom": "myeo-ssi-e si-ja-kae-yo", "en": "¿A qué hora empieza?", "start": "00:51", "start10": "01:37", "x10_seconds": 97.08, "x10_duration": 16.529, "page": 7, "file": "tracks/WONA_KPOP_track-06.mp3"}, {"n": 7, "ko": "줄이 {어디}예요?", "rom": "ju-ri eo-di-ye-yo", "en": "¿Dónde está la fila?", "start": "00:58", "start10": "01:54", "x10_seconds": 114.08, "x10_duration": 16.372, "page": 9, "file": "tracks/WONA_KPOP_track-07.mp3"}, {"n": 8, "ko": "표를 {보여} 주세요.", "rom": "pyo-reul bo-yeo ju-se-yo", "en": "Muestre su entrada, por favor.", "start": "01:05", "start10": "02:10", "x10_seconds": 130.08, "x10_duration": 16.629, "page": 9, "file": "tracks/WONA_KPOP_track-08.mp3"}, {"n": 9, "ko": "이 좌석은 {어디}인가요?", "rom": "i jwa-seo-geun eo-di-in-ga-yo", "en": "¿Dónde está este asiento?", "start": "01:13", "start10": "02:27", "x10_seconds": 147.08, "x10_duration": 21.574, "page": 9, "file": "tracks/WONA_KPOP_track-09.mp3"}, {"n": 10, "ko": "입구가 {어디}예요?", "rom": "ip-kku-ga eo-di-ye-yo", "en": "¿Dónde está la entrada?", "start": "01:22", "start10": "02:49", "x10_seconds": 169.08, "x10_duration": 17.302, "page": 10, "file": "tracks/WONA_KPOP_track-10.mp3"}, {"n": 11, "ko": "{비켜} 주세요.", "rom": "bi-kyeo ju-se-yo", "en": "Disculpe, déjeme pasar.", "start": "01:29", "start10": "03:06", "x10_seconds": 186.08, "x10_duration": 14.081, "page": 10, "file": "tracks/WONA_KPOP_track-11.mp3"}, {"n": 12, "ko": "여기 {앉아도} 돼요?", "rom": "yeo-gi an-ja-do dwae-yo", "en": "¿Puedo sentarme aquí?", "start": "01:36", "start10": "03:20", "x10_seconds": 200.08, "x10_duration": 16.467, "page": 10, "file": "tracks/WONA_KPOP_track-12.mp3"}, {"n": 13, "ko": "가방을 {맡겨도} 돼요?", "rom": "ga-bang-eul mat-kkyeo-do dwae-yo", "en": "¿Puedo dejar mi bolsa?", "start": "01:43", "start10": "03:36", "x10_seconds": 216.08, "x10_duration": 17.559, "page": 12, "file": "tracks/WONA_KPOP_track-13.mp3"}, {"n": 14, "ko": "이거 {얼마}예요?", "rom": "i-geo eol-ma-ye-yo", "en": "¿Cuánto cuesta esto?", "start": "01:51", "start10": "03:54", "x10_seconds": 234.08, "x10_duration": 15.506, "page": 12, "file": "tracks/WONA_KPOP_track-14.mp3"}, {"n": 15, "ko": "카드로 {사도} 돼요?", "rom": "ka-deu-ro sa-do dwae-yo", "en": "¿Puedo pagar con tarjeta?", "start": "01:58", "start10": "04:09", "x10_seconds": 249.08, "x10_duration": 14.976, "page": 12, "file": "tracks/WONA_KPOP_track-15.mp3"}, {"n": 16, "ko": "사진 {찍어도} 돼요?", "rom": "sa-jin jji-geo-do dwae-yo", "en": "¿Puedo hacer una foto?", "start": "02:05", "start10": "04:24", "x10_seconds": 264.08, "x10_duration": 16.23, "page": 13, "file": "tracks/WONA_KPOP_track-16.mp3"}, {"n": 17, "ko": "{같이} 사진 찍어도 돼요?", "rom": "ga-chi sa-jin jji-geo-do dwae-yo", "en": "¿Podemos hacernos una foto juntos?", "start": "02:12", "start10": "04:41", "x10_seconds": 281.08, "x10_duration": 19.876, "page": 13, "file": "tracks/WONA_KPOP_track-17.mp3"}, {"n": 18, "ko": "{들어가도} 돼요?", "rom": "deu-reo-ga-do dwae-yo", "en": "¿Puedo entrar?", "start": "02:21", "start10": "05:01", "x10_seconds": 301.08, "x10_duration": 14.637, "page": 13, "file": "tracks/WONA_KPOP_track-18.mp3"}, {"n": 19, "ko": "잠깐만 {기다려} 주세요.", "rom": "jam-kkan-man gi-da-ryeo ju-se-yo", "en": "Espere un momento, por favor.", "start": "02:27", "start10": "05:15", "x10_seconds": 315.08, "x10_duration": 20.554, "page": 15, "file": "tracks/WONA_KPOP_track-19.mp3"}, {"n": 20, "ko": "천천히 {말해} 주세요.", "rom": "cheon-cheo-ni ma-rae ju-se-yo", "en": "Hable despacio, por favor.", "start": "02:36", "start10": "05:36", "x10_seconds": 336.08, "x10_duration": 18.732, "page": 15, "file": "tracks/WONA_KPOP_track-20.mp3"}, {"n": 21, "ko": "다시 한번 {말해} 주세요.", "rom": "da-si han-beon ma-rae ju-se-yo", "en": "Repítalo, por favor.", "start": "02:44", "start10": "05:55", "x10_seconds": 355.08, "x10_duration": 20.696, "page": 15, "file": "tracks/WONA_KPOP_track-21.mp3"}, {"n": 22, "ko": "한국어 {조금} 해요.", "rom": "han-gu-geo jo-geum hae-yo", "en": "Hablo un poco de coreano.", "start": "02:53", "start10": "06:15", "x10_seconds": 375.08, "x10_duration": 17.045, "page": 16, "file": "tracks/WONA_KPOP_track-22.mp3"}, {"n": 23, "ko": "영어 {하세요}?", "rom": "yeong-eo ha-se-yo", "en": "¿Habla inglés?", "start": "03:01", "start10": "06:32", "x10_seconds": 392.08, "x10_duration": 13.828, "page": 16, "file": "tracks/WONA_KPOP_track-23.mp3"}, {"n": 24, "ko": "도와주셔서 {감사}합니다.", "rom": "do-wa-ju-syeo-seo gam-sa-ham-ni-da", "en": "Gracias por ayudarme.", "start": "03:07", "start10": "06:46", "x10_seconds": 406.08, "x10_duration": 21.307, "page": 16, "file": "tracks/WONA_KPOP_track-24.mp3"}, {"n": 25, "ko": "만나서 {반가워요}.", "rom": "man-na-seo ban-ga-wo-yo", "en": "Encantado de conocerte.", "start": "03:16", "start10": "07:07", "x10_seconds": 427.08, "x10_duration": 17.993, "page": 18, "file": "tracks/WONA_KPOP_track-25.mp3"}, {"n": 26, "ko": "이름이 {뭐}예요?", "rom": "i-reu-mi mwo-ye-yo", "en": "¿Cómo te llamas?", "start": "03:24", "start10": "07:25", "x10_seconds": 445.08, "x10_duration": 14.68, "page": 18, "file": "tracks/WONA_KPOP_track-26.mp3"}, {"n": 27, "ko": "사인해 {주세요}.", "rom": "sa-i-nae ju-se-yo", "en": "Fírmame aquí, por favor.", "start": "03:31", "start10": "07:40", "x10_seconds": 460.08, "x10_duration": 14.507, "page": 18, "file": "tracks/WONA_KPOP_track-27.mp3"}, {"n": 28, "ko": "너무 {재미있었어요}.", "rom": "neo-mu jae-mi-i-sseo-sseo-yo", "en": "Me divertí muchísimo.", "start": "03:38", "start10": "07:55", "x10_seconds": 475.08, "x10_duration": 19.668, "page": 19, "file": "tracks/WONA_KPOP_track-28.mp3"}, {"n": 29, "ko": "또 {올게요}.", "rom": "tto ol-ge-yo", "en": "Volveré.", "start": "03:46", "start10": "08:14", "x10_seconds": 494.08, "x10_duration": 13.201, "page": 19, "file": "tracks/WONA_KPOP_track-29.mp3"}, {"n": 30, "ko": "안녕히 {가세요}.", "rom": "an-nyeong-hi ga-se-yo", "en": "Adiós.", "start": "03:52", "start10": "08:27", "x10_seconds": 507.08, "x10_duration": 14.668, "page": 19, "file": "tracks/WONA_KPOP_track-30.mp3"}];
+let mode = 3;
+const grid = document.getElementById('grid');
+const list = document.getElementById('list');
+const one = document.getElementById('one');
+const full3 = document.getElementById('full3');
+const full10 = document.getElementById('full10');
+const fulltitle = document.getElementById('fulltitle');
+const repBox = document.getElementById('rep');
+let repCount = 0, playEnd = null;
+function repTarget(){ return mode === 3 ? (repBox && repBox.checked ? 3 : 1) : 1; }
+one.addEventListener('ended', () => { if (repCount < repTarget() - 1) { repCount++; one.currentTime = 0; one.play(); } });
+function stopAll(){ if (playEnd) { clearInterval(playEnd); playEnd = null; } try { full3.pause(); } catch(e){} try { full10.pause(); } catch(e){} try { one.pause(); } catch(e){} }
+function take(n, play){
+  document.querySelectorAll('.trackon').forEach(e => e.classList.remove('trackon'));
+  document.querySelectorAll('li.on').forEach(e => e.classList.remove('on'));
+  const g = document.getElementById('tr' + String(n).padStart(2,'0'));
+  if (g) { g.classList.add('trackon'); g.scrollIntoView({block:'nearest'}); }
+  const li = document.getElementById('li' + String(n).padStart(2,'0'));
+  if (li) li.classList.add('on');
+  if (!play) return;
+  const t = TRACKS.find(x => x.n === n); if (!t) return;
+  stopAll();
+  if (mode === 3) { repCount = 0; one.src = t.file; one.play(); }
+  else {
+    const st = t.x10_seconds, en = st + t.x10_duration - 0.05;
+    full10.currentTime = st; full10.play();
+    playEnd = setInterval(() => { if (full10.currentTime >= en) { full10.pause(); clearInterval(playEnd); playEnd = null; } }, 150);
+  }
+}
+function render(){
+  grid.innerHTML = ''; list.innerHTML = '';
+  TRACKS.forEach(t => {
+    const b = document.createElement('button');
+    b.id = 'tr' + String(t.n).padStart(2,'0');
+    b.innerHTML = '<span class="p">' + (t.page ? 'p.' + String(t.page).padStart(2,'0') + ' · ' : '') + (mode === 3 ? t.start : t.start10) + '</span>' +
+      '<span class="t">' + String(t.n).padStart(2,'0') + '. ' + t.en + '</span>';
+    b.onclick = () => take(t.n, true);
+    grid.appendChild(b);
+    const li = document.createElement('li');
+    li.id = 'li' + String(t.n).padStart(2,'0');
+    li.innerHTML = '<span class="n">' + String(t.n).padStart(2,'0') + '</span>' +
+      '<span><span class="ko">' + t.ko.replace(/[{}]/g,'') + '</span>' +
+      '<span class="read"> · ' + t.rom + '</span>' +
+      '<div class="en">' + t.en + '</div></span>' +
+      '<span class="t">🎧 ' + (mode === 3 ? t.start : t.start10) + '<br><button>play</button></span>';
+    li.querySelector('button').onclick = () => take(t.n, true);
+    list.appendChild(li);
+  });
+}
+function setMode(m){
+  mode = m;
+  document.getElementById('m3').classList.toggle('on', m === 3);
+  document.getElementById('m10').classList.toggle('on', m === 10);
+  full3.style.display = m === 3 ? 'block' : 'none';
+  full10.style.display = m === 10 ? 'block' : 'none';
+  fulltitle.textContent = m === 3 ? 'Archivo principal — 30 frases × 3 · velocidad normal 1.0x' : 'Archivo intensivo — 30 frases × 10 · velocidad normal 1.0x';
+  render();
+}
+document.getElementById('m3').onclick = () => setMode(3);
+document.getElementById('m10').onclick = () => setMode(10);
+const qs = new URLSearchParams(location.search);
+const hs = new URLSearchParams(location.hash.replace(/^#/, ''));
+const uT = qs.get('t') || hs.get('t');
+const uP = qs.get('p');
+if (qs.get('mode') === '10' || qs.get('mode') === '10x') setMode(10); else render();
+if (uT) { take(parseInt(uT, 10), true); }
+else if (uP) { const first = TRACKS.find(x => String(x.page) === String(parseInt(uP, 10))); if (first) take(first.n, false); }
+</script></body></html>
