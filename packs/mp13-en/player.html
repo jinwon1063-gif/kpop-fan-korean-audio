@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WONA K-POP Cafe, Merch &amp; Photocard Trading Mini-Pack #6 — 30 tracks</title>
+<style>
+:root{--ink:#12211F;--violet:#0F7A6A;--deep:#0A5A4E;--lilac:#8FD1C4;--paper:#F6FBF9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:28px 20px 18px;background:var(--ink);color:var(--paper)}
+header h1{margin:0 0 4px;font-size:20px;letter-spacing:.02em}
+header p{margin:0;color:var(--lilac);font-size:13px}
+main{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+.modes{display:flex;gap:8px;margin:6px 0 12px;flex-wrap:wrap}
+.modes button{border:1px solid var(--violet);background:#fff;color:var(--deep)}
+.modes button.on{background:var(--violet);color:#fff}
+.full{margin:14px 0;padding:14px;border:1px solid var(--lilac);border-radius:10px;background:#fff}
+.full h2{margin:0 0 8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--deep)}
+audio{width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:12px 0 18px}
+.grid button{border:1px solid var(--lilac);background:#fff;border-radius:10px;padding:8px 10px;text-align:left;cursor:pointer;color:var(--ink);font-size:12px;line-height:1.35}
+.grid button.trackon{background:#E3F3EF;border-color:var(--violet)}
+.grid .p{display:block;font-weight:700;color:var(--deep);font-size:14px}
+.grid .t{display:block;color:#6E7A78;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px 8px;border-bottom:1px solid #D6E7E3}
+li.on{background:#E3F3EF}
+.n{font-weight:700;color:var(--deep);font-size:13px}
+.ko{font-weight:700}
+.read{color:#6E7A78;font-size:12px}
+.pg{color:var(--deep);font-size:11px;font-weight:700;border:1px solid var(--lilac);border-radius:999px;padding:1px 6px;margin-right:4px}
+.en{color:#3D4F4C;font-size:13px}
+.t{color:var(--deep);font-size:12px;text-align:right;white-space:nowrap}
+.rep{font-size:12px;color:#3D4F4C;margin:8px 0}
+button{border:0;background:var(--violet);color:#fff;border-radius:999px;padding:7px 12px;font-size:12px;cursor:pointer}
+</style></head><body>
+<header><h1>WONA K-POP · Cafe, Merch &amp; Photocard Trading Mini-Pack #6 — WONA 4 Edition</h1>
+<p>30 sentences for one fan day · 1.0x normal speed · 3× repeat main file · 10× intensive listening · tap a page button to jump</p></header>
+<main>
+<div class="modes">
+  <button id="m3" class="on">3× Main (1.0x)</button>
+  <button id="m10">10× Intensive (1.0x)</button>
+</div>
+<div class="full"><h2 id="fulltitle">Main file — 30 sentences × 3 · 1.0x normal speed</h2>
+<audio id="full3" controls preload="metadata" src="WONA_KPOP_06_EN_FULL_3x.mp3"></audio>
+<audio id="full10" controls preload="metadata" src="WONA_KPOP_06_EN_FULL_10x.mp3" style="display:none"></audio></div>
+<p class="rep"><label><input type="checkbox" id="rep" checked> 1.0x · 3× Repeat (Default) on the single tracks · 10× mode repeats the intensive file</label></p>
+<div class="grid" id="grid"></div>
+<ol id="list"></ol>
+<audio id="one" preload="none"></audio>
+</main>
+<script>
+const TRACKS = [{"n": 1, "ko": "{생카} 왔어요!", "rom": "saeng-ka wa-sseo-yo", "en": "I'm here for the birthday café!", "start": "00:19", "start10": "00:16", "x10_seconds": 16.08, "x10_duration": 14.585, "page": 6, "file": "tracks/WONA_KPOP_06_EN_track-01.mp3", "pg": "p.06"}, {"n": 2, "ko": "생일 축하해 {주러} 왔어요.", "rom": "saeng-il chu-ka-hae ju-reo wa-sseo-yo", "en": "I came to say happy birthday.", "start": "00:26", "start10": "00:31", "x10_seconds": 31.08, "x10_duration": 22.082, "page": 6, "file": "tracks/WONA_KPOP_06_EN_track-02.mp3", "pg": "p.06"}, {"n": 3, "ko": "아이스 아메리카노 {한 잔} 주세요.", "rom": "a-i-seu a-me-ri-ka-no han jan ju-se-yo", "en": "One iced americano, please.", "start": "00:35", "start10": "00:53", "x10_seconds": 53.08, "x10_duration": 25.331, "page": 6, "file": "tracks/WONA_KPOP_06_EN_track-03.mp3", "pg": "p.06"}, {"n": 4, "ko": "포토존에서 사진 {찍고} 올게요.", "rom": "po-to-jo-ne-seo sa-jin jjik-kko ol-kke-yo", "en": "I'll take a photo at the photo zone and come back.", "start": "00:46", "start10": "01:18", "x10_seconds": 78.08, "x10_duration": 24.109, "page": 7, "file": "tracks/WONA_KPOP_06_EN_track-04.mp3", "pg": "p.07"}, {"n": 5, "ko": "{방명록} 남기고 갈게요.", "rom": "bang-myeong-nok nam-gi-go gal-kke-yo", "en": "I'll leave a message in the guestbook before I go.", "start": "00:57", "start10": "01:42", "x10_seconds": 102.08, "x10_duration": 20.099, "page": 7, "file": "tracks/WONA_KPOP_06_EN_track-05.mp3", "pg": "p.07"}, {"n": 6, "ko": "오늘 생카 {몇 시까지}예요?", "rom": "o-neul saeng-ka myeot-ssi-kka-ji-ye-yo", "en": "Until what time is the birthday café open today?", "start": "01:07", "start10": "02:02", "x10_seconds": 122.08, "x10_duration": 21.615, "page": 7, "file": "tracks/WONA_KPOP_06_EN_track-06.mp3", "pg": "p.07"}, {"n": 7, "ko": "이 앨범 {무슨 버전}이에요?", "rom": "i ael-beom mu-seun beo-jeo-ni-e-yo", "en": "Which version of the album is this?", "start": "01:18", "start10": "02:24", "x10_seconds": 144.08, "x10_duration": 22.325, "page": 9, "file": "tracks/WONA_KPOP_06_EN_track-07.mp3", "pg": "p.09"}, {"n": 8, "ko": "이 포토카드는 {랜덤}인가요?", "rom": "i po-to-ka-deu-neun raen-deo-min-ga-yo", "en": "Is this photocard random?", "start": "01:28", "start10": "02:46", "x10_seconds": 166.08, "x10_duration": 22.712, "page": 9, "file": "tracks/WONA_KPOP_06_EN_track-08.mp3", "pg": "p.09"}, {"n": 9, "ko": "이 굿즈는 {한정판}인가요?", "rom": "i gut-jeu-neun han-jeong-pa-nin-ga-yo", "en": "Is this merch a limited edition?", "start": "01:37", "start10": "03:09", "x10_seconds": 189.08, "x10_duration": 22.959, "page": 9, "file": "tracks/WONA_KPOP_06_EN_track-09.mp3", "pg": "p.09"}, {"n": 10, "ko": "새 상품 {입고}됐어요?", "rom": "sae sang-pum ip-kko-dwae-sseo-yo", "en": "Has the new item come in?", "start": "01:47", "start10": "03:32", "x10_seconds": 212.08, "x10_duration": 20.546, "page": 10, "file": "tracks/WONA_KPOP_06_EN_track-10.mp3", "pg": "p.10"}, {"n": 11, "ko": "선물 포장도 {돼요}?", "rom": "seon-mul po-jang-do dwae-yo", "en": "Can you gift-wrap it too?", "start": "01:55", "start10": "03:53", "x10_seconds": 233.08, "x10_duration": 17.947, "page": 10, "file": "tracks/WONA_KPOP_06_EN_track-11.mp3", "pg": "p.10"}, {"n": 12, "ko": "카드 {결제} 되나요?", "rom": "ka-deu gyeol-je doe-na-yo", "en": "Can I pay by card?", "start": "02:02", "start10": "04:11", "x10_seconds": 251.08, "x10_duration": 17.628, "page": 10, "file": "tracks/WONA_KPOP_06_EN_track-12.mp3", "pg": "p.10"}, {"n": 13, "ko": "{포카} 교환하실 분 계세요?", "rom": "po-ka gyo-wa-na-sil bun gye-se-yo", "en": "Is anyone here looking to trade photocards?", "start": "02:09", "start10": "04:28", "x10_seconds": 268.08, "x10_duration": 22.251, "page": 12, "file": "tracks/WONA_KPOP_06_EN_track-13.mp3", "pg": "p.12"}, {"n": 14, "ko": "이 포카 {양도} 가능할까요?", "rom": "i po-ka yang-do ga-neung-hal-kka-yo", "en": "Would you be willing to sell this photocard?", "start": "02:19", "start10": "04:50", "x10_seconds": 290.08, "x10_duration": 21.549, "page": 12, "file": "tracks/WONA_KPOP_06_EN_track-14.mp3", "pg": "p.12"}, {"n": 15, "ko": "{미개봉}이랑 교환할 수 있어요?", "rom": "mi-gae-bong-i-rang gyo-wa-nal su i-sseo-yo", "en": "Can I trade it for a sealed one?", "start": "02:28", "start10": "05:12", "x10_seconds": 312.08, "x10_duration": 24.596, "page": 12, "file": "tracks/WONA_KPOP_06_EN_track-15.mp3", "pg": "p.12"}, {"n": 16, "ko": "이 카드 {하자} 있는데 괜찮아요?", "rom": "i ka-deu ha-ja in-neun-de gwaen-cha-na-yo", "en": "This card has a flaw — is that okay?", "start": "02:38", "start10": "05:37", "x10_seconds": 337.08, "x10_duration": 25.381, "page": 13, "file": "tracks/WONA_KPOP_06_EN_track-16.mp3", "pg": "p.13"}, {"n": 17, "ko": "{반택}으로 보내 주실 수 있어요?", "rom": "ban-tae-geu-ro bo-nae ju-sil su i-sseo-yo", "en": "Could you send it by half-price parcel?", "start": "02:49", "start10": "06:02", "x10_seconds": 362.08, "x10_duration": 23.592, "page": 13, "file": "tracks/WONA_KPOP_06_EN_track-17.mp3", "pg": "p.13"}, {"n": 18, "ko": "꼼꼼하게 {포장}해서 보내 주세요.", "rom": "kkom-kkom-ha-ge po-jang-hae-seo bo-nae ju-se-yo", "en": "Please pack it carefully before you send it.", "start": "02:59", "start10": "06:26", "x10_seconds": 386.08, "x10_duration": 25.175, "page": 13, "file": "tracks/WONA_KPOP_06_EN_track-18.mp3", "pg": "p.13"}, {"n": 19, "ko": "이 줄 {끝}이 어디예요?", "rom": "i jul kkeu-chi eo-di-ye-yo", "en": "Where does this line end?", "start": "03:09", "start10": "06:51", "x10_seconds": 411.08, "x10_duration": 20.795, "page": 15, "file": "tracks/WONA_KPOP_06_EN_track-19.mp3", "pg": "p.15"}, {"n": 20, "ko": "엠디 {한 사람당} 두 개까지예요?", "rom": "em-di han sa-ram-dang du gae-kka-ji-ye-yo", "en": "Is it two items per person for the merch?", "start": "03:17", "start10": "07:12", "x10_seconds": 432.08, "x10_duration": 25.614, "page": 15, "file": "tracks/WONA_KPOP_06_EN_track-20.mp3", "pg": "p.15"}, {"n": 21, "ko": "{결제}는 저기서 해요?", "rom": "gyeol-je-neun jeo-gi-seo hae-yo", "en": "Do I pay over there?", "start": "03:28", "start10": "07:37", "x10_seconds": 457.08, "x10_duration": 19.265, "page": 15, "file": "tracks/WONA_KPOP_06_EN_track-21.mp3", "pg": "p.15"}, {"n": 22, "ko": "이 굿즈는 {세트}로만 팔아요?", "rom": "i gut-jeu-neun se-teu-ro-man pa-ra-yo", "en": "Is this merch sold only as a set?", "start": "03:36", "start10": "07:56", "x10_seconds": 476.08, "x10_duration": 23.612, "page": 16, "file": "tracks/WONA_KPOP_06_EN_track-22.mp3", "pg": "p.16"}, {"n": 23, "ko": "드디어 {차례}가 됐어요.", "rom": "deu-di-eo cha-rye-ga dwae-sseo-yo", "en": "It's my turn at last.", "start": "03:46", "start10": "08:20", "x10_seconds": 500.08, "x10_duration": 19.001, "page": 16, "file": "tracks/WONA_KPOP_06_EN_track-23.mp3", "pg": "p.16"}, {"n": 24, "ko": "{뽑기} 줄은 따로예요?", "rom": "ppop-kki ju-reun tta-ro-ye-yo", "en": "Is the raffle line separate?", "start": "03:54", "start10": "08:39", "x10_seconds": 519.08, "x10_duration": 17.954, "page": 16, "file": "tracks/WONA_KPOP_06_EN_track-24.mp3", "pg": "p.16"}, {"n": 25, "ko": "여기가 그 {성지}예요?", "rom": "yeo-gi-ga geu seong-ji-ye-yo", "en": "Is this the famous fan spot?", "start": "04:02", "start10": "08:57", "x10_seconds": 537.08, "x10_duration": 18.887, "page": 18, "file": "tracks/WONA_KPOP_06_EN_track-25.mp3", "pg": "p.18"}, {"n": 26, "ko": "{생일 광고} 보고 왔어요.", "rom": "saeng-il gwang-go bo-go wa-sseo-yo", "en": "I came after seeing the birthday ad.", "start": "04:10", "start10": "09:16", "x10_seconds": 556.08, "x10_duration": 20.597, "page": 18, "file": "tracks/WONA_KPOP_06_EN_track-26.mp3", "pg": "p.18"}, {"n": 27, "ko": "이곳에서 사진 많이 {찍어요}?", "rom": "i-go-se-seo sa-jin ma-ni jji-geo-yo", "en": "Do people take lots of photos here?", "start": "04:19", "start10": "09:36", "x10_seconds": 576.08, "x10_duration": 21.623, "page": 18, "file": "tracks/WONA_KPOP_06_EN_track-27.mp3", "pg": "p.18"}, {"n": 28, "ko": "그 장소 {위치}가 어디예요?", "rom": "geu jang-so wi-chi-ga eo-di-ye-yo", "en": "Where is that place located?", "start": "04:28", "start10": "09:58", "x10_seconds": 598.08, "x10_duration": 22.022, "page": 19, "file": "tracks/WONA_KPOP_06_EN_track-28.mp3", "pg": "p.19"}, {"n": 29, "ko": "여기 {포토스팟}으로 유명해요.", "rom": "yeo-gi po-to-seu-pa-seu-ro yu-myeong-hae-yo", "en": "This place is famous as a photo spot.", "start": "04:37", "start10": "10:20", "x10_seconds": 620.08, "x10_duration": 23.907, "page": 19, "file": "tracks/WONA_KPOP_06_EN_track-29.mp3", "pg": "p.19"}, {"n": 30, "ko": "다음 {성지}도 가 볼게요.", "rom": "da-eum seong-ji-do ga bol-kke-yo", "en": "I'll go and see the next fan spot too.", "start": "04:48", "start10": "10:44", "x10_seconds": 644.08, "x10_duration": 20.51, "page": 19, "file": "tracks/WONA_KPOP_06_EN_track-30.mp3", "pg": "p.19"}];
+let mode = 3;
+const grid = document.getElementById('grid');
+const list = document.getElementById('list');
+const one = document.getElementById('one');
+const full3 = document.getElementById('full3');
+const full10 = document.getElementById('full10');
+const fulltitle = document.getElementById('fulltitle');
+const repBox = document.getElementById('rep');
+let repCount = 0, playEnd = null;
+function repTarget(){ return mode === 3 ? (repBox && repBox.checked ? 3 : 1) : 1; }
+one.addEventListener('ended', () => { if (repCount < repTarget() - 1) { repCount++; one.currentTime = 0; one.play(); } });
+function stopAll(){ if (playEnd) { clearInterval(playEnd); playEnd = null; } try { full3.pause(); } catch(e){} try { full10.pause(); } catch(e){} try { one.pause(); } catch(e){} }
+function take(n, play){
+  document.querySelectorAll('.trackon').forEach(e => e.classList.remove('trackon'));
+  document.querySelectorAll('li.on').forEach(e => e.classList.remove('on'));
+  const g = document.getElementById('tr' + String(n).padStart(2,'0'));
+  if (g) { g.classList.add('trackon'); g.scrollIntoView({block:'nearest'}); }
+  const li = document.getElementById('li' + String(n).padStart(2,'0'));
+  if (li) li.classList.add('on');
+  if (!play) return;
+  const t = TRACKS.find(x => x.n === n); if (!t) return;
+  stopAll();
+  if (mode === 3) { repCount = 0; one.src = t.file; one.play(); }
+  else {
+    const st = t.x10_seconds, en = st + t.x10_duration - 0.05;
+    full10.currentTime = st; full10.play();
+    playEnd = setInterval(() => { if (full10.currentTime >= en) { full10.pause(); clearInterval(playEnd); playEnd = null; } }, 150);
+  }
+}
+function render(){
+  grid.innerHTML = ''; list.innerHTML = '';
+  TRACKS.forEach(t => {
+    const b = document.createElement('button');
+    b.id = 'tr' + String(t.n).padStart(2,'0');
+    b.innerHTML = '<span class="p">' + (t.pg ? t.pg + ' · ' : '') + (mode === 3 ? t.start : t.start10) + '</span>' +
+      '<span class="t">' + String(t.n).padStart(2,'0') + '. ' + t.en + '</span>';
+    b.onclick = () => take(t.n, true);
+    grid.appendChild(b);
+    const li = document.createElement('li');
+    li.id = 'li' + String(t.n).padStart(2,'0');
+    li.innerHTML = '<span class="n">' + String(t.n).padStart(2,'0') + '</span>' +
+      '<span><span class="pg">' + t.pg + '</span> ' +
+      '<span class="ko">' + t.ko.replace(/[{}]/g,'') + '</span>' +
+      '<span class="read"> · ' + t.rom + '</span>' +
+      '<div class="en">' + t.en + '</div></span>' +
+      '<span class="t">🎧 ' + (mode === 3 ? t.start : t.start10) + '<br><button>play</button></span>';
+    li.querySelector('button').onclick = () => take(t.n, true);
+    list.appendChild(li);
+  });
+}
+function setMode(m){
+  mode = m;
+  document.getElementById('m3').classList.toggle('on', m === 3);
+  document.getElementById('m10').classList.toggle('on', m === 10);
+  full3.style.display = m === 3 ? 'block' : 'none';
+  full10.style.display = m === 10 ? 'block' : 'none';
+  fulltitle.textContent = m === 3 ? 'Main file — 30 sentences × 3 · 1.0x normal speed' : 'Intensive file — 30 sentences × 10 · 1.0x normal speed';
+  render();
+}
+document.getElementById('m3').onclick = () => setMode(3);
+document.getElementById('m10').onclick = () => setMode(10);
+const qs = new URLSearchParams(location.search);
+const hs = new URLSearchParams(location.hash.replace(/^#/, ''));
+const uT = qs.get('t') || hs.get('t');
+const uP = qs.get('p');
+if (qs.get('mode') === '10' || qs.get('mode') === '10x') setMode(10); else render();
+if (uT) { take(parseInt(uT, 10), true); }
+else if (uP) { const first = TRACKS.find(x => String(x.page) === String(parseInt(uP, 10))); if (first) take(first.n, false); }
+</script></body></html>
