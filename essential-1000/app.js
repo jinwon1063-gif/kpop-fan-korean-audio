@@ -267,7 +267,7 @@ function renderKpopHome() {
   box.innerHTML = `
     <div class="kpop-hero">
       <div class="kpop-badge">COMING SOON</div>
-      <div class="kpop-title">💜 K-POP Fan 1,000</div>
+      <div class="kpop-title">🎵 K-POP Fan 1,000</div>
       <div class="kpop-sub">최애에게 한 마디, 콘서트에서 한 마디!<br>팬심으로 배우는 한국어 1,000단어 · 10시즌</div>
       <button class="kpop-notify ${store.notify ? 'on' : ''}" id="kpopNotifyBtn" type="button">${store.notify ? '🔔 관심 표시 완료' : '🔔 출시 알림 받기'}</button>
     </div>
@@ -719,7 +719,7 @@ function renderSeries() {
     </div>
     <div class="series-card kpop">
       <div class="sc-head">
-        <span class="sc-emoji">💜</span>
+        <span class="sc-emoji">🎵</span>
         <div><div class="sc-name">K-POP Fan 1,000</div><div class="sc-sub">K-POP 팬을 위한 한국어 1,000단어 · 10시즌</div></div>
         <span class="sc-pill soon">COMING SOON</span>
       </div>
