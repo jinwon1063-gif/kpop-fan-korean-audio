@@ -1,10 +1,10 @@
-/* Essential 1,000 PWA — Service Worker v1.1.3 (EN/JA/ES UI · 실사 1,000장 · 2,000 MP3 전체 · 재생 속도 0.8~1.2×)
+/* Essential 1,000 PWA — Service Worker v1.1.4 (EN/JA/ES UI · 실사 1,000장 · 2,000 MP3 전체 · 재생 속도 0.8~1.2× · Write 따라쓰기·받아치기)
  * - 앱 셸/데이터/폰트: install 단계에서 precache
  * - 카드·오디오: 첫 사용 시 런타임 캐시(cache-first) + '오프라인 전체 저장' 메시지로 일괄 캐시
  */
 importScripts('./precache-manifest.js');
 
-const VERSION = self.PRECACHE_VERSION || 'ess1000-v1.1.3';
+const VERSION = self.PRECACHE_VERSION || 'ess1000-v1.1.4';
 const SHELL_CACHE = VERSION + '-shell';
 const ASSET_CACHE = VERSION + '-assets';
 

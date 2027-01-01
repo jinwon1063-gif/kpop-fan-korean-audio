@@ -1,7 +1,8 @@
 /* ════════════════════════════════════════════════════════════════
-   Essential 1,000 — K-Word Sticker Cards PWA v1.1.3 (app.js)
+   Essential 1,000 — K-Word Sticker Cards PWA v1.1.4 (app.js)
    - Vanilla JS, no build step · i18n EN (default) / JA / ES
    - State: localStorage 'ess1k:v1' (progress · favorites · pass demo · last card · speed)
+   - Write: Trace (canvas finger tracing) + Type (photo hint → Korean typing)
    ════════════════════════════════════════════════════════════════ */
 'use strict';
 
@@ -202,7 +203,34 @@ const I18N = {
   "kdesc.kvol7": "SNS & comments",
   "kdesc.kvol8": "Debuts & comebacks",
   "kdesc.kvol9": "Music shows & charts",
-  "kdesc.kvol10": "Fan meetings & travel"
+  "kdesc.kvol10": "Fan meetings & travel",
+  "write.btn": "✍️ Write",
+  "write.aria": "Write practice",
+  "write.title": "Write Practice",
+  "write.sub": "Trace it with your finger, then type it from memory",
+  "write.modeAria": "Choose practice mode",
+  "write.mode.trace": "Trace",
+  "write.mode.type": "Type",
+  "write.traceHint": "Trace the faint word with your finger",
+  "write.canvasAria": "Trace canvas — draw the word with your finger",
+  "write.undo": "↶ Undo",
+  "write.clear": "🗑 Clear",
+  "write.audio": "🔊 Audio",
+  "write.audioAria": "Play the word audio",
+  "write.typeHint": "Look at the photo and type the Korean word",
+  "write.ph": "Type the Korean word",
+  "write.inputAria": "Type the Korean word",
+  "write.check": "Check",
+  "write.reveal": "Reveal",
+  "write.answer": "Answer: {answer}",
+  "write.correct": "Correct! 🎉",
+  "write.tryAgain": "Try again!",
+  "write.tryHint": "Check the spelling — tap 🔊 to listen again",
+  "write.empty": "Type the Korean word first",
+  "write.prevAria": "Previous word",
+  "write.nextAria": "Next word",
+  "write.next": "Next word →",
+  "write.counter": "{i} / {n}"
  },
  "ja": {
   "doc.title": "Essential 1,000 — K-ワード ステッカーカード",
@@ -381,7 +409,34 @@ const I18N = {
   "kdesc.kvol7": "SNS・コメント",
   "kdesc.kvol8": "デビュー・カムバック",
   "kdesc.kvol9": "音楽番組・チャート",
-  "kdesc.kvol10": "ファンミーティング・旅行"
+  "kdesc.kvol10": "ファンミーティング・旅行",
+  "write.btn": "✍️ 書く",
+  "write.aria": "書き取り練習",
+  "write.title": "書き取り練習",
+  "write.sub": "指でなぞって書いて、それから見ないで入力してみよう",
+  "write.modeAria": "練習モードを選ぶ",
+  "write.mode.trace": "なぞり書き",
+  "write.mode.type": "入力",
+  "write.traceHint": "うすい文字を指でなぞって書いてね",
+  "write.canvasAria": "なぞり書きキャンバス — 指で単語を書く",
+  "write.undo": "↶ もどす",
+  "write.clear": "🗑 全部消す",
+  "write.audio": "🔊 音声",
+  "write.audioAria": "単語の音声を再生",
+  "write.typeHint": "写真を見て韓国語の単語を入力してね",
+  "write.ph": "韓国語の単語を入力",
+  "write.inputAria": "韓国語の単語を入力",
+  "write.check": "チェック",
+  "write.reveal": "答えを見る",
+  "write.answer": "答え：{answer}",
+  "write.correct": "正解！🎉",
+  "write.tryAgain": "もう一度！",
+  "write.tryHint": "つづりを確かめて、🔊 でもう一度聞いてみて",
+  "write.empty": "先に韓国語の単語を入力してね",
+  "write.prevAria": "前の単語",
+  "write.nextAria": "次の単語",
+  "write.next": "次の単語 →",
+  "write.counter": "{i} / {n}"
  },
  "es": {
   "doc.title": "Essential 1,000 — Tarjetas de palabras K",
@@ -560,7 +615,34 @@ const I18N = {
   "kdesc.kvol7": "RRSS y comentarios",
   "kdesc.kvol8": "Debuts y comebacks",
   "kdesc.kvol9": "Programas musicales y listas",
-  "kdesc.kvol10": "Fan meetings y viajes"
+  "kdesc.kvol10": "Fan meetings y viajes",
+  "write.btn": "✍️ Escribir",
+  "write.aria": "Práctica de escritura",
+  "write.title": "Práctica de escritura",
+  "write.sub": "Repasa la palabra con el dedo y luego escríbela de memoria",
+  "write.modeAria": "Elegir modo de práctica",
+  "write.mode.trace": "Calcar",
+  "write.mode.type": "Escribir",
+  "write.traceHint": "Repasa la palabra tenue con el dedo",
+  "write.canvasAria": "Lienzo de calco — dibuja la palabra con el dedo",
+  "write.undo": "↶ Deshacer",
+  "write.clear": "🗑 Borrar",
+  "write.audio": "🔊 Audio",
+  "write.audioAria": "Reproducir el audio de la palabra",
+  "write.typeHint": "Mira la foto y escribe la palabra en coreano",
+  "write.ph": "Escribe la palabra en coreano",
+  "write.inputAria": "Escribe la palabra en coreano",
+  "write.check": "Comprobar",
+  "write.reveal": "Mostrar respuesta",
+  "write.answer": "Respuesta: {answer}",
+  "write.correct": "¡Correcto! 🎉",
+  "write.tryAgain": "¡Inténtalo de nuevo!",
+  "write.tryHint": "Revisa la ortografía y toca 🔊 para escuchar otra vez",
+  "write.empty": "Escribe primero la palabra en coreano",
+  "write.prevAria": "Palabra anterior",
+  "write.nextAria": "Palabra siguiente",
+  "write.next": "Siguiente palabra →",
+  "write.counter": "{i} / {n}"
  }
 };
 
@@ -617,7 +699,10 @@ function applyLang(next) {
     }
     if (state.screen === 'study' && state.season) renderStudy();
     if (state.sheet === 'list' && state.season) openList();
+    if (state.sheet === 'write' && state.season) renderWrite();
   }
+  const wi = $('writeInput');
+  if (wi) { wi.placeholder = t('write.ph'); wi.setAttribute('aria-label', t('write.inputAria')); }
   updateAudioButtons();
 }
 
@@ -678,6 +763,7 @@ const state = {
   quiz: null,
   sheet: null,
   coming: null,
+  writeMode: 'trace',
 };
 let quizSetupState = { type: 'meaning', volId: null };
 let precacheInfo = { assets: 0, shell: 0, total: 0 };
@@ -746,6 +832,7 @@ function showScreen(name) {
   document.body.classList.toggle('no-topbar', !!immersive);
   if (name !== 'study') stopAuto();
   if (name !== 'study') stopAudio();
+  if (name !== 'study' && state.sheet === 'write') closeSheets();
   window.scrollTo(0, 0);
 }
 
@@ -955,6 +1042,18 @@ function prefetchImage(c) {
   try { const im = new Image(); im.src = c.img; } catch (e) { /* ignore */ }
 }
 
+function fitStudyTitle() {
+  const el = $('studyTitle');
+  if (!el) return;
+  el.style.fontSize = '';
+  if (el.scrollWidth <= el.clientWidth + 0.5) return;
+  let fs = parseFloat(window.getComputedStyle(el).fontSize) || 15.5;
+  for (let i = 0; i < 8 && fs > 10 && el.scrollWidth > el.clientWidth + 0.5; i++) {
+    fs = Math.round((fs - 0.7) * 10) / 10;
+    el.style.fontSize = fs + 'px';
+  }
+}
+
 function renderStudy() {
   if (!state.season) return;
   const cards = state.season.cards;
@@ -967,6 +1066,7 @@ function renderStudy() {
   const isFav = !!p.fav[c.n];
 
   $('studyTitle').textContent = `Vol. ${meta.no} · ${meta.short}`;
+  fitStudyTitle();
   $('studyCounter').textContent = `${i + 1} / ${cards.length}`;
   const fill = $('studyProgressFill');
   fill.style.width = `${((i + 1) / cards.length) * 100}%`;
@@ -1016,6 +1116,7 @@ function renderStudy() {
   $('btnEx').disabled = !unlocked;
   $('btnSpeed').disabled = !unlocked;
   $('btnAuto').disabled = !unlocked;
+  $('openWriteBtn').disabled = !unlocked;
 
   $('btnPrev').disabled = i === 0;
   $('btnNext').disabled = i === cards.length - 1;
@@ -1084,6 +1185,7 @@ function updateAudioButtons() {
   const auto = $('btnAuto');
   auto.classList.toggle('active', !!state.auto);
   auto.textContent = state.auto ? t('auto.on') : t('auto.off');
+  updateWriteAudioButtons();
 }
 function setPlayerSpeed(player) {
   if (!player) return;
@@ -1260,13 +1362,331 @@ function openList() {
   openSheet('list');
 }
 
+/* ───────────── 단어 적기 연습 (Write · Trace + Type) ───────────── */
+let traceCanvasEl = null;
+let traceCtx = null;
+let traceDpr = 1;
+let traceSize = { w: 0, h: 0 };
+let traceStrokes = [];
+let traceDrawing = null;
+
+function normalizeKo(s) {
+  return String(s == null ? '' : s)
+    .normalize('NFC')
+    .replace(/[\u200B-\u200D\uFEFF]/g, '')
+    .trim()
+    .replace(/\s+/g, ' ');
+}
+
+function openWrite(mode) {
+  const c = currentCard();
+  if (!c) return;
+  if (!isUnlocked(state.volId, c.n)) { openLifetime(); return; }
+  stopAuto();
+  stopAudio();
+  if (mode === 'trace' || mode === 'type') state.writeMode = mode;
+  renderWrite();
+  openSheet('write');
+  if (state.writeMode === 'type') focusWriteInput(360);
+}
+
+function focusWriteInput(delay) {
+  setTimeout(() => {
+    if (state.sheet !== 'write' || state.writeMode !== 'type') return;
+    const inp = $('writeInput');
+    if (!inp) return;
+    try { inp.focus({ preventScroll: true }); } catch (e) { try { inp.focus(); } catch (e2) { /* ignore */ } }
+  }, delay || 0);
+}
+
+function renderWrite() {
+  if (!state.season) return;
+  const cards = state.season.cards;
+  const c = cards[state.idx];
+  if (!c) return;
+
+  document.querySelectorAll('.write-tab').forEach((b) => {
+    const on = b.dataset.wmode === state.writeMode;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  const isTrace = state.writeMode !== 'type';
+  $('writeTracePanel').hidden = !isTrace;
+  $('writeTypePanel').hidden = isTrace;
+  $('writeCounter').textContent = t('write.counter', { i: state.idx + 1, n: cards.length });
+  $('writePrevBtn').disabled = state.idx === 0;
+  $('writeNextBtn').disabled = state.idx === cards.length - 1;
+
+  if (isTrace) {
+    traceStrokes = [];
+    traceDrawing = null;
+    $('traceCanvas').setAttribute('aria-label', t('write.canvasAria') + ' · ' + c.ko);
+    setupTraceCanvas();
+    updateTraceButtons();
+  } else {
+    const img = $('writeImg');
+    if (img.getAttribute('src') !== c.img) { img.removeAttribute('src'); img.src = c.img; }
+    img.alt = '';
+    $('writeEn').textContent = c.en;
+    const inp = $('writeInput');
+    inp.value = '';
+    inp.classList.remove('ok', 'ng');
+    inp.placeholder = t('write.ph');
+    inp.setAttribute('aria-label', t('write.inputAria'));
+    resetWriteFeedback();
+  }
+  updateWriteAudioButtons();
+}
+
+function resetWriteFeedback() {
+  const fb = $('writeFeedback');
+  fb.hidden = true;
+  fb.className = 'write-feedback';
+  fb.innerHTML = '';
+  const box = $('writeAnswerBox');
+  box.hidden = true;
+  box.innerHTML = '';
+  const rb = $('writeRevealBtn');
+  rb.hidden = false;
+  rb.disabled = false;
+}
+
+function updateTraceButtons() {
+  const has = traceStrokes.length > 0;
+  const u = $('traceUndoBtn');
+  const cl = $('traceClearBtn');
+  if (u) u.disabled = !has;
+  if (cl) cl.disabled = !has;
+}
+
+function updateWriteAudioButtons() {
+  const on = playingKind === 'w';
+  document.querySelectorAll('.write-audio-btn').forEach((b) => b.classList.toggle('playing', on));
+}
+
+function loadTraceFont() {
+  try {
+    if (!document.fonts || !document.fonts.load) { redrawTrace(); return; }
+    document.fonts.load('400 80px Jua').then(() => {
+      if (state.sheet === 'write' && state.writeMode !== 'type') redrawTrace();
+    }).catch(() => {});
+  } catch (e) { /* ignore */ }
+}
+
+function setupTraceCanvas() {
+  const cv = $('traceCanvas');
+  if (!cv) return;
+  const rect = cv.getBoundingClientRect();
+  const w = Math.max(200, Math.round(rect.width || 354));
+  const h = Math.max(160, Math.round(rect.height || 220));
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+    cv.width = Math.round(w * dpr);
+    cv.height = Math.round(h * dpr);
+  }
+  traceCanvasEl = cv;
+  traceCtx = cv.getContext('2d');
+  traceDpr = dpr;
+  traceSize = { w, h };
+  redrawTrace();
+  loadTraceFont();
+}
+
+function tracePoint(e) {
+  const r = traceCanvasEl.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+
+function drawTraceStroke(ctx, pts) {
+  if (!pts || !pts.length) return;
+  ctx.strokeStyle = '#E8673A';
+  ctx.fillStyle = '#E8673A';
+  ctx.lineWidth = 8.5;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  if (pts.length === 1) {
+    ctx.beginPath();
+    ctx.arc(pts[0].x, pts[0].y, 4.2, 0, Math.PI * 2);
+    ctx.fill();
+    return;
+  }
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < pts.length - 1; i++) {
+    const mx = (pts[i].x + pts[i + 1].x) / 2;
+    const my = (pts[i].y + pts[i + 1].y) / 2;
+    ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+  }
+  const last = pts[pts.length - 1];
+  ctx.lineTo(last.x, last.y);
+  ctx.stroke();
+}
+
+function redrawTrace() {
+  if (!traceCtx || !state.season) return;
+  const c = state.season.cards[state.idx];
+  if (!c) return;
+  const ctx = traceCtx;
+  const w = traceSize.w;
+  const h = traceSize.h;
+  ctx.setTransform(traceDpr, 0, 0, traceDpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = '#FFFCF6';
+  ctx.fillRect(0, 0, w, h);
+
+  const padX = 14;
+  const cy = h / 2;
+  const maxW = w - padX * 2;
+  let size = Math.min(124, Math.round(h * 0.6));
+  ctx.font = `400 ${size}px Jua, 'Noto Sans KR', sans-serif`;
+  let tw = ctx.measureText(c.ko).width || size * c.ko.length;
+  if (tw > maxW * 0.94) {
+    size = Math.max(24, Math.floor(size * (maxW * 0.94) / tw));
+    ctx.font = `400 ${size}px Jua, 'Noto Sans KR', sans-serif`;
+  }
+
+  // 쓰기 노트 가로 가이드선
+  const topY = Math.round(cy - size * 0.5);
+  const botY = Math.round(cy + size * 0.52);
+  ctx.save();
+  ctx.setLineDash([6, 6]);
+  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = 'rgba(240, 166, 60, 0.42)';
+  ctx.beginPath();
+  ctx.moveTo(padX, topY); ctx.lineTo(w - padX, topY);
+  ctx.moveTo(padX, botY); ctx.lineTo(w - padX, botY);
+  ctx.stroke();
+  ctx.restore();
+
+  // 연한 한글 가이드 글자
+  const ty = cy + size * 0.03;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = 'rgba(62, 42, 30, 0.10)';
+  ctx.fillText(c.ko, w / 2, ty);
+  ctx.lineWidth = Math.max(1.1, size * 0.013);
+  ctx.strokeStyle = 'rgba(62, 42, 30, 0.22)';
+  ctx.strokeText(c.ko, w / 2, ty);
+
+  // 내가 그린 획
+  for (const pts of traceStrokes) drawTraceStroke(ctx, pts);
+}
+
+function traceUndo() {
+  if (!traceStrokes.length) return;
+  traceStrokes.pop();
+  traceDrawing = null;
+  redrawTrace();
+  updateTraceButtons();
+}
+
+function traceClear() {
+  if (!traceStrokes.length) return;
+  traceStrokes = [];
+  traceDrawing = null;
+  redrawTrace();
+  updateTraceButtons();
+}
+
+function bindTraceCanvas() {
+  const cv = $('traceCanvas');
+  if (!cv) return;
+  cv.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    try { cv.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    const pts = [tracePoint(e)];
+    traceStrokes.push(pts);
+    traceDrawing = { id: e.pointerId, pts };
+    updateTraceButtons();
+    redrawTrace();
+  });
+  cv.addEventListener('pointermove', (e) => {
+    if (!traceDrawing || e.pointerId !== traceDrawing.id) return;
+    e.preventDefault();
+    const p = tracePoint(e);
+    const pts = traceDrawing.pts;
+    const last = pts[pts.length - 1];
+    if (Math.abs(p.x - last.x) + Math.abs(p.y - last.y) < 1.2) return;
+    pts.push(p);
+    redrawTrace();
+  });
+  const end = (e) => {
+    if (!traceDrawing || e.pointerId !== traceDrawing.id) return;
+    traceDrawing = null;
+  };
+  cv.addEventListener('pointerup', end);
+  cv.addEventListener('pointercancel', end);
+  cv.addEventListener('lostpointercapture', end);
+}
+
+function writeAudio() {
+  const c = currentCard();
+  if (!c || !isUnlocked(state.volId, c.n)) return;
+  playCardAudio('w');
+  updateWriteAudioButtons();
+}
+
+function writeCheck() {
+  if (!state.season || state.writeMode !== 'type') return;
+  const c = currentCard();
+  if (!c) return;
+  const inp = $('writeInput');
+  const fb = $('writeFeedback');
+  const val = normalizeKo(inp.value);
+  if (!val) {
+    fb.hidden = false;
+    fb.className = 'write-feedback ng';
+    fb.innerHTML = `<b>${esc(t('write.empty'))}</b>`;
+    inp.classList.remove('ok');
+    inp.classList.add('ng');
+    try { inp.focus(); } catch (e) { /* ignore */ }
+    return;
+  }
+  const target = normalizeKo(c.ko);
+  const ok = val === target || val.replace(/\s+/g, '') === target.replace(/\s+/g, '');
+  inp.classList.toggle('ok', ok);
+  inp.classList.toggle('ng', !ok);
+  fb.hidden = false;
+  if (ok) {
+    fb.className = 'write-feedback ok';
+    fb.innerHTML = `<b>${esc(t('write.correct'))}</b><span>${esc(c.ko)} <small>${esc(c.rom)}</small></span>`;
+    $('writeRevealBtn').hidden = true;
+    $('writeAnswerBox').hidden = true;
+  } else {
+    fb.className = 'write-feedback ng';
+    fb.innerHTML = `<b>${esc(t('write.tryAgain'))}</b><span><small>${esc(t('write.tryHint'))}</small></span>`;
+  }
+}
+
+function writeReveal() {
+  if (!state.season || state.writeMode !== 'type') return;
+  const c = currentCard();
+  if (!c) return;
+  const box = $('writeAnswerBox');
+  box.hidden = false;
+  box.innerHTML = t('write.answer', { answer: '<b>' + esc(c.ko) + '</b> <small>' + esc(c.rom) + '</small>' });
+  $('writeRevealBtn').hidden = true;
+}
+
+function writeGo(delta) {
+  if (!state.season) return;
+  const cards = state.season.cards;
+  const ni = state.idx + delta;
+  if (ni < 0 || ni >= cards.length) return;
+  goTo(ni);
+  renderWrite();
+  if (state.writeMode === 'type') focusWriteInput(60);
+}
+
 /* ───────────── 바텀시트 공통 ───────────── */
 function openSheet(name) {
-  const map = { lifetime: 'lifetimeSheet', coming: 'comingSheet', list: 'listSheet' };
+  const map = { lifetime: 'lifetimeSheet', coming: 'comingSheet', list: 'listSheet', write: 'writeSheet' };
   const el = $(map[name]);
   if (!el) return;
   document.querySelectorAll('.sheet').forEach((s) => s.classList.remove('open'));
   state.sheet = name;
+  document.body.classList.toggle('write-open', name === 'write');
   $('sheetBackdrop').classList.add('show');
   el.classList.add('open');
   document.body.classList.add('sheet-open');
@@ -1274,6 +1694,7 @@ function openSheet(name) {
 }
 function closeSheets() {
   document.querySelectorAll('.sheet').forEach((s) => s.classList.remove('open'));
+  document.body.classList.remove('write-open');
   $('sheetBackdrop').classList.remove('show');
   document.body.classList.remove('sheet-open');
   state.sheet = null;
@@ -1729,6 +2150,36 @@ function bindStaticEvents() {
     playCardAudio('w');
   });
 
+  // 적기 연습 (Write)
+  $('openWriteBtn').addEventListener('click', () => openWrite());
+  document.querySelectorAll('.write-tab').forEach((b) => b.addEventListener('click', () => {
+    const m = b.dataset.wmode === 'type' ? 'type' : 'trace';
+    if (state.writeMode === m) return;
+    state.writeMode = m;
+    renderWrite();
+    if (m === 'type') focusWriteInput(60);
+  }));
+  $('traceUndoBtn').addEventListener('click', traceUndo);
+  $('traceClearBtn').addEventListener('click', traceClear);
+  document.querySelectorAll('.write-audio-btn').forEach((b) => b.addEventListener('click', writeAudio));
+  $('writeForm').addEventListener('submit', (e) => { e.preventDefault(); writeCheck(); });
+  $('writeRevealBtn').addEventListener('click', writeReveal);
+  $('writeInput').addEventListener('input', () => {
+    const inp = $('writeInput');
+    inp.classList.remove('ng', 'ok');
+    const fb = $('writeFeedback');
+    fb.hidden = true;
+    fb.className = 'write-feedback';
+    fb.innerHTML = '';
+  });
+  $('writePrevBtn').addEventListener('click', () => writeGo(-1));
+  $('writeNextBtn').addEventListener('click', () => writeGo(1));
+  bindTraceCanvas();
+  window.addEventListener('resize', () => {
+    if (state.sheet === 'write' && state.writeMode !== 'type') setupTraceCanvas();
+    if (state.screen === 'study' && state.season) fitStudyTitle();
+  });
+
   // 퀴즈
   document.querySelectorAll('.quiz-type-card').forEach((el) => {
     el.addEventListener('click', () => { quizSetupState.type = el.dataset.qtype; renderQuizSetup(); });
@@ -1826,6 +2277,8 @@ window.__ESS = {
   SPEEDS, cycleSpeed,
   isUnlocked, openStudy, openLifetime, toggleLifetime, goTo, toggleDone, toggleFav, startQuiz, answerQuiz,
   renderHome, renderSeries, quizSetupState,
+  openWrite, writeCheck, writeReveal, writeGo, traceUndo, traceClear,
+  get traceStrokes() { return traceStrokes; },
 };
 
 init().catch((e) => {

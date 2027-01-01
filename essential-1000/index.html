@@ -74,7 +74,10 @@
           <div class="study-title-main" id="studyTitle">Vol. 1 · K-Food &amp; Cafe</div>
           <div class="study-counter" id="studyCounter">1 / 100</div>
         </div>
-        <button class="text-btn" id="openListBtn" type="button" data-i18n="study.list">List</button>
+        <div class="study-head-actions">
+          <button class="text-btn write-btn" id="openWriteBtn" type="button" data-i18n="write.btn">✍️ Write</button>
+          <button class="text-btn" id="openListBtn" type="button" data-i18n="study.list">List</button>
+        </div>
       </div>
       <div class="study-progress"><div class="study-progress-fill" id="studyProgressFill"></div></div>
 
@@ -180,7 +183,7 @@
         </a>
         <div class="settings-row static">
           <span data-i18n="series.version">📦 Version</span>
-          <span class="settings-val">v1.1.3 · PWA</span>
+          <span class="settings-val">v1.1.4 · PWA</span>
         </div>
       </div>
       <p class="footnote" data-i18n="series.footnote">This is a preview build (PWA). No real checkout, billing, or Play Store submission yet.</p>
@@ -269,6 +272,61 @@
     <button class="sheet-close" type="button" data-close-sheet aria-label="Close" data-i18n-aria="sheet.close">✕</button>
   </div>
   <div class="list-body" id="listBody"></div>
+</div>
+
+<div class="sheet write-sheet" id="writeSheet" role="dialog" aria-modal="true" aria-labelledby="writeTitle">
+  <div class="sheet-grip"></div>
+  <div class="sheet-head">
+    <span class="sheet-emoji">✍️</span>
+    <div class="sheet-head-txt">
+      <h3 id="writeTitle" data-i18n="write.title">Write Practice</h3>
+      <div class="sheet-sub" data-i18n="write.sub">Trace it with your finger, then type it from memory</div>
+    </div>
+    <button class="sheet-close" type="button" data-close-sheet aria-label="Close" data-i18n-aria="sheet.close">✕</button>
+  </div>
+
+  <div class="write-tabs" role="tablist" aria-label="Choose practice mode" data-i18n-aria="write.modeAria">
+    <button class="write-tab active" type="button" role="tab" data-wmode="trace" aria-selected="true"><span class="wt-ico">✏️</span><span data-i18n="write.mode.trace">Trace</span></button>
+    <button class="write-tab" type="button" role="tab" data-wmode="type" aria-selected="false"><span class="wt-ico">⌨️</span><span data-i18n="write.mode.type">Type</span></button>
+  </div>
+
+  <div class="write-panel" id="writeTracePanel">
+    <div class="trace-wrap" id="traceWrap">
+      <canvas id="traceCanvas" width="708" height="440" aria-label="Trace canvas" data-i18n-aria="write.canvasAria"></canvas>
+    </div>
+    <p class="write-hint" data-i18n="write.traceHint">Trace the faint word with your finger</p>
+    <div class="write-actions">
+      <button class="wbtn" id="traceUndoBtn" type="button" disabled><span data-i18n="write.undo">↶ Undo</span></button>
+      <button class="wbtn" id="traceClearBtn" type="button" disabled><span data-i18n="write.clear">🗑 Clear</span></button>
+      <button class="wbtn wbtn-audio write-audio-btn" type="button" aria-label="Play the word audio" data-i18n-aria="write.audioAria"><span data-i18n="write.audio">🔊 Audio</span></button>
+    </div>
+  </div>
+
+  <div class="write-panel" id="writeTypePanel" hidden>
+    <div class="type-card">
+      <div class="type-photo"><img id="writeImg" alt="" draggable="false"></div>
+      <div class="type-side">
+        <div class="type-label" data-i18n="write.typeHint">Look at the photo and type the Korean word</div>
+        <div class="type-en" id="writeEn"></div>
+        <button class="wbtn wbtn-audio write-audio-btn" type="button" aria-label="Play the word audio" data-i18n-aria="write.audioAria"><span data-i18n="write.audio">🔊 Audio</span></button>
+      </div>
+    </div>
+    <form class="write-form" id="writeForm" novalidate>
+      <input class="write-input" id="writeInput" type="text" lang="ko" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Type the Korean word" aria-label="Type the Korean word" data-i18n-aria="write.inputAria">
+      <button class="wbtn wbtn-check" id="writeCheckBtn" type="submit"><span data-i18n="write.check">Check</span></button>
+    </form>
+    <div class="write-feedback" id="writeFeedback" hidden role="status" aria-live="polite"></div>
+    <div class="write-reveal-row">
+      <button class="wlink" id="writeRevealBtn" type="button"><span data-i18n="write.reveal">Reveal</span></button>
+      <div class="write-answer" id="writeAnswerBox" hidden></div>
+    </div>
+  </div>
+
+  <div class="write-nav">
+    <button class="wnav-btn" id="writePrevBtn" type="button" aria-label="Previous word" data-i18n-aria="write.prevAria">‹</button>
+    <span class="write-count" id="writeCounter">1 / 100</span>
+    <button class="wnav-btn wnav-next" id="writeNextBtn" type="button" aria-label="Next word" data-i18n-aria="write.nextAria"><span data-i18n="write.next">Next word →</span></button>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
