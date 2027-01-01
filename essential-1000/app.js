@@ -1,7 +1,7 @@
 /* ════════════════════════════════════════════════════════════════
-   Essential 1,000 — K-단어 스티커 카드 PWA v1.0 (app.js)
+   Essential 1,000 — K-단어 스티커 카드 PWA v1.1.2 (app.js)
    - 바닐라 JS, 빌드 스텝 없음
-   - 상태: localStorage 'ess1k:v1' (진도·즐겨찾기·평생권 데모·마지막 카드)
+   - 상태: localStorage 'ess1k:v1' (진도·즐겨찾기·평생권 데모·마지막 카드·재생 속도)
    ════════════════════════════════════════════════════════════════ */
 'use strict';
 
@@ -12,19 +12,33 @@ window.addEventListener('unhandledrejection', (e) => window.__APP_ERRORS.push('r
 const $ = (id) => document.getElementById(id);
 const LS_KEY = 'ess1k:v1';
 const QUIZ_LEN = 10;
+const SPEEDS = [0.8, 0.9, 1.0, 1.1, 1.2];
+const DEFAULT_SPEED = 1.0;
+function normSpeed(v) {
+  const n = Number(v);
+  return SPEEDS.indexOf(n) !== -1 ? n : DEFAULT_SPEED;
+}
+function fmtSpeed(v) { return normSpeed(v).toFixed(1) + '×'; }
 
 const els = {};
 
 /* ───────────── 저장소 ───────────── */
 function defaultStore() {
-  return { v: 1, lifetime: false, series: 'essential', progress: {}, last: null, notify: false, slow: false, quizLast: null };
+  return { v: 1, lifetime: false, series: 'essential', progress: {}, last: null, notify: false, speed: DEFAULT_SPEED, quizLast: null };
 }
 function loadStore() {
   try {
     const raw = localStorage.getItem(LS_KEY);
     if (raw) {
       const s = JSON.parse(raw);
-      if (s && typeof s === 'object') return Object.assign(defaultStore(), s);
+      if (s && typeof s === 'object') {
+        const merged = Object.assign(defaultStore(), s);
+        // v1.1.1 이하의 '느리게 0.75×' 설정은 가장 가까운 0.8×로 이어받는다
+        if (SPEEDS.indexOf(Number(s.speed)) === -1) merged.speed = s.slow ? 0.8 : DEFAULT_SPEED;
+        merged.speed = normSpeed(merged.speed);
+        delete merged.slow;
+        return merged;
+      }
     }
   } catch (e) { /* ignore */ }
   return defaultStore();
@@ -60,7 +74,7 @@ const state = {
   idx: 0,
   season: null,
   auto: false,
-  slow: !!store.slow,
+  speed: normSpeed(store.speed),
   quiz: null,
   sheet: null,
   coming: null,
@@ -400,7 +414,7 @@ function renderStudy() {
 
   $('btnWord').disabled = !unlocked;
   $('btnEx').disabled = !unlocked;
-  $('btnSlow').disabled = !unlocked;
+  $('btnSpeed').disabled = !unlocked;
   $('btnAuto').disabled = !unlocked;
 
   $('btnPrev').disabled = i === 0;
@@ -462,12 +476,28 @@ function clearAutoTimer() {
 function updateAudioButtons() {
   $('btnWord').classList.toggle('playing', playingKind === 'w');
   $('btnEx').classList.toggle('playing', playingKind === 'e');
-  const slow = $('btnSlow');
-  slow.classList.toggle('active', !!state.slow);
-  slow.textContent = state.slow ? '🐢 느리게 ON' : '🐢 느리게 0.75×';
+  const sp = $('btnSpeed');
+  const rate = normSpeed(state.speed);
+  sp.classList.toggle('active', rate !== DEFAULT_SPEED);
+  sp.textContent = `⚡ 속도 ${fmtSpeed(rate)}`;
+  sp.setAttribute('aria-label', `재생 속도 ${fmtSpeed(rate)} · 누르면 다음 속도로`);
   const auto = $('btnAuto');
   auto.classList.toggle('active', !!state.auto);
   auto.textContent = state.auto ? '⏹ 자동재생 정지' : '▶ 자동 연속재생';
+}
+function setPlayerSpeed(player) {
+  if (!player) return;
+  const rate = normSpeed(state.speed);
+  try {
+    player.defaultPlaybackRate = rate;
+    player.playbackRate = rate;
+  } catch (e) { /* ignore */ }
+  // 목소리 톤(피치)은 유지 — 표준 + 브라우저별 속성 모두 설정
+  try {
+    player.preservesPitch = true;
+    player.webkitPreservesPitch = true;
+    player.mozPreservesPitch = true;
+  } catch (e) { /* ignore */ }
 }
 function stopAudio() {
   clearAutoTimer();
@@ -486,8 +516,7 @@ function playCardAudio(kind) {
   const player = els.player;
   try { player.pause(); } catch (e) { /* ignore */ }
   player.src = kind === 'w' ? c.w : c.e;
-  player.defaultPlaybackRate = state.slow ? 0.75 : 1;
-  player.playbackRate = state.slow ? 0.75 : 1;
+  setPlayerSpeed(player);
   playingKind = kind;
   updateAudioButtons();
   const p = player.play();
@@ -495,13 +524,14 @@ function playCardAudio(kind) {
     p.catch(() => { playingKind = null; updateAudioButtons(); });
   }
 }
-function toggleSlow() {
-  state.slow = !state.slow;
-  store.slow = state.slow;
+function cycleSpeed() {
+  const cur = normSpeed(state.speed);
+  const next = SPEEDS[(SPEEDS.indexOf(cur) + 1) % SPEEDS.length];
+  state.speed = next;
+  store.speed = next;
   persist();
-  try {
-    if (playingKind) els.player.playbackRate = state.slow ? 0.75 : 1;
-  } catch (e) { /* ignore */ }
+  // 재생 중이어도 즉시 새 속도로 반영
+  if (els.player) setPlayerSpeed(els.player);
   updateAudioButtons();
 }
 function toggleAuto() {
@@ -515,6 +545,9 @@ function toggleAuto() {
 
 function bindAudioEvents() {
   const player = els.player;
+  // 카드가 바뀌거나 재생이 시작될 때도 속도·피치 유지 설정을 다시 보장
+  player.addEventListener('loadedmetadata', () => setPlayerSpeed(player));
+  player.addEventListener('play', () => setPlayerSpeed(player));
   player.addEventListener('ended', () => {
     const endedKind = playingKind;
     playingKind = null;
@@ -898,8 +931,7 @@ function playQuizAudio(card) {
   try { player.pause(); } catch (e) { /* ignore */ }
   playingKind = null;
   player.src = card.w;
-  player.defaultPlaybackRate = 1;
-  player.playbackRate = 1;
+  setPlayerSpeed(player);
   updateAudioButtons();
   const p = player.play();
   if (p && p.catch) p.catch(() => {});
@@ -1076,7 +1108,7 @@ function bindStaticEvents() {
   $('favBtn').addEventListener('click', (e) => { e.stopPropagation(); toggleFav(); });
   $('btnWord').addEventListener('click', () => playCardAudio('w'));
   $('btnEx').addEventListener('click', () => playCardAudio('e'));
-  $('btnSlow').addEventListener('click', toggleSlow);
+  $('btnSpeed').addEventListener('click', cycleSpeed);
   $('btnAuto').addEventListener('click', toggleAuto);
   $('btnPrev').addEventListener('click', () => goTo(state.idx - 1, { auto: state.auto }));
   $('btnNext').addEventListener('click', () => goTo(state.idx + 1, { auto: state.auto }));
@@ -1146,7 +1178,7 @@ async function init() {
   els.favBtn = $('favBtn');
   els.btnWord = $('btnWord');
   els.btnEx = $('btnEx');
-  els.btnSlow = $('btnSlow');
+  els.btnSpeed = $('btnSpeed');
   els.btnAuto = $('btnAuto');
   els.btnPrev = $('btnPrev');
   els.btnNext = $('btnNext');
@@ -1169,7 +1201,7 @@ async function init() {
   if (store.last && seasonMetaById[store.last.volId] && seasonMetaById[store.last.volId].status !== 'coming') {
     state.volId = store.last.volId;
   }
-  state.slow = !!store.slow;
+  state.speed = normSpeed(store.speed);
 
   renderHome();
   renderSeries();
@@ -1185,6 +1217,7 @@ window.__ESS = {
   get state() { return state; },
   get store() { return store; },
   get catalog() { return catalog; },
+  SPEEDS, cycleSpeed,
   isUnlocked, openStudy, openLifetime, toggleLifetime, goTo, toggleDone, toggleFav, startQuiz, answerQuiz,
   renderHome, renderSeries, quizSetupState,
 };

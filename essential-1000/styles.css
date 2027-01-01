@@ -295,6 +295,8 @@ body[data-screen="study"] .study-head { padding-top: calc(10px + env(safe-area-i
 .audio-btn.playing { background: #3E2A1E; color: #fff; border-color: #3E2A1E; }
 .audio-btn.toggle.active { background: #FFE7D3; border-color: #FF8A5B; color: #C2542B; }
 .audio-btn:disabled { opacity: 0.42; }
+.audio-btn.speed-btn { border-radius: 999px; font-size: 14.5px; letter-spacing: 0.2px; }
+.audio-btn.speed-btn.active { box-shadow: 0 4px 12px rgba(255, 138, 91, 0.22); }
 
 .study-controls { display: flex; align-items: center; gap: 10px; padding: 10px 22px 14px; }
 .nav-btn {
