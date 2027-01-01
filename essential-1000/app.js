@@ -1,7 +1,7 @@
 /* ════════════════════════════════════════════════════════════════
-   Essential 1,000 — K-단어 스티커 카드 PWA v1.1.2 (app.js)
-   - 바닐라 JS, 빌드 스텝 없음
-   - 상태: localStorage 'ess1k:v1' (진도·즐겨찾기·평생권 데모·마지막 카드·재생 속도)
+   Essential 1,000 — K-Word Sticker Cards PWA v1.1.3 (app.js)
+   - Vanilla JS, no build step · i18n EN (default) / JA / ES
+   - State: localStorage 'ess1k:v1' (progress · favorites · pass demo · last card · speed)
    ════════════════════════════════════════════════════════════════ */
 'use strict';
 
@@ -21,6 +21,606 @@ function normSpeed(v) {
 function fmtSpeed(v) { return normSpeed(v).toFixed(1) + '×'; }
 
 const els = {};
+
+/* ───────────── i18n (EN default · JA · ES) ───────────── */
+const LANG_KEY = 'ess1k:lang';
+const I18N = {
+ "en": {
+  "doc.title": "Essential 1,000 — K-Word Sticker Cards",
+  "meta.desc": "100 words × 10 seasons — learn 1,000 everyday Korean words with cute sticker cards and SunHi audio.",
+  "brand.alt": "Essential 1,000 app icon",
+  "brand.sub": "K-Word Sticker Cards",
+  "lang.aria": "Choose language",
+  "cta.lifetime": "✨ Lifetime Pass",
+  "home.aria": "Home",
+  "seriesTab.aria": "Choose series",
+  "home.seasons": "10 Seasons · 1,000 Words",
+  "home.seasonsNote": "All 10 volumes · 100% real photos",
+  "banner.title": "Unlock All 10,000 Words · Lifetime Pass",
+  "banner.sub": "Essential 1,000 FREE · +$5 per 1,000 words · All 10 packs $29.99 (reg. $50)",
+  "home.footnote": "All 1,000 Essential words & 2,000 audio files FREE · No checkout yet (preview build)",
+  "study.aria": "Flashcard study",
+  "study.back": "Back to Home",
+  "study.list": "List",
+  "study.fav": "Favorite",
+  "study.doneSticker": "✓ Learned",
+  "lock.title": "This word is in the Lifetime Pass",
+  "lock.subDefault": "Free preview: words 1–10",
+  "lock.open": "Unlock with Lifetime Pass ✨",
+  "lock.subDynamic": "Free preview up to #{free} · Vol.{vol} word {n}",
+  "study.lockedNote": "🔒 Open the Lifetime Pass to see this word's audio and example.",
+  "study.word": "🔊 Word",
+  "study.example": "💬 Example",
+  "study.speedAria": "Playback speed 1.0× · tap for next speed",
+  "study.prev": "Previous card",
+  "study.next": "Next card",
+  "study.done": "Learned ✓",
+  "study.doneDone": "Learned ✓ Done",
+  "study.doneLocked": "🔒 Lifetime Pass",
+  "auto.off": "▶ Auto Play",
+  "auto.on": "⏹ Stop Auto",
+  "speed.label": "⚡ Speed {rate}",
+  "speed.aria": "Playback speed {rate} · tap for next speed",
+  "quiz.aria": "Mini quiz",
+  "quiz.title": "Mini Quiz 🧩",
+  "quiz.desc": "10 questions per round to check the words you learned today — with scores and mistake review!",
+  "quiz.type.meaning": "Meaning Match",
+  "quiz.type.meaningSub": "See a Korean word and pick its English meaning from 4 choices",
+  "quiz.type.listening": "Listening Match",
+  "quiz.type.listeningSub": "Listen to SunHi and pick the matching Korean word",
+  "quiz.seasonLabel": "Season to study",
+  "quiz.start": "Start Quiz",
+  "quiz.quit": "Quit quiz",
+  "quiz.next": "Next →",
+  "quiz.result": "See Results →",
+  "quiz.tooFew": "Not enough words to build a quiz",
+  "quiz.range.all": "Vol.{vol} · all {pool} words",
+  "quiz.range.free": "Vol.{vol} free preview 1–{free} · {pool} words",
+  "quiz.last": "Last score · {type} · {score}/{total} ({date})",
+  "quiz.noLast": "No quiz record yet — try your first round!",
+  "quiz.loadFail": "Couldn't load the quiz data",
+  "quiz.label.meaning": "Pick the English meaning",
+  "quiz.label.listening": "Listen and choose the right word · Tap 🔊 to replay",
+  "quiz.replayAria": "Replay pronunciation",
+  "quiz.fb.correct": "Correct! 🎉",
+  "quiz.fb.wrong": "Not quite!",
+  "quiz.fb.answer": "The answer is {answer}",
+  "quiz.msg.perfect": "Perfect! You're a natural",
+  "quiz.msg.great": "Great job! Keep that feel",
+  "quiz.msg.good": "Good — just a little more!",
+  "quiz.msg.try": "No worries — try again!",
+  "quiz.result.sub": "{type} · Vol.{vol} {short} · Accuracy {pct}%",
+  "quiz.review.title": "Review mistakes ({n})",
+  "quiz.review.none": "No mistakes! ✨",
+  "quiz.again": "Try Again",
+  "quiz.studyWrong": "Study Missed Words",
+  "quiz.goStudy": "Go to Study",
+  "series.aria": "Series & Lifetime Pass",
+  "series.title": "Series & Lifetime Pass ✨",
+  "series.desc": "Essential 1,000, K-POP Fan 1,000, and how the one-time Lifetime Pass works.",
+  "series.offline": "📥 Save All Offline",
+  "series.offlineStatus": "Checking…",
+  "series.privacy": "🔒 Privacy Policy",
+  "series.view": "View ›",
+  "series.version": "📦 Version",
+  "series.footnote": "This is a preview build (PWA). No real checkout, billing, or Play Store submission yet.",
+  "series.ess.sub": "1,000 everyday Korean words · 10 seasons",
+  "series.ess.v1": "Vol.1 words",
+  "series.ess.v2": "Vol.2 words",
+  "series.ess.learned": "Words learned",
+  "series.kpop.sub": "1,000 Korean words for K-POP fans · 10 seasons",
+  "series.kpop.desc": "A line for your bias, a line at the concert! 1,000 words learned with fan love.",
+  "series.lp.title": "Lifetime Pass",
+  "series.lp.sub": "One-time payment · lifetime access · {price} <small>(reg. $50)</small>",
+  "series.lp.li1": "All <b>1,000 Essential words</b> · 10 seasons",
+  "series.lp.li2": "SunHi word & example <b>2,000 tracks</b>",
+  "series.lp.li3": "Per-season <b>PDF + MP3 full bundle</b>",
+  "series.lp.li4": "<b>K-POP Fan 1,000</b> all seasons included",
+  "series.lp.li5": "Lifetime updates · offline saving",
+  "series.lp.btnOn": "Trying Lifetime Pass ✓ · See details",
+  "series.lp.btnOff": "See Lifetime Pass details",
+  "tabbar.aria": "Main menu",
+  "tab.home": "Home",
+  "tab.cards": "Cards",
+  "tab.quiz": "Quiz",
+  "tab.series": "Series",
+  "lifetime.title": "Lifetime Pass",
+  "lifetime.subOff": "One-time payment · lifetime access",
+  "lifetime.subOn": "Pass preview ON · Essential 1,000 is 100% free",
+  "lifetime.priceNote": "One-time payment · lifetime access<br><small>Regular $50 · Preview build — no checkout yet</small>",
+  "lifetime.freeHead": "Essential 1,000 FREE",
+  "lifetime.free1": "<b>All 1,000 words</b> · 10 seasons",
+  "lifetime.free2": "SunHi word & example <b>2,000 audio</b>",
+  "lifetime.free3": "Mini quiz · audio playback",
+  "lifetime.free4": "Favorites · Learned saved",
+  "lifetime.passHead": "Lifetime Pass ✨",
+  "lifetime.pass1": "<b>All 10,000 words</b> · 10 packs",
+  "lifetime.pass2": "<b>K-POP Fan 1,000</b> & more series",
+  "lifetime.pass3": "SunHi word & example audio",
+  "lifetime.pass4": "Per-pack <b>PDF + MP3 bundles</b>",
+  "lifetime.pass5": "Lifetime updates · offline",
+  "lifetime.toggleOff": "Preview Lifetime Pass (demo · no payment)",
+  "lifetime.toggleOn": "Trying Lifetime Pass ✓ · Turn off preview",
+  "lifetime.fineprint": "This is a preview build — no real payment or billing happens. Essential 1,000 is free to study in full.",
+  "sheet.close": "Close",
+  "coming.noteTentative": "Working title · season in preparation",
+  "coming.note": "Season in preparation",
+  "coming.pass": "See Lifetime Pass ✨",
+  "coming.fineprint": "New seasons roll out one by one after Vol.2 (66–100).",
+  "coming.suffix": "{desc} — {total} words are on the way.",
+  "coming.descOnly": "{total} words are on the way.",
+  "notify.off": "🔔 Notify Me",
+  "notify.on": "🔔 Interest Saved",
+  "list.title": "Word List",
+  "list.sub": "Tap a word to jump to that card",
+  "list.upcoming": "Upcoming words ({n}) — Vol.2 66–100",
+  "list.coming": " · Coming Soon",
+  "pill.on": "💎 Lifetime Pass ✓",
+  "pill.off": "✨ Lifetime Pass",
+  "toast.lifeOn": "Lifetime Pass preview ON (demo · no payment)",
+  "toast.lifeOff": "Lifetime Pass preview OFF",
+  "toast.notifyOn": "Interest saved (demo · notifications launch later)",
+  "toast.notifyOff": "Interest removed",
+  "toast.loadFail": "Couldn't load the word data",
+  "toast.freeDone": "Free preview complete ({free} words)! 🎉 Lifetime Pass unlocks from #{next}",
+  "toast.lastCard": "You've reached the last card of this season! 🎉",
+  "offline.unsupported": "Not supported",
+  "offline.savedAll": "Saved ✓ {cached}/{total}",
+  "offline.saved": "Saved {cached}/{total}",
+  "offline.notSavedFiles": "Not saved · {total} files",
+  "offline.savedCount": "Saved {cached}",
+  "offline.notSaved": "Not saved",
+  "offline.checkFail": "Check failed",
+  "offline.unsupportedToast": "This browser doesn't support offline saving",
+  "offline.retryToast": "Please try again in a moment",
+  "offline.saving": "Saving…",
+  "offline.startedToast": "Offline saving started 📥",
+  "offline.failToast": "Couldn't start offline saving",
+  "offline.progress": "Saving… {pct}% ({done}/{total})",
+  "offline.doneToast": "Offline save complete! {total} files 📥",
+  "hero.kicker": "One word a day 🍰",
+  "hero.learned": "{done} / {avail} learned · Next: #{next}",
+  "hero.continue": "Continue →",
+  "hero.start": "Start Learning →",
+  "hero.freeDone": "Free preview complete ({free} words)! · Lifetime Pass unlocks from #{next}",
+  "hero.unlockPass": "Unlock with Lifetime Pass ✨",
+  "hero.allDone": "{avail} / {avail} complete! Let's review",
+  "hero.review": "Review from the Start →",
+  "card.free": "FREE",
+  "card.coming": "Coming Soon",
+  "card.metaComing": "Opening soon",
+  "kpop.sub": "A line for your bias, a line at the concert!<br>Learn 1,000 Korean words with fan love · 10 seasons",
+  "kpop.heading": "10 Seasons Coming Soon",
+  "kpop.headingNote": "Skeleton preview",
+  "kpop.footnote": "The K-POP Fan 1,000 season lineup is a working plan and may change before release.",
+  "kdesc.kvol1": "Fandom greetings & names",
+  "kdesc.kvol2": "Concerts & live shows",
+  "kdesc.kvol3": "Bias & idol words",
+  "kdesc.kvol4": "Fan chants & cheering",
+  "kdesc.kvol5": "Merch & goods",
+  "kdesc.kvol6": "Variety shows & content",
+  "kdesc.kvol7": "SNS & comments",
+  "kdesc.kvol8": "Debuts & comebacks",
+  "kdesc.kvol9": "Music shows & charts",
+  "kdesc.kvol10": "Fan meetings & travel"
+ },
+ "ja": {
+  "doc.title": "Essential 1,000 — K-ワード ステッカーカード",
+  "meta.desc": "100単語×10シーズン。毎日使う韓国語1,000単語を、かわいいステッカーカードとSunHiの音声で学ぶアプリ。",
+  "brand.alt": "Essential 1,000 アプリアイコン",
+  "brand.sub": "K-ワード ステッカーカード",
+  "lang.aria": "言語を選ぶ",
+  "cta.lifetime": "✨ 生涯版",
+  "home.aria": "ホーム",
+  "seriesTab.aria": "シリーズを選ぶ",
+  "home.seasons": "10シーズン · 1,000単語",
+  "home.seasonsNote": "全10巻・実写100%収録",
+  "banner.title": "10,000単語すべて解放 · 生涯版",
+  "banner.sub": "Essential 1,000 無料 · 1,000単語ごとに +$5 · 全10パック $29.99（通常 $50）",
+  "home.footnote": "Essential 1,000の全1,000単語・音声2,000本が無料 · 決済はまだありません（プレビュー版）",
+  "study.aria": "フラッシュカード学習",
+  "study.back": "ホームへ",
+  "study.list": "リスト",
+  "study.fav": "お気に入り",
+  "study.doneSticker": "✓ 覚えた",
+  "lock.title": "この単語は生涯版に含まれます",
+  "lock.subDefault": "無料お試しは1〜10番まで",
+  "lock.open": "生涯版で開く ✨",
+  "lock.subDynamic": "無料お試しは{free}番まで · Vol.{vol} {n}番の単語",
+  "study.lockedNote": "🔒 生涯版を開くと、この単語の発音と例文が見られます。",
+  "study.word": "🔊 単語",
+  "study.example": "💬 例文",
+  "study.speedAria": "再生速度 1.0× · タップで次の速度へ",
+  "study.prev": "前のカード",
+  "study.next": "次のカード",
+  "study.done": "覚えた ✓",
+  "study.doneDone": "覚えた ✓ 完了",
+  "study.doneLocked": "🔒 生涯版の単語",
+  "auto.off": "▶ 自動連続再生",
+  "auto.on": "⏹ 自動再生停止",
+  "speed.label": "⚡ 速度 {rate}",
+  "speed.aria": "再生速度 {rate} · タップで次の速度へ",
+  "quiz.aria": "ミニクイズ",
+  "quiz.title": "ミニクイズ 🧩",
+  "quiz.desc": "1ラウンド10問で今日覚えた単語をチェック。得点と間違いの復習もできます！",
+  "quiz.type.meaning": "意味当て",
+  "quiz.type.meaningSub": "韓国語の単語を見て、英語の意味を4つから選ぶ",
+  "quiz.type.listening": "音声を聞いて当てる",
+  "quiz.type.listeningSub": "SunHiの発音を聞いて、合う韓国語の単語を選ぶ",
+  "quiz.seasonLabel": "学習するシーズン",
+  "quiz.start": "クイズを始める",
+  "quiz.quit": "クイズをやめる",
+  "quiz.next": "次の問題 →",
+  "quiz.result": "結果を見る →",
+  "quiz.tooFew": "出題できる単語が足りません",
+  "quiz.range.all": "Vol.{vol} · 全{pool}語から出題",
+  "quiz.range.free": "Vol.{vol} 無料お試し 1〜{free} · {pool}語から出題",
+  "quiz.last": "前回 · {type} · {score}/{total}点 ({date})",
+  "quiz.noLast": "まだクイズ記録がありません — 最初のラウンドに挑戦してみよう！",
+  "quiz.loadFail": "クイズデータを読み込めませんでした",
+  "quiz.label.meaning": "英語の意味を選んでください",
+  "quiz.label.listening": "音声を聞いて正しい単語を選んでください · 🔊 タップで再生",
+  "quiz.replayAria": "発音を聞き直す",
+  "quiz.fb.correct": "正解！🎉",
+  "quiz.fb.wrong": "おしい！",
+  "quiz.fb.answer": "正解は {answer} です",
+  "quiz.msg.perfect": "完璧！天才みたい",
+  "quiz.msg.great": "よくできました！この調子で",
+  "quiz.msg.good": "いい調子、あと少し！",
+  "quiz.msg.try": "大丈夫、もう一度挑戦！",
+  "quiz.result.sub": "{type} · Vol.{vol} {short} · 正答率 {pct}%",
+  "quiz.review.title": "間違い復習（{n}）",
+  "quiz.review.none": "間違いなし！✨",
+  "quiz.again": "もう一度",
+  "quiz.studyWrong": "間違えた単語を勉強",
+  "quiz.goStudy": "勉強へ進む",
+  "series.aria": "シリーズと生涯版",
+  "series.title": "シリーズ & 生涯版 ✨",
+  "series.desc": "Essential 1,000とK-POP Fan 1,000、そして1回払いの生涯版のご案内です。",
+  "series.offline": "📥 オフラインに全部保存",
+  "series.offlineStatus": "確認中…",
+  "series.privacy": "🔒 プライバシーポリシー",
+  "series.view": "見る ›",
+  "series.version": "📦 バージョン",
+  "series.footnote": "このアプリはリリース準備用のプレビュー版（PWA）です。実際の決済・課金・Playストア提出はまだ含まれていません。",
+  "series.ess.sub": "毎日使う韓国語1,000単語 · 10シーズン",
+  "series.ess.v1": "Vol.1 収録",
+  "series.ess.v2": "Vol.2 収録",
+  "series.ess.learned": "覚えた単語",
+  "series.kpop.sub": "K-POPファンのための韓国語1,000単語 · 10シーズン",
+  "series.kpop.desc": "推しにひとこと、コンサートでひとこと！ファンの気持ちで学ぶ1,000単語。",
+  "series.lp.title": "生涯版",
+  "series.lp.sub": "1回払い · ずっと使える · {price} <small>（通常 $50）</small>",
+  "series.lp.li1": "Vol.1〜10 <b>全1,000単語</b> · 10シーズン",
+  "series.lp.li2": "ネイティブSunHiの単語・例文 <b>2,000トラック</b>",
+  "series.lp.li3": "シーズン別 <b>PDF + MP3 フルバンドル</b>",
+  "series.lp.li4": "<b>K-POP Fan 1,000</b> 全シーズン込み",
+  "series.lp.li5": "生涯アップデート · オフライン保存",
+  "series.lp.btnOn": "生涯版お試し中 ✓ · 詳細を見る",
+  "series.lp.btnOff": "生涯版の詳細を見る",
+  "tabbar.aria": "メインメニュー",
+  "tab.home": "ホーム",
+  "tab.cards": "カード",
+  "tab.quiz": "クイズ",
+  "tab.series": "シリーズ",
+  "lifetime.title": "生涯版",
+  "lifetime.subOff": "1回払い · ずっと使える",
+  "lifetime.subOn": "お試し中 · Essential 1,000は全部無料",
+  "lifetime.priceNote": "1回払い · ずっと使える<br><small>通常 $50 · プレビュー版 — 決済はまだありません</small>",
+  "lifetime.freeHead": "Essential 1,000 無料",
+  "lifetime.free1": "<b>全1,000単語</b> · 10シーズン",
+  "lifetime.free2": "SunHiの単語・例文 <b>音声2,000本</b>",
+  "lifetime.free3": "ミニクイズ · 発音再生",
+  "lifetime.free4": "お気に入り・覚えた保存",
+  "lifetime.passHead": "生涯版 ✨",
+  "lifetime.pass1": "<b>全10,000単語</b> · 10パック",
+  "lifetime.pass2": "<b>K-POP Fan 1,000</b> ほかシリーズ",
+  "lifetime.pass3": "SunHiの単語・例文音声",
+  "lifetime.pass4": "パック別 <b>PDF + MP3 バンドル</b>",
+  "lifetime.pass5": "生涯アップデート · オフライン",
+  "lifetime.toggleOff": "生涯版を試す（デモ · 決済なし）",
+  "lifetime.toggleOn": "生涯版お試し中 ✓ · お試しをやめる",
+  "lifetime.fineprint": "今はプレビュー版です。実際の決済・課金は行われず、Essential 1,000は全単語無料で勉強できます。",
+  "sheet.close": "閉じる",
+  "coming.noteTentative": "企画案（仮）· 準備中のシーズンです",
+  "coming.note": "準備中のシーズンです",
+  "coming.pass": "生涯版を見る ✨",
+  "coming.fineprint": "新しいシーズンはVol.2（66〜100）のあとに順次公開されます。",
+  "coming.suffix": "{desc} — {total}語を順次準備中です。",
+  "coming.descOnly": "{total}語を準備中です。",
+  "notify.off": "🔔 リリース通知を受け取る",
+  "notify.on": "🔔 興味あり 登録済み",
+  "list.title": "単語リスト",
+  "list.sub": "タップするとそのカードへ移動します",
+  "list.upcoming": "準備中の単語（{n}）— Vol.2 66〜100",
+  "list.coming": " · 準備中",
+  "pill.on": "💎 生涯版 ✓",
+  "pill.off": "✨ 生涯版",
+  "toast.lifeOn": "生涯版お試しON（デモ · 決済なし）",
+  "toast.lifeOff": "生涯版お試しOFF",
+  "toast.notifyOn": "興味ありを保存しました（デモ · 通知はリリース後）",
+  "toast.notifyOff": "興味ありを取り消しました",
+  "toast.loadFail": "単語データを読み込めませんでした",
+  "toast.freeDone": "無料お試し{free}語を完了！🎉 生涯版で{next}番から開きます",
+  "toast.lastCard": "このシーズンの最後のカードまで聞きました！🎉",
+  "offline.unsupported": "非対応",
+  "offline.savedAll": "保存済み ✓ {cached}/{total}",
+  "offline.saved": "保存 {cached}/{total}",
+  "offline.notSavedFiles": "未保存 · {total}ファイル",
+  "offline.savedCount": "保存 {cached}",
+  "offline.notSaved": "未保存",
+  "offline.checkFail": "確認失敗",
+  "offline.unsupportedToast": "このブラウザはオフライン保存に対応していません",
+  "offline.retryToast": "少し時間をおいて再度お試しください",
+  "offline.saving": "保存中…",
+  "offline.startedToast": "オフライン保存を開始しました 📥",
+  "offline.failToast": "オフライン保存を開始できませんでした",
+  "offline.progress": "保存中… {pct}% ({done}/{total})",
+  "offline.doneToast": "オフライン保存完了！{total}ファイル 📥",
+  "hero.kicker": "今日も一単語 🍰",
+  "hero.learned": "{done} / {avail} 覚えた · 次は{next}番",
+  "hero.continue": "続きを勉強する →",
+  "hero.start": "勉強をはじめる →",
+  "hero.freeDone": "無料お試し{free}語を完了！· 生涯版で{next}番から",
+  "hero.unlockPass": "生涯版で開く ✨",
+  "hero.allDone": "{avail} / {avail} 完了！復習しよう",
+  "hero.review": "最初から復習する →",
+  "card.free": "無料",
+  "card.coming": "準備中",
+  "card.metaComing": "公開予定",
+  "kpop.sub": "推しにひとこと、コンサートでひとこと！<br>ファンの気持ちで学ぶ韓国語1,000単語 · 10シーズン",
+  "kpop.heading": "準備中の10シーズン",
+  "kpop.headingNote": "スケルトンプレビュー",
+  "kpop.footnote": "K-POP Fan 1,000のシーズン構成は企画案（仮）で、リリース前に変わる場合があります。",
+  "kdesc.kvol1": "ファンダムのあいさつ・呼び方",
+  "kdesc.kvol2": "コンサート・ライブ",
+  "kdesc.kvol3": "推し・アイドル",
+  "kdesc.kvol4": "ファンチャント・応援",
+  "kdesc.kvol5": "グッズ・物販",
+  "kdesc.kvol6": "バラエティ・コンテンツ",
+  "kdesc.kvol7": "SNS・コメント",
+  "kdesc.kvol8": "デビュー・カムバック",
+  "kdesc.kvol9": "音楽番組・チャート",
+  "kdesc.kvol10": "ファンミーティング・旅行"
+ },
+ "es": {
+  "doc.title": "Essential 1,000 — Tarjetas de palabras K",
+  "meta.desc": "100 palabras × 10 temporadas: aprende 1.000 palabras de coreano de cada día con tarjetas adhesivas y audio de SunHi.",
+  "brand.alt": "Icono de la app Essential 1,000",
+  "brand.sub": "Tarjetas de palabras K",
+  "lang.aria": "Elegir idioma",
+  "cta.lifetime": "✨ Pase de por vida",
+  "home.aria": "Inicio",
+  "seriesTab.aria": "Elegir serie",
+  "home.seasons": "10 temporadas · 1.000 palabras",
+  "home.seasonsNote": "10 volúmenes · 100 % fotos reales",
+  "banner.title": "Desbloquea las 10.000 palabras · Pase de por vida",
+  "banner.sub": "Essential 1.000 GRATIS · +$5 por cada 1.000 palabras · Los 10 paquetes $29.99 (antes $50)",
+  "home.footnote": "Las 1.000 palabras Essential y 2.000 audios GRATIS · Aún sin pagos (versión de vista previa)",
+  "study.aria": "Estudio con tarjetas",
+  "study.back": "Volver al inicio",
+  "study.list": "Lista",
+  "study.fav": "Favorito",
+  "study.doneSticker": "✓ Aprendida",
+  "lock.title": "Esta palabra está en el Pase de por vida",
+  "lock.subDefault": "Vista gratis: palabras 1–10",
+  "lock.open": "Abrir con el Pase de por vida ✨",
+  "lock.subDynamic": "Vista gratis hasta el n.º {free} · palabra {n} del Vol.{vol}",
+  "study.lockedNote": "🔒 Abre el Pase de por vida para ver el audio y el ejemplo de esta palabra.",
+  "study.word": "🔊 Palabra",
+  "study.example": "💬 Ejemplo",
+  "study.speedAria": "Velocidad 1.0× · toca para la siguiente velocidad",
+  "study.prev": "Tarjeta anterior",
+  "study.next": "Tarjeta siguiente",
+  "study.done": "Aprendida ✓",
+  "study.doneDone": "Aprendida ✓ Hecha",
+  "study.doneLocked": "🔒 Pase de por vida",
+  "auto.off": "▶ Reproducción automática",
+  "auto.on": "⏹ Detener auto",
+  "speed.label": "⚡ Velocidad {rate}",
+  "speed.aria": "Velocidad {rate} · toca para la siguiente velocidad",
+  "quiz.aria": "Mini quiz",
+  "quiz.title": "Mini quiz 🧩",
+  "quiz.desc": "10 preguntas por ronda para repasar las palabras de hoy, ¡con puntaje y repaso de errores!",
+  "quiz.type.meaning": "Adivinar el significado",
+  "quiz.type.meaningSub": "Ve una palabra en coreano y elige su significado en inglés entre 4 opciones",
+  "quiz.type.listening": "Escuchar y adivinar",
+  "quiz.type.listeningSub": "Escucha la voz de SunHi y elige la palabra coreana correcta",
+  "quiz.seasonLabel": "Temporada para estudiar",
+  "quiz.start": "Empezar el quiz",
+  "quiz.quit": "Salir del quiz",
+  "quiz.next": "Siguiente →",
+  "quiz.result": "Ver resultados →",
+  "quiz.tooFew": "No hay suficientes palabras para el quiz",
+  "quiz.range.all": "Vol.{vol} · las {pool} palabras",
+  "quiz.range.free": "Vol.{vol} vista gratis 1–{free} · {pool} palabras",
+  "quiz.last": "Último resultado · {type} · {score}/{total} ({date})",
+  "quiz.noLast": "Aún no hay resultados — ¡prueba tu primera ronda!",
+  "quiz.loadFail": "No se pudieron cargar los datos del quiz",
+  "quiz.label.meaning": "Elige el significado en inglés",
+  "quiz.label.listening": "Escucha y elige la palabra correcta · Toca 🔊 para repetir",
+  "quiz.replayAria": "Reproducir pronunciación",
+  "quiz.fb.correct": "¡Correcto! 🎉",
+  "quiz.fb.wrong": "¡Casi!",
+  "quiz.fb.answer": "La respuesta es {answer}",
+  "quiz.msg.perfect": "¡Perfecto! Eres un genio",
+  "quiz.msg.great": "¡Buen trabajo! Sigue así",
+  "quiz.msg.good": "¡Bien, un poco más!",
+  "quiz.msg.try": "Tranquilo, ¡inténtalo otra vez!",
+  "quiz.result.sub": "{type} · Vol.{vol} {short} · Aciertos {pct} %",
+  "quiz.review.title": "Repasar errores ({n})",
+  "quiz.review.none": "¡Sin errores! ✨",
+  "quiz.again": "Intentar de nuevo",
+  "quiz.studyWrong": "Estudiar las palabras falladas",
+  "quiz.goStudy": "Ir a estudiar",
+  "series.aria": "Series y Pase de por vida",
+  "series.title": "Series y Pase de por vida ✨",
+  "series.desc": "Essential 1,000, K-POP Fan 1,000 y cómo funciona el Pase de por vida de un solo pago.",
+  "series.offline": "📥 Guardar todo sin conexión",
+  "series.offlineStatus": "Comprobando…",
+  "series.privacy": "🔒 Política de privacidad",
+  "series.view": "Ver ›",
+  "series.version": "📦 Versión",
+  "series.footnote": "Esta es una versión de vista previa (PWA). Aún no hay pagos reales, cobros ni envío a Play Store.",
+  "series.ess.sub": "1.000 palabras de coreano diario · 10 temporadas",
+  "series.ess.v1": "Palabras Vol.1",
+  "series.ess.v2": "Palabras Vol.2",
+  "series.ess.learned": "Palabras aprendidas",
+  "series.kpop.sub": "1.000 palabras de coreano para fans de K-POP · 10 temporadas",
+  "series.kpop.desc": "Una frase para tu bias, otra en el concierto! ¡1.000 palabras con amor de fan.",
+  "series.lp.title": "Pase de por vida",
+  "series.lp.sub": "Un solo pago · acceso de por vida · {price} <small>(antes $50)</small>",
+  "series.lp.li1": "Vol.1~10 <b>las 1.000 palabras</b> · 10 temporadas",
+  "series.lp.li2": "Palabras y ejemplos de SunHi <b>2.000 pistas</b>",
+  "series.lp.li3": "<b>Paquete PDF + MP3</b> por temporada",
+  "series.lp.li4": "<b>K-POP Fan 1,000</b> todas las temporadas",
+  "series.lp.li5": "Actualizaciones de por vida · sin conexión",
+  "series.lp.btnOn": "Probando el Pase ✓ · Ver detalles",
+  "series.lp.btnOff": "Ver detalles del Pase de por vida",
+  "tabbar.aria": "Menú principal",
+  "tab.home": "Inicio",
+  "tab.cards": "Tarjetas",
+  "tab.quiz": "Quiz",
+  "tab.series": "Series",
+  "lifetime.title": "Pase de por vida",
+  "lifetime.subOff": "Un solo pago · acceso de por vida",
+  "lifetime.subOn": "Prueba activa · Essential 1.000 es 100 % gratis",
+  "lifetime.priceNote": "Un solo pago · acceso de por vida<br><small>Antes $50 · Vista previa — aún sin pagos</small>",
+  "lifetime.freeHead": "Essential 1.000 GRATIS",
+  "lifetime.free1": "<b>Las 1.000 palabras</b> · 10 temporadas",
+  "lifetime.free2": "Palabras y ejemplos de SunHi <b>2.000 audios</b>",
+  "lifetime.free3": "Mini quiz · reproducción de audio",
+  "lifetime.free4": "Favoritos · Aprendidas guardadas",
+  "lifetime.passHead": "Pase de por vida ✨",
+  "lifetime.pass1": "<b>Las 10.000 palabras</b> · 10 paquetes",
+  "lifetime.pass2": "<b>K-POP Fan 1.000</b> y más series",
+  "lifetime.pass3": "Audio de palabras y ejemplos de SunHi",
+  "lifetime.pass4": "<b>Paquetes PDF + MP3</b> por pack",
+  "lifetime.pass5": "Actualizaciones de por vida · sin conexión",
+  "lifetime.toggleOff": "Probar el Pase de por vida (demo · sin pago)",
+  "lifetime.toggleOn": "Probando el Pase ✓ · Desactivar prueba",
+  "lifetime.fineprint": "Es una versión de vista previa: no se realiza ningún pago real. Essential 1.000 se puede estudiar completo gratis.",
+  "sheet.close": "Cerrar",
+  "coming.noteTentative": "Borrador · temporada en preparación",
+  "coming.note": "Temporada en preparación",
+  "coming.pass": "Ver el Pase de por vida ✨",
+  "coming.fineprint": "Las nuevas temporadas salen una a una después del Vol.2 (66–100).",
+  "coming.suffix": "{desc} — {total} palabras en preparación.",
+  "coming.descOnly": "{total} palabras en preparación.",
+  "notify.off": "🔔 Avísame",
+  "notify.on": "🔔 Interés guardado",
+  "list.title": "Lista de palabras",
+  "list.sub": "Toca una palabra para ir a su tarjeta",
+  "list.upcoming": "Palabras próximas ({n}) — Vol.2 66–100",
+  "list.coming": " · Próximamente",
+  "pill.on": "💎 Pase ✓",
+  "pill.off": "✨ Pase de por vida",
+  "toast.lifeOn": "Prueba del Pase de por vida ON (demo · sin pago)",
+  "toast.lifeOff": "Prueba del Pase de por vida OFF",
+  "toast.notifyOn": "Interés guardado (demo · los avisos salen al lanzar)",
+  "toast.notifyOff": "Interés eliminado",
+  "toast.loadFail": "No se pudieron cargar las palabras",
+  "toast.freeDone": "¡Vista gratis completa ({free} palabras)! 🎉 El Pase de por vida abre desde el n.º {next}",
+  "toast.lastCard": "¡Llegaste a la última tarjeta de esta temporada! 🎉",
+  "offline.unsupported": "No compatible",
+  "offline.savedAll": "Guardado ✓ {cached}/{total}",
+  "offline.saved": "Guardado {cached}/{total}",
+  "offline.notSavedFiles": "Sin guardar · {total} archivos",
+  "offline.savedCount": "Guardados {cached}",
+  "offline.notSaved": "Sin guardar",
+  "offline.checkFail": "Error al comprobar",
+  "offline.unsupportedToast": "Este navegador no permite guardar sin conexión",
+  "offline.retryToast": "Inténtalo de nuevo en un momento",
+  "offline.saving": "Guardando…",
+  "offline.startedToast": "Guardado sin conexión iniciado 📥",
+  "offline.failToast": "No se pudo iniciar el guardado sin conexión",
+  "offline.progress": "Guardando… {pct}% ({done}/{total})",
+  "offline.doneToast": "¡Guardado sin conexión completo! {total} archivos 📥",
+  "hero.kicker": "Una palabra al día 🍰",
+  "hero.learned": "{done} / {avail} aprendidas · Siguiente: n.º {next}",
+  "hero.continue": "Seguir estudiando →",
+  "hero.start": "Empezar a estudiar →",
+  "hero.freeDone": "¡Vista gratis completa ({free} palabras)! · El Pase de por vida abre desde el n.º {next}",
+  "hero.unlockPass": "Abrir con el Pase de por vida ✨",
+  "hero.allDone": "¡{avail} / {avail} completadas! Vamos a repasar",
+  "hero.review": "Repasar desde el principio →",
+  "card.free": "GRATIS",
+  "card.coming": "Próximamente",
+  "card.metaComing": "Muy pronto",
+  "kpop.sub": "Una frase para tu bias, otra en el concierto.<br>1.000 palabras de coreano con amor de fan · 10 temporadas",
+  "kpop.heading": "10 temporadas en preparación",
+  "kpop.headingNote": "Vista previa",
+  "kpop.footnote": "La lista de temporadas de K-POP Fan 1.000 es un borrador y puede cambiar antes del lanzamiento.",
+  "kdesc.kvol1": "Saludos y nombres del fandom",
+  "kdesc.kvol2": "Conciertos y directos",
+  "kdesc.kvol3": "Bias e ídolos",
+  "kdesc.kvol4": "Cánticos y ánimos",
+  "kdesc.kvol5": "Merch y productos",
+  "kdesc.kvol6": "Variedades y contenido",
+  "kdesc.kvol7": "RRSS y comentarios",
+  "kdesc.kvol8": "Debuts y comebacks",
+  "kdesc.kvol9": "Programas musicales y listas",
+  "kdesc.kvol10": "Fan meetings y viajes"
+ }
+};
+
+function readStoredLang() {
+  try {
+    const v = localStorage.getItem(LANG_KEY);
+    if (v && I18N[v]) return v;
+  } catch (e) { /* ignore */ }
+  return 'en';
+}
+let lang = readStoredLang();
+function t(key, vars) {
+  const d = I18N[lang] || I18N.en;
+  let s = Object.prototype.hasOwnProperty.call(d, key) ? d[key]
+    : (Object.prototype.hasOwnProperty.call(I18N.en, key) ? I18N.en[key] : key);
+  if (vars) {
+    s = s.replace(/\{(\w+)\}/g, (m, k) => (Object.prototype.hasOwnProperty.call(vars, k) ? String(vars[k]) : m));
+  }
+  return s;
+}
+function kdesc(id, fallback) {
+  const key = 'kdesc.' + id;
+  const d = I18N[lang] || I18N.en;
+  if (Object.prototype.hasOwnProperty.call(d, key)) return d[key];
+  if (Object.prototype.hasOwnProperty.call(I18N.en, key)) return I18N.en[key];
+  return fallback || '';
+}
+function applyLang(next) {
+  lang = I18N[next] ? next : 'en';
+  try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* ignore */ }
+  document.documentElement.lang = lang;
+  document.title = t('doc.title');
+  const md = document.querySelector('meta[name="description"]');
+  if (md) md.setAttribute('content', t('meta.desc'));
+  document.querySelectorAll('[data-i18n]').forEach((el) => { el.innerHTML = t(el.getAttribute('data-i18n')); });
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+  document.querySelectorAll('[data-i18n-alt]').forEach((el) => { el.setAttribute('alt', t(el.getAttribute('data-i18n-alt'))); });
+  document.querySelectorAll('.lang-btn').forEach((b) => {
+    const on = b.dataset.lang === lang;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  if (catalog) {
+    renderHome();
+    renderSeries();
+    updateLifetimeUI();
+    renderComingNotify();
+    if (state.coming) renderComing();
+    if (state.screen === 'quiz' && state.quiz) {
+      if (state.quiz.phase === 'result') showQuizResult();
+      else if (!state.quiz.answered) renderQuizPlay();
+    } else {
+      renderQuizSetup();
+    }
+    if (state.screen === 'study' && state.season) renderStudy();
+    if (state.sheet === 'list' && state.season) openList();
+  }
+  updateAudioButtons();
+}
+
 
 /* ───────────── 저장소 ───────────── */
 function defaultStore() {
@@ -202,24 +802,24 @@ function renderHero() {
 
   let sub, cta, mode = 'study';
   if (nextN != null) {
-    sub = `${done} / ${avail} 외웠어요 · 다음은 ${nextN}번`;
-    cta = done > 0 ? '이어서 학습하기 →' : '학습 시작하기 →';
+    sub = t('hero.learned', { done, avail, next: nextN });
+    cta = done > 0 ? t('hero.continue') : t('hero.start');
   } else if (!store.lifetime && (m.freeCount || 0) < avail) {
     nextN = m.freeCount;
-    sub = `무료 맛보기 ${m.freeCount}단어 완주! · 평생권으로 ${m.freeCount + 1}번부터`;
-    cta = '평생권으로 열기 ✨';
+    sub = t('hero.freeDone', { free: m.freeCount, next: m.freeCount + 1 });
+    cta = t('hero.unlockPass');
     mode = 'lifetime';
   } else {
     nextN = 1;
-    sub = `${avail} / ${avail} 완주! 복습해요`;
-    cta = '처음부터 복습하기 →';
+    sub = t('hero.allDone', { avail });
+    cta = t('hero.review');
   }
 
   const C = 201.06;
   const off = C * (1 - pct / 100);
   $('heroCard').innerHTML = `
     <div class="hero-left">
-      <div class="hero-kicker">오늘도 한 단어 🍰</div>
+      <div class="hero-kicker">${t('hero.kicker')}</div>
       <div class="hero-title">Vol. ${m.no} · ${esc(m.title)}</div>
       <div class="hero-sub" id="heroSub">${esc(sub)}</div>
       <button class="hero-cta" id="heroContinueBtn" type="button">${esc(cta)}</button>
@@ -242,11 +842,11 @@ function seasonCardHtml(se) {
   const avail = se.available || 0;
   const pct = avail ? Math.round((done / avail) * 100) : 0;
   const coming = se.status === 'coming';
-  const meta = coming ? '곧 공개 예정' : `${done} / ${avail} · ${pct}%`;
+  const meta = coming ? t('card.metaComing') : `${done} / ${avail} · ${pct}%`;
   return `
     <div class="season-top">
       <span class="season-emoji">${se.emoji}</span>
-      <span class="season-badge">${esc(se.badge)}</span>
+      <span class="season-badge">${esc(coming ? t('card.coming') : t('card.free'))}</span>
     </div>
     <div class="season-vol">VOL. ${String(se.no).padStart(2, '0')}</div>
     <div class="season-title">${esc(se.title)}</div>
@@ -282,12 +882,12 @@ function renderKpopHome() {
     <div class="kpop-hero">
       <div class="kpop-badge">COMING SOON</div>
       <div class="kpop-title">🎵 K-POP Fan 1,000</div>
-      <div class="kpop-sub">최애에게 한 마디, 콘서트에서 한 마디!<br>팬심으로 배우는 한국어 1,000단어 · 10시즌</div>
-      <button class="kpop-notify ${store.notify ? 'on' : ''}" id="kpopNotifyBtn" type="button">${store.notify ? '🔔 관심 표시 완료' : '🔔 출시 알림 받기'}</button>
+      <div class="kpop-sub">${t('kpop.sub')}</div>
+      <button class="kpop-notify ${store.notify ? 'on' : ''}" id="kpopNotifyBtn" type="button">${store.notify ? t('notify.on') : t('notify.off')}</button>
     </div>
-    <div class="section-head"><h2>준비 중인 10시즌</h2><span class="section-note">스켈레톤 미리보기</span></div>
+    <div class="section-head"><h2>${t('kpop.heading')}</h2><span class="section-note">${t('kpop.headingNote')}</span></div>
     <div class="season-grid" id="kpopGrid"></div>
-    <p class="footnote">K-POP Fan 1,000 시즌 구성은 기획안(가제)이며, 출시 전에 바뀔 수 있어요.</p>`;
+    <p class="footnote">${t('kpop.footnote')}</p>`;
   const grid = box.querySelector('#kpopGrid');
   for (const se of s.seasons) {
     const b = document.createElement('button');
@@ -297,10 +897,10 @@ function renderKpopHome() {
     b.style.setProperty('--soft', se.soft);
     b.style.setProperty('--ink-c', se.ink);
     b.innerHTML = `
-      <div class="season-top"><span class="season-emoji">${se.emoji}</span><span class="season-badge">준비 중</span></div>
+      <div class="season-top"><span class="season-emoji">${se.emoji}</span><span class="season-badge">${esc(t('card.coming'))}</span></div>
       <div class="season-vol">VOL. ${String(se.no).padStart(2, '0')}</div>
       <div class="season-title">${esc(se.title)}</div>
-      <div class="season-meta">${esc(se.desc)}</div>`;
+      <div class="season-meta">${esc(kdesc(se.id, se.desc))}</div>`;
     b.addEventListener('click', () => openComing(se));
     grid.appendChild(b);
   }
@@ -323,7 +923,7 @@ async function openStudy(volId, n, opts) {
   try {
     await ensureSeason(volId);
   } catch (e) {
-    toast('단어 데이터를 불러오지 못했어요');
+    toast(t('toast.loadFail'));
     return;
   }
   state.volId = volId;
@@ -391,7 +991,7 @@ function renderStudy() {
     img.alt = '';
   }
 
-  $('lockSub').textContent = `무료 맛보기는 ${meta.freeCount}번까지 · Vol.${meta.no} ${c.n}번 단어`;
+  $('lockSub').textContent = t('lock.subDynamic', { free: meta.freeCount, vol: meta.no, n: c.n });
   const wp = $('wordPanel');
   wp.classList.toggle('is-locked', !unlocked);
   $('lockedNote').hidden = unlocked;
@@ -410,7 +1010,7 @@ function renderStudy() {
   const doneBtn = $('btnDone');
   doneBtn.disabled = !unlocked;
   doneBtn.classList.toggle('is-done', isDone);
-  doneBtn.textContent = !unlocked ? '🔒 평생권 단어' : (isDone ? '외웠어요 완료 ✓' : '외웠어요 ✓');
+  doneBtn.textContent = !unlocked ? t('study.doneLocked') : (isDone ? t('study.doneDone') : t('study.done'));
 
   $('btnWord').disabled = !unlocked;
   $('btnEx').disabled = !unlocked;
@@ -451,8 +1051,8 @@ function toggleDone() {
   renderStudy();
   renderHero();
   renderSeasonGrid();
-  if (p.done[c.n] && !store.lifetime && state.volId === 'vol1' && c.n === meta.freeCount) {
-    toast(`무료 맛보기 ${meta.freeCount}단어 완주! 🎉 평생권으로 ${meta.freeCount + 1}번부터 열려요`);
+  if (p.done[c.n] && !store.lifetime && (meta.freeCount || 0) < (meta.available || 0) && state.volId === 'vol1' && c.n === meta.freeCount) {
+    toast(t('toast.freeDone', { free: meta.freeCount, next: meta.freeCount + 1 }));
   }
 }
 
@@ -479,11 +1079,11 @@ function updateAudioButtons() {
   const sp = $('btnSpeed');
   const rate = normSpeed(state.speed);
   sp.classList.toggle('active', rate !== DEFAULT_SPEED);
-  sp.textContent = `⚡ 속도 ${fmtSpeed(rate)}`;
-  sp.setAttribute('aria-label', `재생 속도 ${fmtSpeed(rate)} · 누르면 다음 속도로`);
+  sp.textContent = t('speed.label', { rate: fmtSpeed(rate) });
+  sp.setAttribute('aria-label', t('speed.aria', { rate: fmtSpeed(rate) }));
   const auto = $('btnAuto');
   auto.classList.toggle('active', !!state.auto);
-  auto.textContent = state.auto ? '⏹ 자동재생 정지' : '▶ 자동 연속재생';
+  auto.textContent = state.auto ? t('auto.on') : t('auto.off');
 }
 function setPlayerSpeed(player) {
   if (!player) return;
@@ -565,7 +1165,7 @@ function bindAudioEvents() {
         } else {
           state.auto = false;
           updateAudioButtons();
-          toast('이 시즌의 마지막 카드까지 들었어요! 🎉');
+          toast(t('toast.lastCard'));
         }
       }, 800);
     }
@@ -645,14 +1245,14 @@ function openList() {
   if (state.season.upcoming && state.season.upcoming.length) {
     const label = document.createElement('div');
     label.className = 'list-head-label';
-    label.textContent = `준비 중인 단어 (${state.season.upcoming.length}) — Vol.2 66~100`;
+    label.textContent = t('list.upcoming', { n: state.season.upcoming.length });
     body.appendChild(label);
     for (const u of state.season.upcoming) {
       const row = document.createElement('div');
       row.className = 'list-row upcoming';
       row.innerHTML = `
         <span class="list-num">${String(u.n).padStart(2, '0')}</span>
-        <span class="list-txt"><b>${esc(u.ko)}</b><em>${esc(u.en)} · 준비 중</em></span>
+        <span class="list-txt"><b>${esc(u.ko)}</b><em>${esc(u.en)}${esc(t('list.coming'))}</em></span>
         <span class="list-marks">🔒</span>`;
       body.appendChild(row);
     }
@@ -684,11 +1284,11 @@ function openLifetime() {
 function updateLifetimeUI() {
   const on = !!store.lifetime;
   const tb = $('toggleLifetimeBtn');
-  tb.textContent = on ? '평생권 체험 중 ✓ · 무료 맛보기로 되돌리기' : '평생권 체험하기 (데모 · 결제 없음)';
+  tb.textContent = on ? t('lifetime.toggleOn') : t('lifetime.toggleOff');
   tb.classList.toggle('is-on', on);
-  $('lifetimeSub').textContent = on ? '체험 중 · 전체 1,000단어가 열려 있어요' : '1회 결제 · 평생 이용';
+  $('lifetimeSub').textContent = on ? t('lifetime.subOn') : t('lifetime.subOff');
   const pp = $('openLifetimeBtn');
-  pp.textContent = on ? '💎 평생권 ✓' : '✨ 평생권';
+  pp.textContent = on ? t('pill.on') : t('pill.off');
   pp.classList.toggle('is-lifetime', on);
 }
 function toggleLifetime() {
@@ -700,23 +1300,30 @@ function toggleLifetime() {
   renderSeries();
   if (state.screen === 'study') { stopAudio(); renderStudy(); }
   if (state.screen === 'quiz' && !state.quiz) renderQuizSetup();
-  toast(store.lifetime ? '평생권 체험 ON — 전체 단어가 열렸어요 (데모)' : '무료 맛보기 모드로 돌아왔어요');
+  toast(store.lifetime ? t('toast.lifeOn') : t('toast.lifeOff'));
 }
 
-function openComing(se) {
-  state.coming = se;
+function renderComing() {
+  const se = state.coming;
+  if (!se) return;
   $('comingEmoji').textContent = se.emoji;
   const prefix = se.id.indexOf('kvol') === 0 ? 'K-POP Fan · ' : `Vol. ${se.no} · `;
   $('comingTitle').textContent = prefix + se.title;
-  $('comingDesc').textContent = se.desc ? `${se.desc} — ${se.total || 100}단어가 차곡차곡 준비되고 있어요.` : `${se.total || 100}단어가 준비되고 있어요.`;
-  $('comingNote').textContent = se.tentative ? '가제 기획안 · 준비 중인 시즌이에요' : '준비 중인 시즌이에요';
+  const total = se.total || 100;
+  const desc = kdesc(se.id, se.desc);
+  $('comingDesc').textContent = desc ? t('coming.suffix', { desc, total }) : t('coming.descOnly', { total });
+  $('comingNote').textContent = se.tentative ? t('coming.noteTentative') : t('coming.note');
   renderComingNotify();
+}
+function openComing(se) {
+  state.coming = se;
+  renderComing();
   openSheet('coming');
 }
 function renderComingNotify() {
   const b = $('comingNotifyBtn');
   if (!b) return;
-  b.textContent = store.notify ? '🔔 관심 표시 완료' : '🔔 출시 알림 받기';
+  b.textContent = store.notify ? t('notify.on') : t('notify.off');
 }
 function toggleNotify() {
   store.notify = !store.notify;
@@ -724,7 +1331,7 @@ function toggleNotify() {
   renderKpopHome();
   renderSeries();
   renderComingNotify();
-  toast(store.notify ? '관심 표시를 저장했어요 (데모 · 실제 알림 발송은 출시 후)' : '관심 표시를 취소했어요');
+  toast(store.notify ? t('toast.notifyOn') : t('toast.notifyOff'));
 }
 
 /* ───────────── 시리즈 & 평생권 화면 ───────────── */
@@ -741,39 +1348,39 @@ function renderSeries() {
     <div class="series-card ess">
       <div class="sc-head">
         <span class="sc-emoji">🍰</span>
-        <div><div class="sc-name">Essential 1,000</div><div class="sc-sub">매일 쓰는 한국어 1,000단어 · 10시즌</div></div>
+        <div><div class="sc-name">Essential 1,000</div><div class="sc-sub">${t('series.ess.sub')}</div></div>
         <span class="sc-pill live">LIVE</span>
       </div>
       <div class="sc-stats">
-        <div><b>${v1.available}</b><span>Vol.1 수록</span></div>
-        <div><b>${v2.available}<small>/100</small></b><span>Vol.2 수록</span></div>
-        <div><b>${done1 + done2}</b><span>내가 외운 단어</span></div>
+        <div><b>${v1.available}</b><span>${t('series.ess.v1')}</span></div>
+        <div><b>${v2.available}<small>/100</small></b><span>${t('series.ess.v2')}</span></div>
+        <div><b>${done1 + done2}</b><span>${t('series.ess.learned')}</span></div>
       </div>
     </div>
     <div class="series-card kpop">
       <div class="sc-head">
         <span class="sc-emoji">🎵</span>
-        <div><div class="sc-name">K-POP Fan 1,000</div><div class="sc-sub">K-POP 팬을 위한 한국어 1,000단어 · 10시즌</div></div>
+        <div><div class="sc-name">K-POP Fan 1,000</div><div class="sc-sub">${t('series.kpop.sub')}</div></div>
         <span class="sc-pill soon">COMING SOON</span>
       </div>
-      <div class="sc-desc">최애에게 한 마디, 콘서트에서 한 마디! 팬심으로 배우는 1,000단어.</div>
+      <div class="sc-desc">${t('series.kpop.desc')}</div>
       <div class="kpop-mini-list">${kp.seasons.map((s) => `<span class="kpop-mini">${s.emoji} ${esc(s.short)}</span>`).join('')}</div>
-      <button class="kpop-notify ${store.notify ? 'on' : ''}" id="seriesKpopNotifyBtn" type="button">${store.notify ? '🔔 관심 표시 완료' : '🔔 출시 알림 받기'}</button>
+      <button class="kpop-notify ${store.notify ? 'on' : ''}" id="seriesKpopNotifyBtn" type="button">${store.notify ? t('notify.on') : t('notify.off')}</button>
     </div>
     <div class="lifetime-panel">
       <div class="lp-head">
         <span class="lp-emoji">💎</span>
-        <div><div class="lp-title">Essential 1,000 평생권</div>
-          <div class="lp-sub">1회 결제 · 평생 이용 · ${esc(lt.priceLabel)} <small>(${esc(lt.priceNote)})</small></div></div>
+        <div><div class="lp-title">${t('series.lp.title')}</div>
+          <div class="lp-sub">${t('series.lp.sub', { price: esc(lt.priceLabel) })}</div></div>
       </div>
       <ul class="lp-list">
-        <li>Vol.1~10 전체 1,000단어 · 10시즌</li>
-        <li>원어민 SunHi 단어·예문 발음 2,000트랙</li>
-        <li>시즌별 PDF + MP3 풀 번들</li>
-        <li>K-POP Fan 1,000 전 시즌 포함</li>
-        <li>평생 업데이트 · 오프라인 저장</li>
+        <li>${t('series.lp.li1')}</li>
+        <li>${t('series.lp.li2')}</li>
+        <li>${t('series.lp.li3')}</li>
+        <li>${t('series.lp.li4')}</li>
+        <li>${t('series.lp.li5')}</li>
       </ul>
-      <button class="primary-btn ${store.lifetime ? 'is-on' : ''}" id="seriesLifetimeOpenBtn" type="button">${store.lifetime ? '평생권 체험 중 ✓ · 자세히 보기' : '평생권 자세히 보기'}</button>
+      <button class="primary-btn ${store.lifetime ? 'is-on' : ''}" id="seriesLifetimeOpenBtn" type="button">${store.lifetime ? t('series.lp.btnOn') : t('series.lp.btnOff')}</button>
     </div>`;
   box.querySelector('#seriesLifetimeOpenBtn').addEventListener('click', openLifetime);
   box.querySelector('#seriesKpopNotifyBtn').addEventListener('click', toggleNotify);
@@ -790,7 +1397,7 @@ async function loadPrecacheInfo() {
 async function updateOfflineStatus() {
   const el = $('offlineSaveStatus');
   if (!el) return;
-  if (!('caches' in window)) { el.textContent = '지원 안 함'; return; }
+  if (!('caches' in window)) { el.textContent = t('offline.unsupported'); return; }
   try {
     const keys = await caches.keys();
     let cached = 0;
@@ -801,31 +1408,31 @@ async function updateOfflineStatus() {
       }
     }
     const total = precacheInfo.assets || 0;
-    if (total && cached >= total) el.textContent = `저장됨 ✓ ${cached}/${total}`;
-    else if (total) el.textContent = cached ? `저장 ${cached}/${total}` : `미저장 · ${total}개 파일`;
-    else el.textContent = cached ? `저장 ${cached}개` : '미저장';
-  } catch (e) { el.textContent = '확인 실패'; }
+    if (total && cached >= total) el.textContent = t('offline.savedAll', { cached, total });
+    else if (total) el.textContent = cached ? t('offline.saved', { cached, total }) : t('offline.notSavedFiles', { total });
+    else el.textContent = cached ? t('offline.savedCount', { cached }) : t('offline.notSaved');
+  } catch (e) { el.textContent = t('offline.checkFail'); }
 }
 async function startOfflineSave() {
-  if (!('serviceWorker' in navigator)) { toast('이 브라우저는 오프라인 저장을 지원하지 않아요'); return; }
+  if (!('serviceWorker' in navigator)) { toast(t('offline.unsupportedToast')); return; }
   try {
     const reg = await navigator.serviceWorker.ready;
     const sw = reg.active || reg.waiting || reg.installing;
-    if (!sw) { toast('잠시 후 다시 시도해 주세요'); return; }
+    if (!sw) { toast(t('offline.retryToast')); return; }
     const el = $('offlineSaveStatus');
-    if (el) el.textContent = '저장 시작…';
+    if (el) el.textContent = t('offline.saving');
     sw.postMessage({ type: 'CACHE_ALL' });
-    toast('오프라인 저장을 시작했어요 📥');
-  } catch (e) { toast('오프라인 저장을 시작하지 못했어요'); }
+    toast(t('offline.startedToast'));
+  } catch (e) { toast(t('offline.failToast')); }
 }
 function onSwMessage(e) {
   const d = e.data || {};
   if (d.type === 'CACHE_PROGRESS') {
     const el = $('offlineSaveStatus');
-    if (el) el.textContent = `저장 중… ${Math.round((d.done / d.total) * 100)}% (${d.done}/${d.total})`;
+    if (el) el.textContent = t('offline.progress', { pct: Math.round((d.done / d.total) * 100), done: d.done, total: d.total });
   }
   if (d.type === 'CACHE_DONE') {
-    toast(`오프라인 저장 완료! ${d.total}개 파일 📥`);
+    toast(t('offline.doneToast', { total: d.total }));
     updateOfflineStatus();
   }
 }
@@ -836,7 +1443,7 @@ function quizPoolCount(volId) {
   if (!m) return 0;
   return store.lifetime ? (m.available || 0) : Math.min(m.available || 0, m.freeCount || 0);
 }
-function quizTypeLabel(type) { return type === 'listening' ? '발음 듣고 맞추기' : '뜻 맞추기'; }
+function quizTypeLabel(type) { return type === 'listening' ? t('quiz.type.listening') : t('quiz.type.meaning'); }
 
 function renderQuizSetup() {
   const setup = $('quizSetup');
@@ -861,21 +1468,20 @@ function renderQuizSetup() {
   const m = seasonMetaById[quizSetupState.volId];
   const poolN = quizPoolCount(quizSetupState.volId);
   let note;
-  if (store.lifetime) note = `Vol.${m.no} 전체 ${poolN}단어에서 출제돼요 (평생권 체험 ON)`;
-  else if (poolN < (m.available || 0)) note = `Vol.${m.no} 무료 맛보기 1~${m.freeCount}번 · ${poolN}단어에서 출제돼요`;
-  else note = `Vol.${m.no} 프리뷰 ${poolN}단어에서 출제돼요`;
+  if (poolN < (m.available || 0)) note = t('quiz.range.free', { vol: m.no, free: m.freeCount, pool: poolN });
+  else note = t('quiz.range.all', { vol: m.no, pool: poolN });
   $('quizRangeNote').textContent = note;
   $('startQuizBtn').disabled = poolN < 4;
-  if (poolN < 4) $('quizRangeNote').textContent = '출제할 단어가 부족해요';
+  if (poolN < 4) $('quizRangeNote').textContent = t('quiz.tooFew');
 
   const lastEl = $('quizLast');
   if (store.quizLast) {
     const q = store.quizLast;
     const d = new Date(q.at || Date.now());
     const ds = `${d.getMonth() + 1}/${d.getDate()}`;
-    lastEl.textContent = `지난 기록 · ${quizTypeLabel(q.type)} · ${q.score}/${q.total}점 (${ds})`;
+    lastEl.textContent = t('quiz.last', { type: quizTypeLabel(q.type), score: q.score, total: q.total, date: ds });
   } else {
-    lastEl.textContent = '아직 퀴즈 기록이 없어요 — 첫 라운드에 도전해 보세요!';
+    lastEl.textContent = t('quiz.noLast');
   }
 
   setup.hidden = false;
@@ -898,10 +1504,10 @@ async function startQuiz() {
   const volId = quizSetupState.volId;
   const meta = seasonMetaById[volId];
   if (!meta) return;
-  try { await ensureSeason(volId); } catch (e) { toast('퀴즈 데이터를 불러오지 못했어요'); return; }
+  try { await ensureSeason(volId); } catch (e) { toast(t('quiz.loadFail')); return; }
   const season = seasonData[volId];
   const pool = season.cards.filter((c) => isUnlocked(volId, c.n));
-  if (pool.length < 4) { toast('출제할 단어가 부족해요'); return; }
+  if (pool.length < 4) { toast(t('quiz.tooFew')); return; }
   const questions = buildQuestions(pool, quizSetupState.type, QUIZ_LEN);
   state.quiz = {
     type: quizSetupState.type, volId, questions, qIdx: 0, score: 0, answers: [], phase: 'play', answered: false,
@@ -941,7 +1547,7 @@ function renderQuizPlay() {
   const q = state.quiz;
   if (!q) return;
   const cur = q.questions[q.qIdx];
-  const t = cur.target;
+  const card = cur.target;
   q.answered = false;
 
   document.body.classList.add('immersive', 'no-topbar');
@@ -954,15 +1560,15 @@ function renderQuizPlay() {
   const prompt = $('quizPrompt');
   if (q.type === 'meaning') {
     prompt.innerHTML = `
-      <div class="quiz-thumb"><img src="${t.img}" alt="" draggable="false"></div>
-      <div class="quiz-word">${esc(t.ko)}</div>
-      <div class="quiz-rom">${esc(t.rom)}</div>
-      <div class="quiz-q-label">영어 뜻을 골라 보세요</div>`;
+      <div class="quiz-thumb"><img src="${card.img}" alt="" draggable="false"></div>
+      <div class="quiz-word">${esc(card.ko)}</div>
+      <div class="quiz-rom">${esc(card.rom)}</div>
+      <div class="quiz-q-label">${t('quiz.label.meaning')}</div>`;
   } else {
     prompt.innerHTML = `
-      <button class="big-speaker" id="quizReplayBtn" type="button" aria-label="발음 다시 듣기">🔊</button>
-      <div class="quiz-q-label">발음을 듣고 알맞은 단어를 고르세요 · 🔊 탭하면 다시 재생</div>`;
-    $('quizReplayBtn').addEventListener('click', () => playQuizAudio(t));
+      <button class="big-speaker" id="quizReplayBtn" type="button" aria-label="${esc(t('quiz.replayAria'))}">🔊</button>
+      <div class="quiz-q-label">${t('quiz.label.listening')}</div>`;
+    $('quizReplayBtn').addEventListener('click', () => playQuizAudio(card));
   }
 
   const optBox = $('quizOptions');
@@ -983,9 +1589,9 @@ function renderQuizPlay() {
   fb.innerHTML = '';
   const nb = $('quizNextBtn');
   nb.hidden = true;
-  nb.textContent = q.qIdx === q.questions.length - 1 ? '결과 보기 →' : '다음 문제 →';
+  nb.textContent = q.qIdx === q.questions.length - 1 ? t('quiz.result') : t('quiz.next');
 
-  if (q.type === 'listening') playQuizAudio(t);
+  if (q.type === 'listening') playQuizAudio(card);
 }
 
 function answerQuiz(i) {
@@ -993,12 +1599,12 @@ function answerQuiz(i) {
   if (!q || q.answered) return;
   q.answered = true;
   const cur = q.questions[q.qIdx];
-  const t = cur.target;
+  const card = cur.target;
   const chosen = cur.options[i];
   const correct = !!chosen.correct;
   if (correct) q.score++;
   q.answers.push({
-    n: t.n, ko: t.ko, en: t.en, ex_ko: t.ex_ko, ex_en: t.ex_en, img: t.img, w: t.w,
+    n: card.n, ko: card.ko, en: card.en, ex_ko: card.ex_ko, ex_en: card.ex_en, img: card.img, w: card.w,
     chosen: chosen.text, correct,
   });
   const btns = Array.from($('quizOptions').querySelectorAll('.quiz-option'));
@@ -1013,9 +1619,9 @@ function answerQuiz(i) {
   fb.className = 'quiz-feedback ' + (correct ? 'ok' : 'ng');
   const correctOpt = cur.options.find((o) => o.correct);
   if (correct) {
-    fb.innerHTML = `<b>정답! 🎉</b><span>${esc(t.ko)} — ${esc(t.en)}</span><small>${esc(t.ex_ko)} · ${esc(t.ex_en)}</small>`;
+    fb.innerHTML = `<b>${esc(t('quiz.fb.correct'))}</b><span>${esc(card.ko)} — ${esc(card.en)}</span><small>${esc(card.ex_ko)} · ${esc(card.ex_en)}</small>`;
   } else {
-    fb.innerHTML = `<b>아쉬워요!</b><span>정답은 <strong>${esc(correctOpt.text)}</strong>예요</span><small>${esc(t.ko)} — ${esc(t.en)} · ${esc(t.ex_ko)}</small>`;
+    fb.innerHTML = `<b>${esc(t('quiz.fb.wrong'))}</b><span>${t('quiz.fb.answer', { answer: '<strong>' + esc(correctOpt.text) + '</strong>' })}</span><small>${esc(card.ko)} — ${esc(card.en)} · ${esc(card.ex_ko)}</small>`;
   }
   $('quizScorePill').textContent = `⭐ ${q.score}`;
   renderQuizDots();
@@ -1044,10 +1650,10 @@ function showQuizResult() {
   const score = q.score;
   const pct = Math.round((score / total) * 100);
   let emoji, msg;
-  if (score === total) { emoji = '🏆'; msg = '완벽해요! 천재 같아요'; }
-  else if (score >= Math.ceil(total * 0.7)) { emoji = '🎉'; msg = '잘했어요! 이 감각 그대로'; }
-  else if (score >= Math.ceil(total * 0.4)) { emoji = '💪'; msg = '좋아요, 조금만 더!'; }
-  else { emoji = '🌱'; msg = '괜찮아요, 다시 한번 도전!'; }
+  if (score === total) { emoji = '🏆'; msg = t('quiz.msg.perfect'); }
+  else if (score >= Math.ceil(total * 0.7)) { emoji = '🎉'; msg = t('quiz.msg.great'); }
+  else if (score >= Math.ceil(total * 0.4)) { emoji = '💪'; msg = t('quiz.msg.good'); }
+  else { emoji = '🌱'; msg = t('quiz.msg.try'); }
   store.quizLast = { type: q.type, volId: q.volId, score, total, at: Date.now() };
   persist();
 
@@ -1058,10 +1664,10 @@ function showQuizResult() {
       <div class="result-emoji">${emoji}</div>
       <div class="result-score" id="resultScore">${score}<span> / ${total}</span></div>
       <div class="result-msg">${msg}</div>
-      <div class="result-sub">${quizTypeLabel(q.type)} · Vol.${m.no} ${esc(m.short)} · 정답률 ${pct}%</div>
+      <div class="result-sub">${t('quiz.result.sub', { type: esc(quizTypeLabel(q.type)), vol: m.no, short: esc(m.short), pct })}</div>
     </div>
     <div class="result-wrong">
-      <div class="rw-title">${wrong.length ? `오답 복습 (${wrong.length})` : '틀린 문제가 없어요! ✨'}</div>
+      <div class="rw-title">${wrong.length ? esc(t('quiz.review.title', { n: wrong.length })) : esc(t('quiz.review.none'))}</div>
       ${wrong.map((w) => `
         <div class="rw-item">
           <div class="rw-word">${esc(w.ko)} <small>${esc(w.en)}</small></div>
@@ -1069,8 +1675,8 @@ function showQuizResult() {
         </div>`).join('')}
     </div>
     <div class="result-actions">
-      <button class="ghost-btn" id="quizAgainBtn" type="button">다시 풀기</button>
-      <button class="primary-btn" id="quizReviewBtn" type="button">${wrong.length ? '틀린 단어 학습' : '학습으로 가기'}</button>
+      <button class="ghost-btn" id="quizAgainBtn" type="button">${esc(t('quiz.again'))}</button>
+      <button class="primary-btn" id="quizReviewBtn" type="button">${esc(wrong.length ? t('quiz.studyWrong') : t('quiz.goStudy'))}</button>
     </div>`;
   $('quizAgainBtn').addEventListener('click', () => startQuiz());
   $('quizReviewBtn').addEventListener('click', () => {
@@ -1099,6 +1705,7 @@ function onTab(tab) {
 
 function bindStaticEvents() {
   document.querySelectorAll('.series-tab').forEach((b) => b.addEventListener('click', () => setSeriesTab(b.dataset.series)));
+  document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => applyLang(b.dataset.lang)));
   $('openLifetimeBtn').addEventListener('click', openLifetime);
   $('homeLifetimeBanner').addEventListener('click', openLifetime);
 
@@ -1203,10 +1810,7 @@ async function init() {
   }
   state.speed = normSpeed(store.speed);
 
-  renderHome();
-  renderSeries();
-  renderQuizSetup();
-  updateLifetimeUI();
+  applyLang(lang);
 
   routeFromHash();
   registerSW();
@@ -1217,6 +1821,8 @@ window.__ESS = {
   get state() { return state; },
   get store() { return store; },
   get catalog() { return catalog; },
+  get lang() { return lang; },
+  setLang: (l) => applyLang(l),
   SPEEDS, cycleSpeed,
   isUnlocked, openStudy, openLifetime, toggleLifetime, goTo, toggleDone, toggleFav, startQuiz, answerQuiz,
   renderHome, renderSeries, quizSetupState,

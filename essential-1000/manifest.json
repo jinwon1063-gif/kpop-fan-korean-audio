@@ -1,9 +1,9 @@
 {
   "id": "./",
-  "name": "Essential 1,000 — K-단어 스티커 카드",
+  "name": "Essential 1,000 — K-Word Sticker Cards",
   "short_name": "Essential 1,000",
-  "description": "100단어 × 10시즌, 매일 쓰는 한국어 1,000단어를 귀여운 스티커 카드와 SunHi 발음으로 배우는 앱.",
-  "lang": "ko",
+  "description": "100 words × 10 seasons — learn 1,000 everyday Korean words with cute sticker cards and SunHi audio.",
+  "lang": "en",
   "dir": "ltr",
   "start_url": "./index.html?source=pwa",
   "scope": "./",

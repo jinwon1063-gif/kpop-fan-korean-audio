@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Essential 1,000 — K-단어 스티커 카드</title>
-<meta name="description" content="100단어 × 10시즌, 매일 쓰는 한국어 1,000단어를 귀여운 스티커 카드와 SunHi 발음으로 배우는 앱.">
+<title>Essential 1,000 — K-Word Sticker Cards</title>
+<meta name="description" content="100 words × 10 seasons — learn 1,000 everyday Korean words with cute sticker cards and SunHi audio.">
 <meta name="theme-color" content="#FF8A5B">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -19,22 +19,29 @@
 <body data-screen="home">
 
 <div id="app">
-  <!-- ─────────── 상단 브랜드 바 ─────────── -->
+  <!-- ─────────── Top brand bar ─────────── -->
   <header class="topbar" id="topbar">
     <div class="brand">
-      <img class="brand-logo" src="icons/icon-192.png" alt="Essential 1,000 앱 아이콘">
+      <img class="brand-logo" src="icons/icon-192.png" alt="Essential 1,000 app icon" data-i18n-alt="brand.alt">
       <div class="brand-txt">
         <div class="brand-name">Essential 1,000</div>
-        <div class="brand-sub">K-단어 스티커 카드</div>
+        <div class="brand-sub" data-i18n="brand.sub">K-Word Sticker Cards</div>
       </div>
     </div>
-    <button class="pass-pill" id="openLifetimeBtn" type="button">✨ 평생권</button>
+    <div class="topbar-actions">
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Choose language" data-i18n-aria="lang.aria">
+        <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-btn" type="button" data-lang="ja" aria-pressed="false">JA</button>
+        <button class="lang-btn" type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <button class="pass-pill" id="openLifetimeBtn" type="button" data-i18n="cta.lifetime">✨ Lifetime Pass</button>
+    </div>
   </header>
 
   <main id="main">
-    <!-- ─────────── 홈 / 시즌 선택 ─────────── -->
-    <section class="screen active" id="screen-home" aria-label="홈">
-      <div class="series-tabs" role="tablist" aria-label="시리즈 선택">
+    <!-- ─────────── Home / season picker ─────────── -->
+    <section class="screen active" id="screen-home" aria-label="Home" data-i18n-aria="home.aria">
+      <div class="series-tabs" role="tablist" aria-label="Choose series" data-i18n-aria="seriesTab.aria">
         <button class="series-tab active" type="button" role="tab" data-series="essential" aria-selected="true">🍰 Essential 1,000</button>
         <button class="series-tab" type="button" role="tab" data-series="kpop" aria-selected="false">🎵 K-POP Fan 1,000</button>
       </div>
@@ -42,45 +49,45 @@
       <div id="homeEssential">
         <div class="hero-card" id="heroCard"></div>
         <div class="section-head">
-          <h2>10시즌 · 1,000단어</h2>
-          <span class="section-note">전권 100% 실사 탑재</span>
+          <h2 data-i18n="home.seasons">10 Seasons · 1,000 Words</h2>
+          <span class="section-note" data-i18n="home.seasonsNote">All 10 volumes · 100% real photos</span>
         </div>
         <div class="season-grid" id="seasonGrid"></div>
         <button class="lifetime-banner" id="homeLifetimeBanner" type="button">
           <span class="lb-left">
-            <span class="lb-title">평생권으로 1,000단어 전부 열기</span>
-            <span class="lb-sub">1회 결제 · PDF·MP3 번들 포함 · <b>$29.99</b> <em>(예시)</em></span>
+            <span class="lb-title" data-i18n="banner.title">Unlock All 10,000 Words · Lifetime Pass</span>
+            <span class="lb-sub" data-i18n="banner.sub">Essential 1,000 FREE · +$5 per 1,000 words · All 10 packs $29.99 (reg. $50)</span>
           </span>
           <span class="lb-arrow">→</span>
         </button>
-        <p class="footnote">무료 맛보기 Vol.1 1~10번 · Vol.2 프리뷰 65장 · 실제 결제 없는 데모 버전</p>
+        <p class="footnote" data-i18n="home.footnote">All 1,000 Essential words &amp; 2,000 audio files FREE · No checkout yet (preview build)</p>
       </div>
 
       <div id="homeKpop" hidden></div>
     </section>
 
-    <!-- ─────────── 플래시카드 학습 ─────────── -->
-    <section class="screen" id="screen-study" aria-label="플래시카드 학습">
+    <!-- ─────────── Flashcard study ─────────── -->
+    <section class="screen" id="screen-study" aria-label="Flashcard study" data-i18n-aria="study.aria">
       <div class="study-head">
-        <button class="icon-btn" id="studyBackBtn" type="button" aria-label="홈으로">‹</button>
+        <button class="icon-btn" id="studyBackBtn" type="button" aria-label="Back to Home" data-i18n-aria="study.back">‹</button>
         <div class="study-title">
           <div class="study-title-main" id="studyTitle">Vol. 1 · K-Food &amp; Cafe</div>
           <div class="study-counter" id="studyCounter">1 / 100</div>
         </div>
-        <button class="text-btn" id="openListBtn" type="button">목록</button>
+        <button class="text-btn" id="openListBtn" type="button" data-i18n="study.list">List</button>
       </div>
       <div class="study-progress"><div class="study-progress-fill" id="studyProgressFill"></div></div>
 
       <div class="card-stage" id="cardStage">
         <div class="flashcard" id="flashcard">
           <img id="cardImg" alt="" draggable="false">
-          <button class="fav-btn" id="favBtn" type="button" aria-label="즐겨찾기">♡</button>
-          <div class="done-sticker" id="doneSticker">✓ 외웠어요</div>
+          <button class="fav-btn" id="favBtn" type="button" aria-label="Favorite" data-i18n-aria="study.fav">♡</button>
+          <div class="done-sticker" id="doneSticker" data-i18n="study.doneSticker">✓ Learned</div>
           <div class="lock-panel" id="lockPanel">
             <div class="lock-emoji">🔒</div>
-            <div class="lock-title">이 단어는 평생권에 있어요</div>
-            <div class="lock-sub" id="lockSub">무료 맛보기는 1~10번까지</div>
-            <button class="lock-btn" id="lockOpenBtn" type="button">평생권으로 열기 ✨</button>
+            <div class="lock-title" data-i18n="lock.title">This word is in the Lifetime Pass</div>
+            <div class="lock-sub" id="lockSub" data-i18n="lock.subDefault">Free preview: words 1–10</div>
+            <button class="lock-btn" id="lockOpenBtn" type="button" data-i18n="lock.open">Unlock with Lifetime Pass ✨</button>
           </div>
         </div>
       </div>
@@ -93,103 +100,103 @@
           <div class="ex-ko" id="exKo">붕어빵 하나 주세요!</div>
           <div class="ex-en" id="exEn">One bungeoppang, please!</div>
         </div>
-        <div class="locked-note" id="lockedNote" hidden>🔒 평생권을 열면 이 단어의 발음과 예문을 볼 수 있어요</div>
+        <div class="locked-note" id="lockedNote" hidden data-i18n="study.lockedNote">🔒 Open the Lifetime Pass to see this word's audio and example.</div>
       </div>
 
       <div class="audio-grid">
-        <button class="audio-btn" id="btnWord" type="button">🔊 단어 듣기</button>
-        <button class="audio-btn" id="btnEx" type="button">💬 예문 듣기</button>
-        <button class="audio-btn toggle speed-btn" id="btnSpeed" type="button" aria-label="재생 속도 1.0× · 누르면 다음 속도로">⚡ 속도 1.0×</button>
-        <button class="audio-btn toggle" id="btnAuto" type="button">▶ 자동 연속재생</button>
+        <button class="audio-btn" id="btnWord" type="button" data-i18n="study.word">🔊 Word</button>
+        <button class="audio-btn" id="btnEx" type="button" data-i18n="study.example">💬 Example</button>
+        <button class="audio-btn toggle speed-btn" id="btnSpeed" type="button" aria-label="Playback speed 1.0× · tap for next speed" data-i18n-aria="study.speedAria">⚡ Speed 1.0×</button>
+        <button class="audio-btn toggle" id="btnAuto" type="button" data-i18n="auto.off">▶ Auto Play</button>
       </div>
 
       <div class="study-controls">
-        <button class="nav-btn" id="btnPrev" type="button" aria-label="이전 카드">←</button>
-        <button class="done-btn" id="btnDone" type="button">외웠어요 ✓</button>
-        <button class="nav-btn" id="btnNext" type="button" aria-label="다음 카드">→</button>
+        <button class="nav-btn" id="btnPrev" type="button" aria-label="Previous card" data-i18n-aria="study.prev">←</button>
+        <button class="done-btn" id="btnDone" type="button" data-i18n="study.done">Learned ✓</button>
+        <button class="nav-btn" id="btnNext" type="button" aria-label="Next card" data-i18n-aria="study.next">→</button>
       </div>
     </section>
 
-    <!-- ─────────── 미니 퀴즈 ─────────── -->
-    <section class="screen" id="screen-quiz" aria-label="미니 퀴즈">
+    <!-- ─────────── Mini quiz ─────────── -->
+    <section class="screen" id="screen-quiz" aria-label="Mini quiz" data-i18n-aria="quiz.aria">
       <div class="quiz-setup" id="quizSetup">
-        <h2 class="screen-title">미니 퀴즈 🧩</h2>
-        <p class="screen-desc">10문제 한 라운드로 오늘 배운 단어를 확인해요. 점수와 오답 복습까지!</p>
+        <h2 class="screen-title" data-i18n="quiz.title">Mini Quiz 🧩</h2>
+        <p class="screen-desc" data-i18n="quiz.desc">10 questions per round to check the words you learned today — with scores and mistake review!</p>
 
         <div class="quiz-type-list" id="quizTypeList">
           <button class="quiz-type-card active" type="button" data-qtype="meaning">
             <span class="qt-emoji">🍰</span>
             <span class="qt-txt">
-              <span class="qt-title">뜻 맞추기</span>
-              <span class="qt-sub">한국어 단어를 보고 영어 뜻 4개 중에 고르기</span>
+              <span class="qt-title" data-i18n="quiz.type.meaning">Meaning Match</span>
+              <span class="qt-sub" data-i18n="quiz.type.meaningSub">See a Korean word and pick its English meaning from 4 choices</span>
             </span>
           </button>
           <button class="quiz-type-card" type="button" data-qtype="listening">
             <span class="qt-emoji">🎧</span>
             <span class="qt-txt">
-              <span class="qt-title">발음 듣고 맞추기</span>
-              <span class="qt-sub">SunHi 발음을 듣고 알맞은 한국어 단어 고르기</span>
+              <span class="qt-title" data-i18n="quiz.type.listening">Listening Match</span>
+              <span class="qt-sub" data-i18n="quiz.type.listeningSub">Listen to SunHi and pick the matching Korean word</span>
             </span>
           </button>
         </div>
 
         <div class="quiz-season-row">
-          <span class="qs-label">학습할 시즌</span>
+          <span class="qs-label" data-i18n="quiz.seasonLabel">Season to study</span>
           <div class="chips" id="quizSeasonChips"></div>
         </div>
         <div class="quiz-range-note" id="quizRangeNote"></div>
-        <button class="primary-btn" id="startQuizBtn" type="button">퀴즈 시작하기</button>
+        <button class="primary-btn" id="startQuizBtn" type="button" data-i18n="quiz.start">Start Quiz</button>
         <div class="quiz-last" id="quizLast"></div>
       </div>
 
       <div class="quiz-play" id="quizPlay" hidden>
         <div class="quiz-play-head">
-          <button class="icon-btn" id="quizQuitBtn" type="button" aria-label="퀴즈 그만하기">✕</button>
+          <button class="icon-btn" id="quizQuitBtn" type="button" aria-label="Quit quiz" data-i18n-aria="quiz.quit">✕</button>
           <div class="quiz-progress-dots" id="quizDots"></div>
           <div class="pill score-pill" id="quizScorePill">⭐ 0</div>
         </div>
         <div class="quiz-prompt" id="quizPrompt"></div>
         <div class="quiz-options" id="quizOptions"></div>
         <div class="quiz-feedback" id="quizFeedback" hidden></div>
-        <button class="primary-btn" id="quizNextBtn" type="button" hidden>다음 문제 →</button>
+        <button class="primary-btn" id="quizNextBtn" type="button" hidden data-i18n="quiz.next">Next →</button>
       </div>
 
       <div class="quiz-result" id="quizResult" hidden></div>
     </section>
 
-    <!-- ─────────── 시리즈 & 평생권 ─────────── -->
-    <section class="screen" id="screen-series" aria-label="시리즈와 평생권">
-      <h2 class="screen-title">시리즈 &amp; 평생권 ✨</h2>
-      <p class="screen-desc">Essential 1,000과 K-POP Fan 1,000, 그리고 1회 결제 평생권 안내예요.</p>
+    <!-- ─────────── Series & Lifetime Pass ─────────── -->
+    <section class="screen" id="screen-series" aria-label="Series & Lifetime Pass" data-i18n-aria="series.aria">
+      <h2 class="screen-title" data-i18n="series.title">Series &amp; Lifetime Pass ✨</h2>
+      <p class="screen-desc" data-i18n="series.desc">Essential 1,000, K-POP Fan 1,000, and how the one-time Lifetime Pass works.</p>
       <div id="seriesCards"></div>
       <div class="settings-list">
         <button class="settings-row" id="offlineSaveBtn" type="button">
-          <span>📥 오프라인 전체 저장</span>
-          <span class="settings-val" id="offlineSaveStatus">확인 중…</span>
+          <span data-i18n="series.offline">📥 Save All Offline</span>
+          <span class="settings-val" id="offlineSaveStatus" data-i18n="series.offlineStatus">Checking…</span>
         </button>
         <a class="settings-row" href="privacy.html">
-          <span>🔒 개인정보처리방침</span>
-          <span class="settings-val">보기 ›</span>
+          <span data-i18n="series.privacy">🔒 Privacy Policy</span>
+          <span class="settings-val" data-i18n="series.view">View ›</span>
         </a>
         <div class="settings-row static">
-          <span>📦 버전</span>
-          <span class="settings-val">v1.1.2 · PWA</span>
+          <span data-i18n="series.version">📦 Version</span>
+          <span class="settings-val">v1.1.3 · PWA</span>
         </div>
       </div>
-      <p class="footnote">이 앱은 출시 준비용 데모(PWA)예요. 실제 결제·과금·Play 스토어 제출은 포함되지 않습니다.</p>
+      <p class="footnote" data-i18n="series.footnote">This is a preview build (PWA). No real checkout, billing, or Play Store submission yet.</p>
     </section>
   </main>
 
-  <!-- ─────────── 하단 탭바 ─────────── -->
-  <nav class="tabbar" id="tabbar" aria-label="주요 메뉴">
-    <button class="tab active" type="button" data-tab="home"><span class="tab-ico">🏠</span><span class="tab-lbl">홈</span></button>
-    <button class="tab" type="button" data-tab="study"><span class="tab-ico">🃏</span><span class="tab-lbl">카드</span></button>
-    <button class="tab" type="button" data-tab="quiz"><span class="tab-ico">🧩</span><span class="tab-lbl">퀴즈</span></button>
-    <button class="tab" type="button" data-tab="series"><span class="tab-ico">✨</span><span class="tab-lbl">시리즈</span></button>
+  <!-- ─────────── Bottom tab bar ─────────── -->
+  <nav class="tabbar" id="tabbar" aria-label="Main menu" data-i18n-aria="tabbar.aria">
+    <button class="tab active" type="button" data-tab="home"><span class="tab-ico">🏠</span><span class="tab-lbl" data-i18n="tab.home">Home</span></button>
+    <button class="tab" type="button" data-tab="study"><span class="tab-ico">🃏</span><span class="tab-lbl" data-i18n="tab.cards">Cards</span></button>
+    <button class="tab" type="button" data-tab="quiz"><span class="tab-ico">🧩</span><span class="tab-lbl" data-i18n="tab.quiz">Quiz</span></button>
+    <button class="tab" type="button" data-tab="series"><span class="tab-ico">✨</span><span class="tab-lbl" data-i18n="tab.series">Series</span></button>
   </nav>
 </div>
 
-<!-- ─────────── 바텀시트 ─────────── -->
+<!-- ─────────── Bottom sheets ─────────── -->
 <div class="sheet-backdrop" id="sheetBackdrop"></div>
 
 <div class="sheet" id="lifetimeSheet" role="dialog" aria-modal="true" aria-labelledby="lifetimeTitle">
@@ -197,40 +204,40 @@
   <div class="sheet-head">
     <span class="sheet-emoji">💎</span>
     <div class="sheet-head-txt">
-      <h3 id="lifetimeTitle">Essential 1,000 평생권</h3>
-      <div class="sheet-sub" id="lifetimeSub">1회 결제 · 평생 이용</div>
+      <h3 id="lifetimeTitle" data-i18n="lifetime.title">Lifetime Pass · All 10,000 Words</h3>
+      <div class="sheet-sub" id="lifetimeSub" data-i18n="lifetime.subOff">One-time payment · lifetime access</div>
     </div>
-    <button class="sheet-close" type="button" data-close-sheet aria-label="닫기">✕</button>
+    <button class="sheet-close" type="button" data-close-sheet aria-label="Close" data-i18n-aria="sheet.close">✕</button>
   </div>
   <div class="price-row">
     <span class="price" id="lifetimePrice">$29.99</span>
-    <span class="price-note">1회 결제 · 평생 이용<br><small>예시 가격(목업) · 실제 결제 연동 전</small></span>
+    <span class="price-note" data-i18n="lifetime.priceNote">One-time payment · lifetime access<br><small>Regular $50 · Preview build — no checkout yet</small></span>
   </div>
   <div class="compare">
     <div class="compare-col free">
-      <h4>무료 맛보기</h4>
+      <h4 data-i18n="lifetime.freeHead">Essential 1,000 FREE</h4>
       <ul>
-        <li>Vol.1 <b>1~10번</b> 10단어</li>
-        <li>Vol.2 프리뷰 65장</li>
-        <li>미니 퀴즈 · 발음 듣기</li>
-        <li>즐겨찾기 · 외웠어요 저장</li>
+        <li data-i18n="lifetime.free1"><b>All 1,000 words</b> · 10 seasons</li>
+        <li data-i18n="lifetime.free2">SunHi word &amp; example <b>2,000 audio</b></li>
+        <li data-i18n="lifetime.free3">Mini quiz · audio playback</li>
+        <li data-i18n="lifetime.free4">Favorites · Learned saved</li>
       </ul>
     </div>
     <div class="compare-col pass">
-      <h4>평생권 ✨</h4>
+      <h4 data-i18n="lifetime.passHead">Lifetime Pass ✨</h4>
       <ul>
-        <li>Vol.1~10 <b>전체 1,000단어</b></li>
-        <li>SunHi 단어·예문 <b>2,000트랙</b></li>
-        <li>시즌별 <b>PDF + MP3 번들</b></li>
-        <li><b>K-POP Fan 1,000</b> 전 시즌</li>
-        <li>평생 업데이트 · 오프라인</li>
+        <li data-i18n="lifetime.pass1"><b>All 10,000 words</b> · 10 packs</li>
+        <li data-i18n="lifetime.pass2"><b>K-POP Fan 1,000</b> &amp; more series</li>
+        <li data-i18n="lifetime.pass3">SunHi word &amp; example audio</li>
+        <li data-i18n="lifetime.pass4">Per-pack <b>PDF + MP3 bundles</b></li>
+        <li data-i18n="lifetime.pass5">Lifetime updates · offline</li>
       </ul>
     </div>
   </div>
   <div class="pass-toggle-row">
-    <button class="primary-btn" id="toggleLifetimeBtn" type="button">평생권 체험하기 (데모)</button>
+    <button class="primary-btn" id="toggleLifetimeBtn" type="button" data-i18n="lifetime.toggleOff">Preview Lifetime Pass (demo · no payment)</button>
   </div>
-  <p class="sheet-fineprint">지금은 데모 버전이에요. 실제 결제·과금은 일어나지 않고, 언제든 무료 맛보기로 되돌릴 수 있어요.</p>
+  <p class="sheet-fineprint" data-i18n="lifetime.fineprint">This is a preview build — no real payment or billing happens. Essential 1,000 is free to study in full.</p>
 </div>
 
 <div class="sheet" id="comingSheet" role="dialog" aria-modal="true" aria-labelledby="comingTitle">
@@ -239,16 +246,16 @@
     <span class="sheet-emoji" id="comingEmoji">🛍️</span>
     <div class="sheet-head-txt">
       <h3 id="comingTitle">Vol. 3 · Shopping &amp; Money 100</h3>
-      <div class="sheet-sub" id="comingNote">가제 기획안 · 준비 중인 시즌이에요</div>
+      <div class="sheet-sub" id="comingNote" data-i18n="coming.noteTentative">Working title · season in preparation</div>
     </div>
-    <button class="sheet-close" type="button" data-close-sheet aria-label="닫기">✕</button>
+    <button class="sheet-close" type="button" data-close-sheet aria-label="Close" data-i18n-aria="sheet.close">✕</button>
   </div>
   <p class="coming-desc" id="comingDesc"></p>
   <div class="coming-actions">
-    <button class="ghost-btn" id="comingNotifyBtn" type="button">🔔 출시 알림 받기</button>
-    <button class="primary-btn" id="comingPassBtn" type="button">평생권 보기 ✨</button>
+    <button class="ghost-btn" id="comingNotifyBtn" type="button" data-i18n="notify.off">🔔 Notify Me</button>
+    <button class="primary-btn" id="comingPassBtn" type="button" data-i18n="coming.pass">See Lifetime Pass ✨</button>
   </div>
-  <p class="sheet-fineprint">새 시즌은 Vol.2(66~100) 다음으로 순차 공개돼요.</p>
+  <p class="sheet-fineprint" data-i18n="coming.fineprint">New seasons roll out one by one after Vol.2 (66–100).</p>
 </div>
 
 <div class="sheet" id="listSheet" role="dialog" aria-modal="true" aria-labelledby="listTitle">
@@ -256,10 +263,10 @@
   <div class="sheet-head">
     <span class="sheet-emoji">📋</span>
     <div class="sheet-head-txt">
-      <h3 id="listTitle">단어 목록</h3>
-      <div class="sheet-sub">탭하면 그 카드로 이동해요</div>
+      <h3 id="listTitle" data-i18n="list.title">Word List</h3>
+      <div class="sheet-sub" data-i18n="list.sub">Tap a word to jump to that card</div>
     </div>
-    <button class="sheet-close" type="button" data-close-sheet aria-label="닫기">✕</button>
+    <button class="sheet-close" type="button" data-close-sheet aria-label="Close" data-i18n-aria="sheet.close">✕</button>
   </div>
   <div class="list-body" id="listBody"></div>
 </div>
@@ -267,7 +274,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <audio id="player" preload="none"></audio>
 
-<noscript><p style="padding:24px;text-align:center">이 앱은 JavaScript가 필요해요.</p></noscript>
+<noscript><p style="padding:24px;text-align:center">This app needs JavaScript.</p></noscript>
 <script src="app.js" defer></script>
 </body>
 </html>

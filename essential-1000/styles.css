@@ -74,12 +74,22 @@ body.immersive #main { padding-bottom: calc(20px + env(safe-area-inset-bottom));
 /* ───────────── 상단 브랜드 바 ───────────── */
 .topbar {
   position: sticky; top: 0; z-index: 30;
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px;
   padding: calc(10px + env(safe-area-inset-top)) 18px 9px;
   background: rgba(255, 247, 236, 0.90);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
+.topbar-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+  border-radius: 999px; background: #FFE9D9; border: 1px solid rgba(240, 166, 60, 0.30);
+}
+.lang-btn {
+  padding: 5px 7px; border-radius: 999px;
+  font-family: var(--font-display); font-size: 11px; line-height: 1; letter-spacing: 0.3px; color: #9A6A45;
+}
+.lang-btn.is-active { background: var(--coral); color: #fff; box-shadow: 0 2px 6px rgba(232, 103, 58, 0.30); }
 body.no-topbar .topbar { display: none; }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .brand-logo { width: 40px; height: 40px; border-radius: 13px; box-shadow: 0 4px 10px rgba(84, 52, 32, 0.16); flex: 0 0 40px; }
@@ -138,8 +148,8 @@ body.no-topbar .topbar { display: none; }
 .ring-label b { font-family: var(--font-display); font-size: 18px; font-weight: 400; line-height: 1.1; }
 .ring-label span { font-size: 9.5px; color: var(--muted); font-weight: 700; }
 
-.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 18px 20px 8px; }
-.section-head h2 { font-family: var(--font-display); font-size: 18px; font-weight: 400; margin: 0; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 8px; padding: 18px 20px 8px; }
+.section-head h2 { font-family: var(--font-display); font-size: 18px; font-weight: 400; margin: 0; white-space: nowrap; }
 .section-note { font-size: 10.5px; color: var(--muted); font-weight: 600; white-space: nowrap; }
 
 .season-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; padding: 0 18px; }
