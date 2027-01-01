@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   Essential 1,000 — K-Word Sticker Cards PWA v1.1.4 (app.js)
+   Essential 1,000 — K-Word Sticker Cards PWA v1.1.5 (app.js)
    - Vanilla JS, no build step · i18n EN (default) / JA / ES
    - State: localStorage 'ess1k:v1' (progress · favorites · pass demo · last card · speed)
    - Write: Trace (canvas finger tracing) + Type (photo hint → Korean typing)
@@ -230,7 +230,49 @@ const I18N = {
   "write.prevAria": "Previous word",
   "write.nextAria": "Next word",
   "write.next": "Next word →",
-  "write.counter": "{i} / {n}"
+  "write.counter": "{i} / {n}",
+  "season.vol1.title": "K-Food & Cafe 100",
+  "season.vol1.short": "K-Food & Cafe",
+  "season.vol2.title": "Daily Life & Home 100",
+  "season.vol2.short": "Daily Life & Home",
+  "season.vol3.title": "Shopping & Money 100",
+  "season.vol3.short": "Shopping & Money",
+  "season.vol4.title": "Transport & Directions 100",
+  "season.vol4.short": "Transport & Directions",
+  "season.vol5.title": "Travel & Places 100",
+  "season.vol5.short": "Travel & Places",
+  "season.vol6.title": "Health & Body 100",
+  "season.vol6.short": "Health & Body",
+  "season.vol7.title": "Work & Office 100",
+  "season.vol7.short": "Work & Office",
+  "season.vol8.title": "Feelings & People 100",
+  "season.vol8.short": "Feelings & People",
+  "season.vol9.title": "K-Culture & Media 100",
+  "season.vol9.short": "K-Culture & Media",
+  "season.vol10.title": "Nature & Seasons 100",
+  "season.vol10.short": "Nature & Seasons",
+  "season.kvol1.title": "Fandom & Greetings 100",
+  "season.kvol1.short": "Fandom & Greetings",
+  "season.kvol2.title": "Concert & Live 100",
+  "season.kvol2.short": "Concert & Live",
+  "season.kvol3.title": "Bias & Idol 100",
+  "season.kvol3.short": "Bias & Idol",
+  "season.kvol4.title": "Fan Chant & Cheer 100",
+  "season.kvol4.short": "Fan Chant & Cheer",
+  "season.kvol5.title": "Merch & Goods 100",
+  "season.kvol5.short": "Merch & Goods",
+  "season.kvol6.title": "Variety & Content 100",
+  "season.kvol6.short": "Variety & Content",
+  "season.kvol7.title": "SNS & Comments 100",
+  "season.kvol7.short": "SNS & Comments",
+  "season.kvol8.title": "Debut & Comeback 100",
+  "season.kvol8.short": "Debut & Comeback",
+  "season.kvol9.title": "Music Show & Charts 100",
+  "season.kvol9.short": "Music Show & Charts",
+  "season.kvol10.title": "Fan Meeting & Travel 100",
+  "season.kvol10.short": "Fan Meeting & Travel",
+  "badge.live": "LIVE",
+  "badge.coming": "COMING SOON"
  },
  "ja": {
   "doc.title": "Essential 1,000 — K-ワード ステッカーカード",
@@ -292,7 +334,7 @@ const I18N = {
   "quiz.fb.correct": "正解！🎉",
   "quiz.fb.wrong": "おしい！",
   "quiz.fb.answer": "正解は {answer} です",
-  "quiz.msg.perfect": "完璧！天才みたい",
+  "quiz.msg.perfect": "完璧！センスばつぐん",
   "quiz.msg.great": "よくできました！この調子で",
   "quiz.msg.good": "いい調子、あと少し！",
   "quiz.msg.try": "大丈夫、もう一度挑戦！",
@@ -370,7 +412,7 @@ const I18N = {
   "toast.notifyOff": "興味ありを取り消しました",
   "toast.loadFail": "単語データを読み込めませんでした",
   "toast.freeDone": "無料お試し{free}語を完了！🎉 生涯版で{next}番から開きます",
-  "toast.lastCard": "このシーズンの最後のカードまで聞きました！🎉",
+  "toast.lastCard": "このシーズンの最後のカードまで来ました！🎉",
   "offline.unsupported": "非対応",
   "offline.savedAll": "保存済み ✓ {cached}/{total}",
   "offline.saved": "保存 {cached}/{total}",
@@ -436,7 +478,49 @@ const I18N = {
   "write.prevAria": "前の単語",
   "write.nextAria": "次の単語",
   "write.next": "次の単語 →",
-  "write.counter": "{i} / {n}"
+  "write.counter": "{i} / {n}",
+  "season.vol1.title": "Kフード＆カフェ 100",
+  "season.vol1.short": "Kフード＆カフェ",
+  "season.vol2.title": "暮らし＆ホーム 100",
+  "season.vol2.short": "暮らし＆ホーム",
+  "season.vol3.title": "ショッピング＆お金 100",
+  "season.vol3.short": "ショッピング＆お金",
+  "season.vol4.title": "交通＆道案内 100",
+  "season.vol4.short": "交通＆道案内",
+  "season.vol5.title": "旅行＆スポット 100",
+  "season.vol5.short": "旅行＆スポット",
+  "season.vol6.title": "健康＆体 100",
+  "season.vol6.short": "健康＆体",
+  "season.vol7.title": "仕事＆オフィス 100",
+  "season.vol7.short": "仕事＆オフィス",
+  "season.vol8.title": "気持ち＆人 100",
+  "season.vol8.short": "気持ち＆人",
+  "season.vol9.title": "Kカルチャー＆メディア 100",
+  "season.vol9.short": "Kカルチャー＆メディア",
+  "season.vol10.title": "自然＆季節 100",
+  "season.vol10.short": "自然＆季節",
+  "season.kvol1.title": "ファンダム＆あいさつ 100",
+  "season.kvol1.short": "ファンダム＆あいさつ",
+  "season.kvol2.title": "コンサート＆ライブ 100",
+  "season.kvol2.short": "コンサート＆ライブ",
+  "season.kvol3.title": "推し＆アイドル 100",
+  "season.kvol3.short": "推し＆アイドル",
+  "season.kvol4.title": "ファンチャント＆応援 100",
+  "season.kvol4.short": "ファンチャント＆応援",
+  "season.kvol5.title": "グッズ＆ポカ 100",
+  "season.kvol5.short": "グッズ＆ポカ",
+  "season.kvol6.title": "バラエティ＆コンテンツ 100",
+  "season.kvol6.short": "バラエティ＆コンテンツ",
+  "season.kvol7.title": "SNS＆コメント 100",
+  "season.kvol7.short": "SNS＆コメント",
+  "season.kvol8.title": "デビュー＆カムバック 100",
+  "season.kvol8.short": "デビュー＆カムバック",
+  "season.kvol9.title": "音楽番組＆チャート 100",
+  "season.kvol9.short": "音楽番組＆チャート",
+  "season.kvol10.title": "ファンミーティング＆遠征 100",
+  "season.kvol10.short": "ファンミーティング＆遠征",
+  "badge.live": "公開中",
+  "badge.coming": "近日公開"
  },
  "es": {
   "doc.title": "Essential 1,000 — Tarjetas de palabras K",
@@ -501,7 +585,7 @@ const I18N = {
   "quiz.msg.perfect": "¡Perfecto! Eres un genio",
   "quiz.msg.great": "¡Buen trabajo! Sigue así",
   "quiz.msg.good": "¡Bien, un poco más!",
-  "quiz.msg.try": "Tranquilo, ¡inténtalo otra vez!",
+  "quiz.msg.try": "No pasa nada: ¡inténtalo otra vez!",
   "quiz.result.sub": "{type} · Vol.{vol} {short} · Aciertos {pct} %",
   "quiz.review.title": "Repasar errores ({n})",
   "quiz.review.none": "¡Sin errores! ✨",
@@ -522,7 +606,7 @@ const I18N = {
   "series.ess.v2": "Palabras Vol.2",
   "series.ess.learned": "Palabras aprendidas",
   "series.kpop.sub": "1.000 palabras de coreano para fans de K-POP · 10 temporadas",
-  "series.kpop.desc": "Una frase para tu bias, otra en el concierto! ¡1.000 palabras con amor de fan.",
+  "series.kpop.desc": "¡Una frase para tu bias y otra en el concierto! 1.000 palabras con amor de fan.",
   "series.lp.title": "Pase de por vida",
   "series.lp.sub": "Un solo pago · acceso de por vida · {price} <small>(antes $50)</small>",
   "series.lp.li1": "Vol.1~10 <b>las 1.000 palabras</b> · 10 temporadas",
@@ -642,7 +726,49 @@ const I18N = {
   "write.prevAria": "Palabra anterior",
   "write.nextAria": "Palabra siguiente",
   "write.next": "Siguiente palabra →",
-  "write.counter": "{i} / {n}"
+  "write.counter": "{i} / {n}",
+  "season.vol1.title": "Comida K y Café 100",
+  "season.vol1.short": "Comida K y Café",
+  "season.vol2.title": "Vida diaria y hogar 100",
+  "season.vol2.short": "Vida diaria y hogar",
+  "season.vol3.title": "Compras y dinero 100",
+  "season.vol3.short": "Compras y dinero",
+  "season.vol4.title": "Transporte y direcciones 100",
+  "season.vol4.short": "Transporte y direcciones",
+  "season.vol5.title": "Viajes y lugares 100",
+  "season.vol5.short": "Viajes y lugares",
+  "season.vol6.title": "Salud y cuerpo 100",
+  "season.vol6.short": "Salud y cuerpo",
+  "season.vol7.title": "Trabajo y oficina 100",
+  "season.vol7.short": "Trabajo y oficina",
+  "season.vol8.title": "Emociones y personas 100",
+  "season.vol8.short": "Emociones y personas",
+  "season.vol9.title": "Cultura K y medios 100",
+  "season.vol9.short": "Cultura K y medios",
+  "season.vol10.title": "Naturaleza y estaciones 100",
+  "season.vol10.short": "Naturaleza y estaciones",
+  "season.kvol1.title": "Fandom y saludos 100",
+  "season.kvol1.short": "Fandom y saludos",
+  "season.kvol2.title": "Conciertos y directos 100",
+  "season.kvol2.short": "Conciertos y directos",
+  "season.kvol3.title": "Bias e ídolos 100",
+  "season.kvol3.short": "Bias e ídolos",
+  "season.kvol4.title": "Cánticos y ánimos de fan 100",
+  "season.kvol4.short": "Cánticos y ánimos de fan",
+  "season.kvol5.title": "Merch y productos 100",
+  "season.kvol5.short": "Merch y productos",
+  "season.kvol6.title": "Variedades y contenido 100",
+  "season.kvol6.short": "Variedades y contenido",
+  "season.kvol7.title": "Redes y comentarios 100",
+  "season.kvol7.short": "Redes y comentarios",
+  "season.kvol8.title": "Debut y comeback 100",
+  "season.kvol8.short": "Debut y comeback",
+  "season.kvol9.title": "Programas musicales y listas 100",
+  "season.kvol9.short": "Programas musicales y listas",
+  "season.kvol10.title": "Fan meetings y viajes 100",
+  "season.kvol10.short": "Fan meetings y viajes",
+  "badge.live": "EN VIVO",
+  "badge.coming": "PRÓXIMAMENTE"
  }
 };
 
@@ -670,6 +796,19 @@ function kdesc(id, fallback) {
   if (Object.prototype.hasOwnProperty.call(I18N.en, key)) return I18N.en[key];
   return fallback || '';
 }
+function seasonTitle(se) {
+  const key = 'season.' + se.id + '.title';
+  const d = I18N[lang] || I18N.en;
+  if (Object.prototype.hasOwnProperty.call(d, key)) return d[key];
+  return se.title || '';
+}
+function seasonShort(se) {
+  const key = 'season.' + se.id + '.short';
+  const d = I18N[lang] || I18N.en;
+  if (Object.prototype.hasOwnProperty.call(d, key)) return d[key];
+  return se.short || '';
+}
+
 function applyLang(next) {
   lang = I18N[next] ? next : 'en';
   try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* ignore */ }
@@ -907,7 +1046,7 @@ function renderHero() {
   $('heroCard').innerHTML = `
     <div class="hero-left">
       <div class="hero-kicker">${t('hero.kicker')}</div>
-      <div class="hero-title">Vol. ${m.no} · ${esc(m.title)}</div>
+      <div class="hero-title">Vol. ${m.no} · ${esc(seasonTitle(m))}</div>
       <div class="hero-sub" id="heroSub">${esc(sub)}</div>
       <button class="hero-cta" id="heroContinueBtn" type="button">${esc(cta)}</button>
     </div>
@@ -936,7 +1075,7 @@ function seasonCardHtml(se) {
       <span class="season-badge">${esc(coming ? t('card.coming') : t('card.free'))}</span>
     </div>
     <div class="season-vol">VOL. ${String(se.no).padStart(2, '0')}</div>
-    <div class="season-title">${esc(se.title)}</div>
+    <div class="season-title">${esc(seasonTitle(se))}</div>
     ${coming ? '' : `<div class="season-bar"><span style="width:${pct}%"></span></div>`}
     <div class="season-meta">${esc(meta)}</div>`;
 }
@@ -967,7 +1106,7 @@ function renderKpopHome() {
   const box = $('homeKpop');
   box.innerHTML = `
     <div class="kpop-hero">
-      <div class="kpop-badge">COMING SOON</div>
+      <div class="kpop-badge">${esc(t('badge.coming'))}</div>
       <div class="kpop-title">🎵 K-POP Fan 1,000</div>
       <div class="kpop-sub">${t('kpop.sub')}</div>
       <button class="kpop-notify ${store.notify ? 'on' : ''}" id="kpopNotifyBtn" type="button">${store.notify ? t('notify.on') : t('notify.off')}</button>
@@ -986,7 +1125,7 @@ function renderKpopHome() {
     b.innerHTML = `
       <div class="season-top"><span class="season-emoji">${se.emoji}</span><span class="season-badge">${esc(t('card.coming'))}</span></div>
       <div class="season-vol">VOL. ${String(se.no).padStart(2, '0')}</div>
-      <div class="season-title">${esc(se.title)}</div>
+      <div class="season-title">${esc(seasonTitle(se))}</div>
       <div class="season-meta">${esc(kdesc(se.id, se.desc))}</div>`;
     b.addEventListener('click', () => openComing(se));
     grid.appendChild(b);
@@ -1065,7 +1204,7 @@ function renderStudy() {
   const isDone = !!p.done[c.n];
   const isFav = !!p.fav[c.n];
 
-  $('studyTitle').textContent = `Vol. ${meta.no} · ${meta.short}`;
+  $('studyTitle').textContent = `Vol. ${meta.no} · ${seasonShort(meta)}`;
   fitStudyTitle();
   $('studyCounter').textContent = `${i + 1} / ${cards.length}`;
   const fill = $('studyProgressFill');
@@ -1325,7 +1464,7 @@ function openList() {
   const cards = state.season.cards;
   const p = prog(state.volId);
   const meta = seasonMetaById[state.volId];
-  $('listTitle').textContent = `Vol. ${meta.no} · ${state.season.title} (${cards.length})`;
+  $('listTitle').textContent = `Vol. ${meta.no} · ${seasonTitle(state.season)} (${cards.length})`;
   const body = $('listBody');
   body.innerHTML = '';
   cards.forEach((c, i) => {
@@ -1729,7 +1868,7 @@ function renderComing() {
   if (!se) return;
   $('comingEmoji').textContent = se.emoji;
   const prefix = se.id.indexOf('kvol') === 0 ? 'K-POP Fan · ' : `Vol. ${se.no} · `;
-  $('comingTitle').textContent = prefix + se.title;
+  $('comingTitle').textContent = prefix + seasonTitle(se);
   const total = se.total || 100;
   const desc = kdesc(se.id, se.desc);
   $('comingDesc').textContent = desc ? t('coming.suffix', { desc, total }) : t('coming.descOnly', { total });
@@ -1770,7 +1909,7 @@ function renderSeries() {
       <div class="sc-head">
         <span class="sc-emoji">🍰</span>
         <div><div class="sc-name">Essential 1,000</div><div class="sc-sub">${t('series.ess.sub')}</div></div>
-        <span class="sc-pill live">LIVE</span>
+        <span class="sc-pill live">${esc(t('badge.live'))}</span>
       </div>
       <div class="sc-stats">
         <div><b>${v1.available}</b><span>${t('series.ess.v1')}</span></div>
@@ -1782,10 +1921,10 @@ function renderSeries() {
       <div class="sc-head">
         <span class="sc-emoji">🎵</span>
         <div><div class="sc-name">K-POP Fan 1,000</div><div class="sc-sub">${t('series.kpop.sub')}</div></div>
-        <span class="sc-pill soon">COMING SOON</span>
+        <span class="sc-pill soon">${esc(t('badge.coming'))}</span>
       </div>
       <div class="sc-desc">${t('series.kpop.desc')}</div>
-      <div class="kpop-mini-list">${kp.seasons.map((s) => `<span class="kpop-mini">${s.emoji} ${esc(s.short)}</span>`).join('')}</div>
+      <div class="kpop-mini-list">${kp.seasons.map((s) => `<span class="kpop-mini">${s.emoji} ${esc(seasonShort(s))}</span>`).join('')}</div>
       <button class="kpop-notify ${store.notify ? 'on' : ''}" id="seriesKpopNotifyBtn" type="button">${store.notify ? t('notify.on') : t('notify.off')}</button>
     </div>
     <div class="lifetime-panel">
@@ -1880,7 +2019,7 @@ function renderQuizSetup() {
     b.type = 'button';
     b.className = 'chip' + (s.id === quizSetupState.volId ? ' active' : '');
     b.dataset.vol = s.id;
-    b.textContent = `${s.emoji} Vol.${s.no} ${s.short}`;
+    b.textContent = `${s.emoji} Vol.${s.no} ${seasonShort(s)}`;
     b.addEventListener('click', () => { quizSetupState.volId = s.id; renderQuizSetup(); });
     chips.appendChild(b);
   }
@@ -2085,7 +2224,7 @@ function showQuizResult() {
       <div class="result-emoji">${emoji}</div>
       <div class="result-score" id="resultScore">${score}<span> / ${total}</span></div>
       <div class="result-msg">${msg}</div>
-      <div class="result-sub">${t('quiz.result.sub', { type: esc(quizTypeLabel(q.type)), vol: m.no, short: esc(m.short), pct })}</div>
+      <div class="result-sub">${t('quiz.result.sub', { type: esc(quizTypeLabel(q.type)), vol: m.no, short: esc(seasonShort(m)), pct })}</div>
     </div>
     <div class="result-wrong">
       <div class="rw-title">${wrong.length ? esc(t('quiz.review.title', { n: wrong.length })) : esc(t('quiz.review.none'))}</div>

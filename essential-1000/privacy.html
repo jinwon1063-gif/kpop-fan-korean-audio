@@ -1,15 +1,19 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>개인정보처리방침 — Essential 1,000</title>
+<title>Privacy Policy — Essential 1,000</title>
 <meta name="theme-color" content="#FF8A5B">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="stylesheet" href="styles.css">
 <style>
   .doc-wrap { padding: 18px 18px 40px; max-width: 540px; margin: 0 auto; }
-  .doc-back { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 999px; background: #fff; border: 1px solid rgba(62,42,30,.09); box-shadow: 0 3px 10px rgba(84,52,32,.07); font-weight: 700; font-size: 13px; text-decoration: none; }
+  .doc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .doc-back { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 999px; background: #fff; border: 1px solid rgba(62,42,30,.09); box-shadow: 0 3px 10px rgba(84,52,32,.07); font-weight: 700; font-size: 13px; text-decoration: none; color: #3E2A1E; }
+  .doc-lang { display: inline-flex; background: #fff; border: 1px solid rgba(62,42,30,.09); border-radius: 999px; padding: 3px; box-shadow: 0 3px 10px rgba(84,52,32,.07); }
+  .doc-lang button { border: 0; background: transparent; font-weight: 800; font-size: 12px; color: #8A6F5C; padding: 6px 11px; border-radius: 999px; cursor: pointer; }
+  .doc-lang button.is-active { background: #FF8A5B; color: #fff; }
   .doc-hero { margin-top: 14px; background: #fff; border-radius: 24px; padding: 18px; box-shadow: var(--shadow); border: 1px solid rgba(62,42,30,.06); }
   .doc-hero h1 { font-family: var(--font-display); font-size: 24px; margin: 0; font-weight: 400; }
   .doc-hero p { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; line-height: 1.6; }
@@ -28,69 +32,208 @@
 </head>
 <body data-screen="privacy">
 <div class="doc-wrap">
-  <a class="doc-back" href="index.html">‹ Essential 1,000으로 돌아가기</a>
+  <div class="doc-top">
+    <a class="doc-back" href="index.html" data-i18n="back">‹ Back to Essential 1,000</a>
+    <div class="doc-lang" id="docLang" role="group" aria-label="Choose language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="ja">JA</button>
+      <button type="button" data-lang="es">ES</button>
+    </div>
+  </div>
 
   <div class="doc-hero">
-    <h1>개인정보처리방침</h1>
-    <p>Essential 1,000 (이하 "앱")은 이용자의 개인정보를 소중히 다루며, 아래와 같이 개인정보를 처리합니다.</p>
-    <div class="draft-banner">📝 초안(v1.0 · 2026-12-30) — Play 스토어 제출 전 실제 운영자 정보·연락처·시행일을 확정해야 합니다.</div>
+    <h1 data-i18n="h1">Privacy Policy</h1>
+    <p data-i18n="intro">Essential 1,000 (the “App”) handles your personal information with care and processes it as described below.</p>
+    <div class="draft-banner" data-i18n="draft">📝 Draft (v1.0 · 2026-12-30) — before submitting to the Play Store, the actual operator details, contact email, and effective date must be finalized.</div>
   </div>
 
   <div class="doc-section">
-    <h2>1. 개인정보의 처리 목적 및 항목</h2>
+    <h2 data-i18n="s1.h">1. What we collect and why</h2>
     <table>
-      <tr><th>학습 기록</th><td>외웠어요 · 즐겨찾기 · 마지막 학습 카드 · 퀴즈 점수 · 평생권 체험(데모) 설정</td></tr>
-      <tr><th>저장 위치</th><td>이용자 기기(브라우저/앱)의 로컬 저장소(localStorage)에만 저장되며, 운영자 서버로 전송·수집하지 않습니다.</td></tr>
-      <tr><th>결제 정보</th><td>정식 출시 시 평생권 결제는 Google Play 등 앱 마켓의 결제 시스템이 처리하며, 앱은 카드번호 등 결제 수단 정보를 직접 수집·보관하지 않습니다.</td></tr>
-      <tr><th>문의 응대</th><td>이용자가 문의할 때 제공하는 이메일 주소 등 연락처 (문의 응대 목적에 한해 사용)</td></tr>
-      <tr><th>자동 수집</th><td>현재 앱은 광고·분석 SDK를 포함하지 않으며, 개인식별 목적의 자동 수집 정보가 없습니다.</td></tr>
+      <tr><th data-i18n="s1.r1.k">Study records</th><td data-i18n="s1.r1.v">Learned ✓ · Favorites · Last card studied · Quiz scores · Lifetime Pass preview (demo) setting</td></tr>
+      <tr><th data-i18n="s1.r2.k">Where it's stored</th><td data-i18n="s1.r2.v">Stored only in your device's local storage (localStorage) in the browser/app. It is never sent to or collected on the operator's servers.</td></tr>
+      <tr><th data-i18n="s1.r3.k">Payment information</th><td data-i18n="s1.r3.v">At official launch, Lifetime Pass payments will be handled by the app store's payment system (e.g., Google Play). The app does not collect or store card numbers or other payment details itself.</td></tr>
+      <tr><th data-i18n="s1.r4.k">Responding to inquiries</th><td data-i18n="s1.r4.v">Contact details such as an email address you provide when you ask a question (used only to answer that inquiry)</td></tr>
+      <tr><th data-i18n="s1.r5.k">Automatic collection</th><td data-i18n="s1.r5.v">The app currently contains no ad or analytics SDKs, and no automatically collected information that identifies you.</td></tr>
     </table>
   </div>
 
   <div class="doc-section">
-    <h2>2. 개인정보의 보유 및 이용 기간</h2>
-    <p>학습 기록은 이용자의 기기에만 저장되며, 앱 데이터 삭제 또는 앱 삭제 시 즉시 삭제됩니다. 문의 응대를 위해 제공된 연락처는 응대 완료 후 <span class="ph">[보유 기간 — 예: 1년]</span> 이내 파기합니다.</p>
+    <h2 data-i18n="s2.h">2. How long we keep it</h2>
+    <p data-i18n="s2.p">Study records are stored only on your device and are deleted as soon as you clear the app data or uninstall the app. Contact details provided for an inquiry are destroyed within <span class="ph">[retention period — e.g., 1 year]</span> after the inquiry is resolved.</p>
   </div>
 
   <div class="doc-section">
-    <h2>3. 개인정보의 제3자 제공 및 위탁</h2>
-    <p>운영자는 이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만, 앱 마켓을 통한 결제·설치 과정에서 Google(Google Play) 등 플랫폼 사업자가 자체 개인정보처리방침에 따라 정보를 처리할 수 있습니다.</p>
+    <h2 data-i18n="s3.h">3. Sharing with third parties</h2>
+    <p data-i18n="s3.p">The operator does not provide your personal information to third parties. However, during payment or installation through an app store, platform providers such as Google (Google Play) may process information under their own privacy policies.</p>
   </div>
 
   <div class="doc-section">
-    <h2>4. 이용자의 권리와 행사 방법</h2>
+    <h2 data-i18n="s4.h">4. Your rights and how to use them</h2>
     <ul>
-      <li>기기 설정 또는 앱 내 "오프라인 저장" 등 저장소 관리 기능으로 언제든 학습 기록을 삭제할 수 있습니다.</li>
-      <li>앱을 삭제하거나 브라우저 사이트 데이터를 삭제하면 모든 로컬 기록이 삭제됩니다.</li>
-      <li>기타 요청은 아래 문의처로 연락해 주세요.</li>
+      <li data-i18n="s4.l1">You can delete your study records at any time from your device settings or from storage tools in the app such as “Save All Offline”.</li>
+      <li data-i18n="s4.l2">Uninstalling the app or clearing your browser's site data deletes all local records.</li>
+      <li data-i18n="s4.l3">For anything else, please contact us at the address below.</li>
     </ul>
   </div>
 
   <div class="doc-section">
-    <h2>5. 아동의 개인정보 보호</h2>
-    <p>앱은 만 14세 미만 아동을 대상으로 하지 않으며, 아동으로부터 개인정보를 고의로 수집하지 않습니다.</p>
+    <h2 data-i18n="s5.h">5. Children's privacy</h2>
+    <p data-i18n="s5.p">The app is not directed at children under 14, and we do not knowingly collect personal information from children.</p>
   </div>
 
   <div class="doc-section">
-    <h2>6. 네트워크 접속 및 오프라인 저장</h2>
-    <p>앱은 카드 이미지와 발음 파일을 기기에 캐시(오프라인 저장)합니다. 캐시된 파일은 기기 내에만 저장되며 외부로 전송되지 않습니다.</p>
+    <h2 data-i18n="s6.h">6. Network access and offline saving</h2>
+    <p data-i18n="s6.p">The app caches card images and pronunciation files on your device (offline saving). Cached files stay on your device only and are not sent anywhere.</p>
   </div>
 
   <div class="doc-section">
-    <h2>7. 개인정보 보호책임자 및 문의처</h2>
+    <h2 data-i18n="s7.h">7. Privacy officer and contact</h2>
     <table>
-      <tr><th>운영자</th><td><span class="ph">[운영자명 — 출시 전 확정]</span></td></tr>
-      <tr><th>문의 이메일</th><td><span class="ph">[연락처 이메일 — 출시 전 확정]</span></td></tr>
-      <tr><th>앱 정보</th><td>Essential 1,000 v1.0.0 · WONA</td></tr>
+      <tr><th data-i18n="s7.r1.k">Operator</th><td data-i18n="s7.r1.v"><span class="ph">[Operator name — to be confirmed before launch]</span></td></tr>
+      <tr><th data-i18n="s7.r2.k">Contact email</th><td data-i18n="s7.r2.v"><span class="ph">[Contact email — to be confirmed before launch]</span></td></tr>
+      <tr><th data-i18n="s7.r3.k">App information</th><td data-i18n="s7.r3.v">Essential 1,000 v1.1.5 · WONA</td></tr>
     </table>
   </div>
 
   <div class="doc-section">
-    <h2>8. 개인정보처리방침의 변경</h2>
-    <p>본 방침이 변경되는 경우 앱 내 공지 또는 본 페이지를 통해 사전에 알리며, 시행일: <span class="ph">[시행일 — 출시 전 확정]</span>.</p>
+    <h2 data-i18n="s8.h">8. Changes to this policy</h2>
+    <p data-i18n="s8.p">If this policy changes, we will announce it in advance in the app or on this page. Effective date: <span class="ph">[effective date — to be confirmed before launch]</span>.</p>
   </div>
 
-  <p class="doc-meta">Essential 1,000 · PWA v1.0.0 · 본 문서는 초안이며 법률 검토를 대체하지 않습니다.</p>
+  <p class="doc-meta" data-i18n="meta">Essential 1,000 · PWA v1.1.5 · This document is a draft and does not replace legal review.</p>
 </div>
+<script>
+(function () {
+  'use strict';
+  var T = {
+    en: {
+      docTitle: "Privacy Policy — Essential 1,000",
+      langAria: "Choose language",
+      back: "‹ Back to Essential 1,000",
+      h1: "Privacy Policy",
+      intro: "Essential 1,000 (the “App”) handles your personal information with care and processes it as described below.",
+      draft: "📝 Draft (v1.0 · 2026-12-30) — before submitting to the Play Store, the actual operator details, contact email, and effective date must be finalized.",
+      "s1.h": "1. What we collect and why",
+      "s1.r1.k": "Study records", "s1.r1.v": "Learned ✓ · Favorites · Last card studied · Quiz scores · Lifetime Pass preview (demo) setting",
+      "s1.r2.k": "Where it's stored", "s1.r2.v": "Stored only in your device's local storage (localStorage) in the browser/app. It is never sent to or collected on the operator's servers.",
+      "s1.r3.k": "Payment information", "s1.r3.v": "At official launch, Lifetime Pass payments will be handled by the app store's payment system (e.g., Google Play). The app does not collect or store card numbers or other payment details itself.",
+      "s1.r4.k": "Responding to inquiries", "s1.r4.v": "Contact details such as an email address you provide when you ask a question (used only to answer that inquiry)",
+      "s1.r5.k": "Automatic collection", "s1.r5.v": "The app currently contains no ad or analytics SDKs, and no automatically collected information that identifies you.",
+      "s2.h": "2. How long we keep it",
+      "s2.p": "Study records are stored only on your device and are deleted as soon as you clear the app data or uninstall the app. Contact details provided for an inquiry are destroyed within <span class=\"ph\">[retention period — e.g., 1 year]</span> after the inquiry is resolved.",
+      "s3.h": "3. Sharing with third parties",
+      "s3.p": "The operator does not provide your personal information to third parties. However, during payment or installation through an app store, platform providers such as Google (Google Play) may process information under their own privacy policies.",
+      "s4.h": "4. Your rights and how to use them",
+      "s4.l1": "You can delete your study records at any time from your device settings or from storage tools in the app such as “Save All Offline”.",
+      "s4.l2": "Uninstalling the app or clearing your browser's site data deletes all local records.",
+      "s4.l3": "For anything else, please contact us at the address below.",
+      "s5.h": "5. Children's privacy",
+      "s5.p": "The app is not directed at children under 14, and we do not knowingly collect personal information from children.",
+      "s6.h": "6. Network access and offline saving",
+      "s6.p": "The app caches card images and pronunciation files on your device (offline saving). Cached files stay on your device only and are not sent anywhere.",
+      "s7.h": "7. Privacy officer and contact",
+      "s7.r1.k": "Operator", "s7.r1.v": "<span class=\"ph\">[Operator name — to be confirmed before launch]</span>",
+      "s7.r2.k": "Contact email", "s7.r2.v": "<span class=\"ph\">[Contact email — to be confirmed before launch]</span>",
+      "s7.r3.k": "App information", "s7.r3.v": "Essential 1,000 v1.1.5 · WONA",
+      "s8.h": "8. Changes to this policy",
+      "s8.p": "If this policy changes, we will announce it in advance in the app or on this page. Effective date: <span class=\"ph\">[effective date — to be confirmed before launch]</span>.",
+      meta: "Essential 1,000 · PWA v1.1.5 · This document is a draft and does not replace legal review."
+    },
+    ja: {
+      docTitle: "プライバシーポリシー — Essential 1,000",
+      langAria: "言語を選ぶ",
+      back: "‹ Essential 1,000に戻る",
+      h1: "プライバシーポリシー",
+      intro: "Essential 1,000（以下「本アプリ」）は、利用者の個人情報を大切に扱い、以下のとおり個人情報を取り扱います。",
+      draft: "📝 草案（v1.0 · 2026-12-30） — Playストアに提出する前に、実際の運営者情報・連絡先・施行日を確定する必要があります。",
+      "s1.h": "1. 個人情報の取得目的と項目",
+      "s1.r1.k": "学習記録", "s1.r1.v": "覚えた ✓・お気に入り・最後に見たカード・クイズの得点・生涯版お試し（デモ）設定",
+      "s1.r2.k": "保存場所", "s1.r2.v": "利用者の端末（ブラウザ/アプリ）のローカルストレージ（localStorage）にのみ保存され、運営者のサーバーへ送信・収集しません。",
+      "s1.r3.k": "決済情報", "s1.r3.v": "正式リリース時の生涯版の決済は、Google Play などのアプリマーケットの決済システムが処理し、本アプリはカード番号などの決済手段情報を直接収集・保管しません。",
+      "s1.r4.k": "お問い合わせ対応", "s1.r4.v": "利用者がお問い合わせの際に提供するメールアドレスなどの連絡先（お問い合わせ対応の目的に限り使用）",
+      "s1.r5.k": "自動収集", "s1.r5.v": "現在のアプリには広告・分析SDKは含まれておらず、個人を特定する目的の自動収集情報はありません。",
+      "s2.h": "2. 個人情報の保有・利用期間",
+      "s2.p": "学習記録は利用者の端末にのみ保存され、アプリデータの削除またはアプリの削除で直ちに消去されます。お問い合わせ対応のために提供された連絡先は、対応完了後 <span class=\"ph\">[保有期間 — 例：1年]</span> 以内に破棄します。",
+      "s3.h": "3. 個人情報の第三者提供・委託",
+      "s3.p": "運営者は、利用者の個人情報を第三者に提供しません。ただし、アプリマーケットを通じた決済・インストールの過程で、Google（Google Play）などのプラットフォーム事業者が自らのプライバシーポリシーに従って情報を取り扱う場合があります。",
+      "s4.h": "4. 利用者の権利と行使方法",
+      "s4.l1": "端末の設定や、アプリ内の「オフラインに全部保存」などのストレージ管理機能から、いつでも学習記録を削除できます。",
+      "s4.l2": "アプリを削除するか、ブラウザのサイトデータを削除すると、ローカルの記録はすべて削除されます。",
+      "s4.l3": "その他のご要望は、下記の連絡先までお問い合わせください。",
+      "s5.h": "5. 子どもの個人情報の保護",
+      "s5.p": "本アプリは14歳未満の子どもを対象としておらず、子どもから個人情報を故意に収集しません。",
+      "s6.h": "6. ネットワーク接続とオフライン保存",
+      "s6.p": "本アプリはカード画像と発音ファイルを端末にキャッシュ（オフライン保存）します。キャッシュされたファイルは端末内にのみ保存され、外部へ送信されることはありません。",
+      "s7.h": "7. 個人情報保護責任者および連絡先",
+      "s7.r1.k": "運営者", "s7.r1.v": "<span class=\"ph\">[運営者名 — リリース前に確定]</span>",
+      "s7.r2.k": "連絡先メール", "s7.r2.v": "<span class=\"ph\">[連絡先メール — リリース前に確定]</span>",
+      "s7.r3.k": "アプリ情報", "s7.r3.v": "Essential 1,000 v1.1.5 · WONA",
+      "s8.h": "8. プライバシーポリシーの変更",
+      "s8.p": "本ポリシーを変更する場合は、アプリ内のお知らせまたは本ページであらかじめお知らせします。施行日：<span class=\"ph\">[施行日 — リリース前に確定]</span>。",
+      meta: "Essential 1,000 · PWA v1.1.5 · 本ドキュメントは草案であり、法的レビューの代わりにはなりません。"
+    },
+    es: {
+      docTitle: "Política de privacidad — Essential 1,000",
+      langAria: "Elegir idioma",
+      back: "‹ Volver a Essential 1,000",
+      h1: "Política de privacidad",
+      intro: "Essential 1,000 (en adelante, «la App») trata con cuidado tu información personal y la procesa como se describe a continuación.",
+      draft: "📝 Borrador (v1.0 · 2026-12-30): antes de enviar a Play Store hay que confirmar los datos reales del operador, el correo de contacto y la fecha de entrada en vigor.",
+      "s1.h": "1. Finalidad y datos que se tratan",
+      "s1.r1.k": "Registro de estudio", "s1.r1.v": "Aprendidas ✓ · Favoritos · Última tarjeta estudiada · Puntuación del quiz · Ajuste de prueba del Pase de por vida (demo)",
+      "s1.r2.k": "Dónde se guarda", "s1.r2.v": "Se guarda solo en el almacenamiento local (localStorage) de tu dispositivo (navegador/app). No se envía ni se recopila en los servidores del operador.",
+      "s1.r3.k": "Información de pago", "s1.r3.v": "En el lanzamiento oficial, los pagos del Pase de por vida los procesará el sistema de pago de la tienda de aplicaciones (p. ej., Google Play). La App no recopila ni guarda números de tarjeta ni otros datos de pago.",
+      "s1.r4.k": "Atención de consultas", "s1.r4.v": "Datos de contacto como el correo electrónico que nos des al hacer una consulta (se usan solo para responder a esa consulta)",
+      "s1.r5.k": "Recopilación automática", "s1.r5.v": "Actualmente la App no incluye SDK de publicidad ni de analítica, y no recoge automáticamente datos que te identifiquen.",
+      "s2.h": "2. Cuánto tiempo lo conservamos",
+      "s2.p": "El registro de estudio se guarda solo en tu dispositivo y se elimina en cuanto borras los datos de la App o desinstalas la App. Los datos de contacto facilitados para una consulta se destruyen en un plazo de <span class=\"ph\">[periodo de conservación — p. ej., 1 año]</span> tras resolverla.",
+      "s3.h": "3. Cesión a terceros y encargados",
+      "s3.p": "El operador no cede tu información personal a terceros. No obstante, durante el pago o la instalación a través de una tienda de aplicaciones, proveedores de plataforma como Google (Google Play) pueden tratar información conforme a sus propias políticas de privacidad.",
+      "s4.h": "4. Tus derechos y cómo ejercerlos",
+      "s4.l1": "Puedes borrar tu registro de estudio en cualquier momento desde los ajustes del dispositivo o desde las funciones de almacenamiento de la App, como «Guardar todo sin conexión».",
+      "s4.l2": "Si desinstalas la App o borras los datos del sitio en el navegador, se eliminan todos los registros locales.",
+      "s4.l3": "Para cualquier otra cosa, escríbenos a la dirección de abajo.",
+      "s5.h": "5. Privacidad de los menores",
+      "s5.p": "La App no está dirigida a menores de 14 años y no recopilamos a sabiendas información personal de menores.",
+      "s6.h": "6. Conexión a la red y guardado sin conexión",
+      "s6.p": "La App guarda en caché las imágenes de las tarjetas y los archivos de pronunciación en tu dispositivo (guardado sin conexión). Los archivos en caché permanecen solo en tu dispositivo y no se envían a ningún sitio.",
+      "s7.h": "7. Responsable de privacidad y contacto",
+      "s7.r1.k": "Operador", "s7.r1.v": "<span class=\"ph\">[Nombre del operador — por confirmar antes del lanzamiento]</span>",
+      "s7.r2.k": "Correo de contacto", "s7.r2.v": "<span class=\"ph\">[Correo de contacto — por confirmar antes del lanzamiento]</span>",
+      "s7.r3.k": "Información de la App", "s7.r3.v": "Essential 1,000 v1.1.5 · WONA",
+      "s8.h": "8. Cambios en esta política",
+      "s8.p": "Si esta política cambia, lo anunciaremos con antelación en la App o en esta página. Fecha de entrada en vigor: <span class=\"ph\">[fecha — por confirmar antes del lanzamiento]</span>.",
+      meta: "Essential 1,000 · PWA v1.1.5 · Este documento es un borrador y no sustituye a una revisión legal."
+    }
+  };
+  var KEY = 'ess1k:lang';
+  var lang = 'en';
+  try { var s = localStorage.getItem(KEY); if (s && T[s]) lang = s; } catch (e) {}
+  function apply(next) {
+    lang = T[next] ? next : 'en';
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+    document.documentElement.lang = lang;
+    document.title = T[lang].docTitle;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var v = T[lang][el.getAttribute('data-i18n')];
+      if (v != null) el.innerHTML = v;
+    });
+    var g = document.getElementById('docLang');
+    if (g) {
+      g.setAttribute('aria-label', T[lang].langAria);
+      g.querySelectorAll('button').forEach(function (b) {
+        var on = b.getAttribute('data-lang') === lang;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+  }
+  document.querySelectorAll('#docLang button').forEach(function (b) {
+    b.addEventListener('click', function () { apply(b.getAttribute('data-lang')); });
+  });
+  apply(lang);
+})();
+</script>
 </body>
 </html>
